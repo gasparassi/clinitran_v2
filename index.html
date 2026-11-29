@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    Segurança: o GitHub Pages não permite configurar cabeçalhos HTTP, por isso a
+    Content Security Policy fica aqui. Tudo (Bootstrap, ícones, fontes, vídeo) é
+    servido pelo próprio site: nenhum script ou estilo de terceiros é carregado.
+    O único conteúdo externo é o mapa do Google, que só abre quando o visitante pede.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Clinitran Exames | Exames médicos e psicotécnicos para CNH em Colatina (ES)</title>
+  <meta name="description" content="Clinitran Exames: clínica de trânsito em Colatina (ES). Exames médicos e psicotécnicos para renovação, primeira habilitação, adição e mudança de categoria da CNH, de A a E.">
+  <meta name="author" content="Elias Eder Gasparassi">
+  <meta name="theme-color" content="#2B2F36">
+
+  <!-- Compartilhamento em redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Clinitran Exames | Exames para CNH em Colatina (ES)">
+  <meta property="og:description" content="Exames médicos e psicotécnicos para renovação, primeira habilitação, adição e mudança de categoria.">
+
+  <link rel="icon" type="image/svg+xml" href="imagens/logo-icone.svg">
+
+  <!-- Bibliotecas locais: Bootstrap 5 e Bootstrap Icons -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <!-- CSS próprio (depois do Bootstrap, para personalizá-lo) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Aplica o tema claro/escuro antes de desenhar a página (evita "piscar") -->
+  <script src="js/tema.js"></script>
+</head>
+<body>
+
+  <!-- Atalho de acessibilidade para quem navega pelo teclado -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Barra de progresso da leitura (largura controlada pelo JavaScript) -->
+  <div class="barra-progresso" id="barraProgresso" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header>
+    <nav id="menu" class="navbar navbar-expand-lg fixed-top navbar-vidro" aria-label="Menu principal">
+      <div class="container">
+        <div class="navbar-capsula">
+          <a class="navbar-brand" href="#inicio">
+            <img src="imagens/logo-icone.svg" alt="" width="42" height="42">
+            <span class="marca">
+              <span class="marca-nome">CliniTran</span>
+              <span class="marca-slogan">Exames para CNH</span>
+            </span>
+          </a>
+
+          <div class="d-flex align-items-center gap-2 order-lg-last">
+            <a class="btn btn-marca d-none d-lg-inline-flex" href="#contato">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar
+            </a>
+            <button type="button" class="btn-icone" id="btnTema" aria-label="Ativar tema escuro" title="Alternar tema claro/escuro">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler btn-icone" type="button" data-bs-toggle="collapse" data-bs-target="#menuLinks"
+                    aria-controls="menuLinks" aria-expanded="false" aria-label="Abrir menu">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse" id="menuLinks">
+            <ul class="navbar-nav mx-lg-auto">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio">Início</a></li>
+              <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+              <li class="nav-item"><a class="nav-link" href="#simulador">Simulador</a></li>
+              <li class="nav-item"><a class="nav-link" href="#sobre">Sobre nós</a></li>
+              <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
+            <a class="btn btn-marca d-lg-none w-100 mt-2" href="#contato">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar exame
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== INÍCIO (HOME) ===================== -->
+    <section id="inicio" class="hero" aria-labelledby="tituloInicio">
+      <!-- Vídeo de fundo próprio (estrada à noite), sem som -->
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
+             poster="imagens/estrada-poster.jpg" aria-hidden="true">
+        <source src="videos/estrada.webm" type="video/webm">
+        <source src="videos/estrada.mp4" type="video/mp4">
+      </video>
+      <div class="hero-sombra" aria-hidden="true"></div>
+
+      <div class="container hero-conteudo">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-6 revelar">
+            <p class="status-pill" id="statusHero">
+              <span class="ponto" aria-hidden="true"></span>
+              <span class="status-texto">Verificando horário...</span>
+            </p>
+            <h1 id="tituloInicio">
+              Bem-vindo à Clinitran.
+              <span class="texto-gradiente">Sua CNH começa com um bom exame.</span>
+            </h1>
+            <p class="hero-lead">
+              Clínica de trânsito em Colatina (ES) com exames médicos e psicotécnicos para
+              renovação, primeira habilitação, adição e mudança de categoria, de A a E.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="#contato" class="btn btn-marca btn-lg">
+                <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar exame
+              </a>
+              <a href="#simulador" class="btn btn-vidro btn-lg">
+                <i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Qual exame eu preciso?
+              </a>
+            </div>
+            <ul class="hero-chips">
+              <li><i class="bi bi-eye" aria-hidden="true"></i> Exame de visão completo</li>
+              <li><i class="bi bi-person-vcard" aria-hidden="true"></i> Categorias A, B, C, D e E</li>
+              <li><i class="bi bi-shield-check" aria-hidden="true"></i> Orientação com CNH vencida</li>
+            </ul>
+          </div>
+
+          <!-- Carrossel de imagens (Bootstrap) dentro de uma moldura de vidro -->
+          <div class="col-12 col-lg-6 revelar atraso-1">
+            <div class="moldura-vidro">
+              <div id="carrosselInicio" class="carousel slide carousel-fade carrossel-clinica" data-bs-ride="carousel" data-bs-interval="5500">
+                <div class="carousel-indicators">
+                  <button type="button" data-bs-target="#carrosselInicio" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: o símbolo da Clinitran"></button>
+                  <button type="button" data-bs-target="#carrosselInicio" data-bs-slide-to="1" aria-label="Slide 2: exame de vista"></button>
+                  <button type="button" data-bs-target="#carrosselInicio" data-bs-slide-to="2" aria-label="Slide 3: segurança no trânsito"></button>
+                </div>
+                <div class="carousel-inner">
+                  <div class="carousel-item active">
+                    <img src="imagens/slide-1.svg" class="d-block w-100" width="1200" height="500" alt="Ilustração de um volante laranja com um olho no centro, símbolo da Clinitran">
+                    <div class="carousel-caption">
+                      <h2 class="h5">A visão em primeiro lugar</h2>
+                      <p>Enxergar bem é o primeiro passo para dirigir bem.</p>
+                    </div>
+                  </div>
+                  <div class="carousel-item">
+                    <img src="imagens/slide-2.svg" class="d-block w-100" width="1200" height="500" alt="Ilustração de uma tabela de exame de vista ao lado de uma carteira de motorista">
+                    <div class="carousel-caption">
+                      <h2 class="h5">Todas as categorias</h2>
+                      <p>De moto a carreta: A, B, C, D e E em um só lugar.</p>
+                    </div>
+                  </div>
+                  <div class="carousel-item">
+                    <img src="imagens/slide-3.svg" class="d-block w-100" width="1200" height="500" alt="Ilustração de uma estrada com placas de trânsito ao entardecer">
+                    <div class="carousel-caption">
+                      <h2 class="h5">Trânsito mais seguro</h2>
+                      <p>Avaliação com ética, atenção e agilidade.</p>
+                    </div>
+                  </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carrosselInicio" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carrosselInicio" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Próximo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botão para pausar o vídeo de fundo (acessibilidade) -->
+      <button type="button" class="btn-video" id="btnVideo" aria-pressed="false">
+        <i class="bi bi-pause-fill" aria-hidden="true"></i>
+        <span class="btn-video-texto">Pausar animação</span>
+      </button>
+      <a href="#servicos" class="indicador-rolagem" aria-label="Rolar para os serviços"><span></span></a>
+    </section>
+
+    <!-- Faixa animada com os serviços (decorativa) -->
+    <div class="faixa-envoltorio" aria-hidden="true">
+      <div class="faixa-rolante">
+        <div class="faixa-trilho">
+          <span>Renovação da CNH</span><i class="bi bi-circle-fill"></i>
+          <span>Primeira habilitação</span><i class="bi bi-circle-fill"></i>
+          <span>Adição de categoria</span><i class="bi bi-circle-fill"></i>
+          <span>Mudança de categoria</span><i class="bi bi-circle-fill"></i>
+          <span>Exame médico</span><i class="bi bi-circle-fill"></i>
+          <span>Exame psicotécnico</span><i class="bi bi-circle-fill"></i>
+          <span>Renovação da CNH</span><i class="bi bi-circle-fill"></i>
+          <span>Primeira habilitação</span><i class="bi bi-circle-fill"></i>
+          <span>Adição de categoria</span><i class="bi bi-circle-fill"></i>
+          <span>Mudança de categoria</span><i class="bi bi-circle-fill"></i>
+          <span>Exame médico</span><i class="bi bi-circle-fill"></i>
+          <span>Exame psicotécnico</span><i class="bi bi-circle-fill"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section id="servicos" class="secao" aria-labelledby="tituloServicos">
+      <div class="container">
+        <header class="titulo-secao revelar">
+          <span class="subtitulo">O que fazemos</span>
+          <h2 id="tituloServicos">Nossos serviços</h2>
+          <p>Filtre por categoria ou pesquise, e toque em <strong>Saiba mais</strong> para ver os detalhes.</p>
+        </header>
+
+        <!-- Filtros e busca (controlados pelo JavaScript) -->
+        <div class="barra-filtros revelar">
+          <div class="filtros" role="group" aria-label="Filtrar serviços por categoria">
+            <button type="button" class="btn btn-filtro ativo" data-categoria="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="btn btn-filtro" data-categoria="exames" aria-pressed="false">Exames</button>
+            <button type="button" class="btn btn-filtro" data-categoria="habilitacao" aria-pressed="false">Habilitação</button>
+            <button type="button" class="btn btn-filtro" data-categoria="orientacao" aria-pressed="false">Orientação</button>
+          </div>
+          <div class="busca">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label for="buscaServico" class="visually-hidden">Pesquisar serviço</label>
+            <input type="search" id="buscaServico" class="form-control" placeholder="Pesquisar serviço..." maxlength="40" autocomplete="off">
+          </div>
+        </div>
+        <p class="visually-hidden" id="resultadoBusca" aria-live="polite"></p>
+
+        <!-- Os cards são criados pelo JavaScript a partir de uma lista (js/main.js) -->
+        <div id="listaServicos" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Modal de detalhes do serviço (conteúdo preenchido pelo JavaScript) -->
+    <div class="modal fade modal-clinica" id="modalServico" tabindex="-1" aria-labelledby="modalServicoTitulo" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <span class="modal-icone" id="modalServicoIcone" aria-hidden="true"><i class="bi bi-eye"></i></span>
+            <h3 class="modal-title" id="modalServicoTitulo">Serviço</h3>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <p id="modalServicoDescricao"></p>
+            <h4 class="h6">O que inclui:</h4>
+            <ul id="modalServicoItens" class="lista-check"></ul>
+            <p class="mb-0"><i class="bi bi-people me-1" aria-hidden="true"></i> Para quem: <strong id="modalServicoPublico"></strong></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-contorno" data-bs-dismiss="modal">Fechar</button>
+            <button type="button" class="btn btn-marca" id="btnAgendarServico">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Quero agendar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SIMULADOR ===================== -->
+    <section id="simulador" class="secao secao-escura" aria-labelledby="tituloSimulador">
+      <div class="container">
+        <header class="titulo-secao revelar">
+          <span class="subtitulo">Simulador</span>
+          <h2 id="tituloSimulador">Qual exame eu preciso?</h2>
+          <p>Responda três perguntas e veja o seu roteiro: exames, documentos e a validade estimada da nova CNH.</p>
+        </header>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Perguntas -->
+          <div class="col-12 col-lg-6 revelar">
+            <form id="formSimulador" class="painel-vidro h-100" novalidate>
+              <fieldset class="mb-4">
+                <legend class="pergunta"><span class="numero-passo">1</span> Qual é a sua situação?</legend>
+                <div class="opcoes" id="opcoesSituacao">
+                  <input type="radio" class="btn-check" name="situacao" id="sitRenovacao" value="renovacao" checked>
+                  <label class="btn btn-opcao" for="sitRenovacao"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Renovar</label>
+
+                  <input type="radio" class="btn-check" name="situacao" id="sitPrimeira" value="primeira">
+                  <label class="btn btn-opcao" for="sitPrimeira"><i class="bi bi-person-vcard" aria-hidden="true"></i> Primeira CNH</label>
+
+                  <input type="radio" class="btn-check" name="situacao" id="sitAdicao" value="adicao">
+                  <label class="btn btn-opcao" for="sitAdicao"><i class="bi bi-plus-circle" aria-hidden="true"></i> Adicionar categoria</label>
+
+                  <input type="radio" class="btn-check" name="situacao" id="sitMudanca" value="mudanca">
+                  <label class="btn btn-opcao" for="sitMudanca"><i class="bi bi-truck" aria-hidden="true"></i> Mudar categoria</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="mb-4">
+                <legend class="pergunta"><span class="numero-passo">2</span> Qual categoria?</legend>
+                <div class="opcoes opcoes-categoria" id="opcoesCategoria">
+                  <input type="radio" class="btn-check" name="categoria" id="catA" value="A">
+                  <label class="btn btn-opcao" for="catA" title="Motos">A</label>
+                  <input type="radio" class="btn-check" name="categoria" id="catB" value="B" checked>
+                  <label class="btn btn-opcao" for="catB" title="Carros">B</label>
+                  <input type="radio" class="btn-check" name="categoria" id="catC" value="C">
+                  <label class="btn btn-opcao" for="catC" title="Caminhões">C</label>
+                  <input type="radio" class="btn-check" name="categoria" id="catD" value="D">
+                  <label class="btn btn-opcao" for="catD" title="Ônibus e vans">D</label>
+                  <input type="radio" class="btn-check" name="categoria" id="catE" value="E">
+                  <label class="btn btn-opcao" for="catE" title="Carretas">E</label>
+                </div>
+                <p class="dica" id="dicaCategoria" aria-live="polite">Categoria B: carros de passeio.</p>
+              </fieldset>
+
+              <fieldset>
+                <legend class="pergunta"><span class="numero-passo">3</span> Sobre você</legend>
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label for="simNascimento" class="form-label">Data de nascimento</label>
+                    <input type="date" class="form-control" id="simNascimento">
+                    <div class="invalid-feedback" id="erroNascimento"></div>
+                  </div>
+                  <div class="col-12 col-sm-6 d-flex align-items-end">
+                    <div class="form-check form-switch interruptor">
+                      <input class="form-check-input" type="checkbox" role="switch" id="simRemunerada">
+                      <label class="form-check-label" for="simRemunerada">Trabalho como motorista (atividade remunerada)</label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <!-- Resultado (montado pelo JavaScript) -->
+          <div class="col-12 col-lg-6 revelar atraso-1">
+            <article class="painel-resultado h-100" aria-labelledby="resultadoTitulo">
+              <h3 id="resultadoTitulo">Seu roteiro</h3>
+              <div id="resultadoSimulador" aria-live="polite"></div>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="button" class="btn btn-marca" id="btnUsarSimulacao">
+                  <i class="bi bi-send-check me-1" aria-hidden="true"></i> Agendar com este roteiro
+                </button>
+              </div>
+              <p class="aviso-legal">
+                <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                Simulação informativa. As exigências podem mudar: confirme sempre no atendimento ou no site do Detran-ES.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE NÓS ===================== -->
+    <section id="sobre" class="secao" aria-labelledby="tituloSobre">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-6 revelar">
+            <figure class="figura-clinica" id="figuraClinica">
+              <img src="imagens/clinica.svg" class="img-fluid" width="600" height="450" alt="Ilustração da fachada da Clinitran Exames: parede laranja com a placa da clínica, janela e porta com grade">
+              <figcaption class="selo-flutuante">
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                <span><strong>Vila Nova</strong> Colatina (ES)</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-12 col-lg-6 revelar atraso-1">
+            <span class="subtitulo">Sobre nós</span>
+            <h2 id="tituloSobre">Uma clínica nova, feita para o motorista</h2>
+            <p>
+              A <strong>Clinitran Exames</strong> nasceu no bairro Vila Nova, em Colatina (ES), com um
+              objetivo simples: tornar os exames da CNH rápidos, claros e acolhedores. Somos uma clínica
+              de trânsito especializada em <strong>exames médicos e psicotécnicos</strong>.
+            </p>
+            <p>
+              Atendemos renovação, primeira habilitação, adição e mudança de categoria, de motociclistas a
+              motoristas profissionais de caminhão, ônibus e carreta. E orientamos você em todo o processo,
+              inclusive quando a carteira já está vencida.
+            </p>
+            <p>
+              A visão é o sentido mais usado ao volante. Por isso o nosso símbolo é um
+              <strong>volante com um olho no centro</strong>.
+            </p>
+
+            <!-- Números animados pelo JavaScript ao aparecerem na tela -->
+            <dl class="row text-center numeros g-3 mt-2">
+              <div class="col-4">
+                <dt class="visually-hidden">Categorias atendidas</dt>
+                <dd><span class="numero" data-alvo="5">0</span><small>categorias atendidas (A a E)</small></dd>
+              </div>
+              <div class="col-4">
+                <dt class="visually-hidden">Tipos de exame</dt>
+                <dd><span class="numero" data-alvo="2">0</span><small>tipos de exame: médico e psicotécnico</small></dd>
+              </div>
+              <div class="col-4">
+                <dt class="visually-hidden">Horas de atendimento</dt>
+                <dd><span class="numero" data-alvo="9">0</span><small>horas de atendimento por dia</small></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Missão, visão e valores (cards Bootstrap) -->
+        <div class="row g-4 mt-4">
+          <div class="col-12 col-md-4 revelar">
+            <article class="card card-valor h-100">
+              <div class="card-body">
+                <span class="icone-circulo" aria-hidden="true"><i class="bi bi-bullseye"></i></span>
+                <h3 class="card-title">Missão</h3>
+                <p class="card-text">Contribuir para um trânsito mais seguro, avaliando a saúde e a visão dos motoristas com ética, atenção e agilidade.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4 revelar atraso-1">
+            <article class="card card-valor h-100">
+              <div class="card-body">
+                <span class="icone-circulo" aria-hidden="true"><i class="bi bi-binoculars"></i></span>
+                <h3 class="card-title">Visão</h3>
+                <p class="card-text">Ser a clínica de trânsito de confiança dos motoristas de Colatina, do interior e de toda a região.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4 revelar atraso-2">
+            <article class="card card-valor h-100">
+              <div class="card-body">
+                <span class="icone-circulo" aria-hidden="true"><i class="bi bi-heart-pulse"></i></span>
+                <h3 class="card-title">Valores</h3>
+                <ul class="lista-check mb-0">
+                  <li>Segurança no trânsito</li>
+                  <li>Respeito ao motorista</li>
+                  <li>Ética e transparência</li>
+                  <li>Orientação em todo o processo</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DÚVIDAS FREQUENTES ===================== -->
+    <section id="duvidas" class="secao secao-suave" aria-labelledby="tituloDuvidas">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-12 col-lg-4 revelar">
+            <span class="subtitulo">Dúvidas</span>
+            <h2 id="tituloDuvidas">Perguntas frequentes</h2>
+            <p>Não encontrou o que procurava? Fale com a gente pelo WhatsApp.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Chamar no WhatsApp
+            </a>
+          </div>
+          <div class="col-12 col-lg-8 revelar atraso-1">
+            <div class="accordion acordeao-clinica" id="acordeaoDuvidas">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#duvida1" aria-expanded="true" aria-controls="duvida1">
+                    O que devo levar no dia do exame?
+                  </button>
+                </h3>
+                <div id="duvida1" class="accordion-collapse collapse show" data-bs-parent="#acordeaoDuvidas">
+                  <div class="accordion-body">
+                    Documento oficial com foto, CPF e a CNH atual (se já tiver). Se usa óculos ou lentes de contato,
+                    leve-os: eles fazem parte do exame de visão.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida2" aria-expanded="false" aria-controls="duvida2">
+                    Minha CNH está vencida. Ainda posso renovar?
+                  </button>
+                </h3>
+                <div id="duvida2" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+                  <div class="accordion-body">
+                    Sim. Fazemos os exames normalmente e explicamos os próximos passos no Detran-ES. Lembre-se de que não
+                    é permitido dirigir com a carteira vencida há mais de 30 dias.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida3" aria-expanded="false" aria-controls="duvida3">
+                    Quanto tempo leva o atendimento?
+                  </button>
+                </h3>
+                <div id="duvida3" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+                  <div class="accordion-body">
+                    O exame médico costuma ser rápido. Quando também há exame psicotécnico, reserve um pouco mais de tempo.
+                    Agendando antes, você evita espera.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida4" aria-expanded="false" aria-controls="duvida4">
+                    Vocês fazem o exame toxicológico?
+                  </button>
+                </h3>
+                <div id="duvida4" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+                  <div class="accordion-body">
+                    O toxicológico, exigido nas categorias C, D e E, é feito em laboratório credenciado. Nós orientamos você
+                    sobre como e quando fazê-lo.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao" aria-labelledby="tituloContato">
+      <div class="container">
+        <header class="titulo-secao revelar">
+          <span class="subtitulo">Fale conosco</span>
+          <h2 id="tituloContato">Contato e agendamento</h2>
+          <p>Preencha o formulário e envie pelo WhatsApp ou e-mail, com a mensagem já pronta.</p>
+        </header>
+
+        <div class="row g-4">
+          <!-- Informações de contato -->
+          <div class="col-12 col-lg-5 revelar">
+            <aside class="info-contato h-100" aria-label="Informações de contato">
+              <p class="status-pill status-claro" id="statusContato">
+                <span class="ponto" aria-hidden="true"></span>
+                <span class="status-texto">Verificando horário...</span>
+              </p>
+              <ul class="list-unstyled lista-contato">
+                <li>
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  <div>
+                    <address class="mb-1" id="enderecoClinica">R. Ettore Dalmaschio, 85 - Vila Nova, Colatina - ES, 29702-140</address>
+                    <button type="button" class="btn-link-acao" id="btnCopiarEndereco">
+                      <i class="bi bi-copy" aria-hidden="true"></i> Copiar endereço
+                    </button>
+                  </div>
+                </li>
+                <li><i class="bi bi-telephone" aria-hidden="true"></i> <a href="tel:+552731203502">(27) 3120-3502</a></li>
+                <li><i class="bi bi-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer">(27) 99833-0777</a></li>
+                <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:contato@clinitran.com.br">contato@clinitran.com.br</a></li>
+              </ul>
+
+              <h3 class="h6 mt-4">Horário de atendimento</h3>
+              <ul class="list-unstyled horarios" id="listaHorarios">
+                <li data-dias="1,2,3,4,5"><span>Segunda a sexta</span> <span>08h às 17h</span></li>
+                <li data-dias="0,6"><span>Sábado, domingo e feriados</span> <span>Fechado</span></li>
+              </ul>
+
+              <!-- O mapa do Google só é carregado quando o visitante clica (privacidade) -->
+              <div class="mapa-area" id="mapaArea">
+                <i class="bi bi-map" aria-hidden="true"></i>
+                <p>O mapa é fornecido pelo Google e só é carregado com a sua permissão.</p>
+                <button type="button" class="btn btn-contorno btn-sm" id="btnMapa">Mostrar mapa</button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Formulário (validado com JavaScript) -->
+          <div class="col-12 col-lg-7 revelar atraso-1">
+            <form id="formContato" class="form-clinica" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="nome" class="form-label">Nome completo *</label>
+                  <input type="text" class="form-control" id="nome" name="nome" placeholder="Seu nome" maxlength="80" autocomplete="name" aria-describedby="erro-nome" required>
+                  <div class="invalid-feedback" id="erro-nome"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="email" class="form-label">E-mail *</label>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="voce@email.com" maxlength="100" autocomplete="email" aria-describedby="erro-email" required>
+                  <div class="invalid-feedback" id="erro-email"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="telefone" class="form-label">Telefone *</label>
+                  <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(27) 99999-9999" maxlength="15" autocomplete="tel" inputmode="numeric" aria-describedby="erro-telefone" required>
+                  <div class="invalid-feedback" id="erro-telefone"></div>
+                </div>
+                <div class="col-12">
+                  <label for="assunto" class="form-label">Assunto *</label>
+                  <select class="form-select" id="assunto" name="assunto" aria-describedby="erro-assunto" required>
+                    <option value="">Selecione...</option>
+                    <option value="Renovação">Renovação da CNH</option>
+                    <option value="Primeira habilitação">Primeira habilitação</option>
+                    <option value="Adição ou mudança de categoria">Adição ou mudança de categoria</option>
+                    <option value="Dúvidas">Dúvidas sobre o processo</option>
+                    <option value="Outro">Outro assunto</option>
+                  </select>
+                  <div class="invalid-feedback" id="erro-assunto"></div>
+                </div>
+                <!-- Exibido apenas quando o assunto é um exame (evento change) -->
+                <div class="col-12 d-none" id="grupoData">
+                  <label for="dataPreferida" class="form-label">Data de preferência para o exame *</label>
+                  <input type="date" class="form-control" id="dataPreferida" name="dataPreferida" aria-describedby="erro-dataPreferida">
+                  <div class="invalid-feedback" id="erro-dataPreferida"></div>
+                </div>
+                <div class="col-12">
+                  <label for="mensagem" class="form-label">Mensagem *</label>
+                  <textarea class="form-control" id="mensagem" name="mensagem" rows="4" maxlength="500" placeholder="Como podemos ajudar?" aria-describedby="erro-mensagem contadorMensagem" required></textarea>
+                  <div class="d-flex justify-content-between gap-2">
+                    <div class="invalid-feedback d-block" id="erro-mensagem"></div>
+                    <small class="contador" id="contadorMensagem">0/500</small>
+                  </div>
+                </div>
+                <fieldset class="col-12">
+                  <legend class="form-label">Como prefere enviar? *</legend>
+                  <div class="opcoes">
+                    <input type="radio" class="btn-check" name="canal" id="canalWhatsapp" value="whatsapp" checked>
+                    <label class="btn btn-opcao btn-opcao-claro" for="canalWhatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</label>
+                    <input type="radio" class="btn-check" name="canal" id="canalEmail" value="email">
+                    <label class="btn btn-opcao btn-opcao-claro" for="canalEmail"><i class="bi bi-envelope" aria-hidden="true"></i> E-mail</label>
+                  </div>
+                </fieldset>
+                <!-- Armadilha para robôs (honeypot): invisível para pessoas, deve ficar vazio -->
+                <div class="campo-oculto" aria-hidden="true">
+                  <label for="empresaSite">Não preencha este campo</label>
+                  <input type="text" id="empresaSite" name="empresaSite" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="aceite" name="aceite" aria-describedby="erro-aceite">
+                    <label class="form-check-label" for="aceite">
+                      Li e concordo com a
+                      <button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">Política de Privacidade</button>. *
+                    </label>
+                    <div class="invalid-feedback" id="erro-aceite"></div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div id="alertaFormulario" class="alert d-none" role="status" tabindex="-1"></div>
+                  <button type="submit" class="btn btn-marca btn-lg w-100" id="btnEnviar">
+                    <i class="bi bi-send me-1" aria-hidden="true"></i> <span>Preparar mensagem</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Política de Privacidade -->
+  <div class="modal fade modal-clinica" id="modalPrivacidade" tabindex="-1" aria-labelledby="modalPrivacidadeTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-icone" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+          <h3 class="modal-title" id="modalPrivacidadeTitulo">Política de Privacidade</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p>Respeitamos a sua privacidade e seguimos a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+          <h4 class="h6">Quais dados coletamos</h4>
+          <p>Somente os dados que você digita no formulário: nome, e-mail, telefone, assunto, data de preferência e mensagem.</p>
+          <h4 class="h6">Como os dados são enviados</h4>
+          <p>
+            Este site <strong>não grava nem envia</strong> os seus dados para servidores. Ao confirmar, a mensagem é aberta
+            no seu WhatsApp ou no seu aplicativo de e-mail, e <strong>você decide</strong> se quer enviá-la à clínica.
+          </p>
+          <h4 class="h6">Para que usamos</h4>
+          <p>Apenas para responder ao seu contato e agendar o seu exame. Não vendemos nem compartilhamos os seus dados.</p>
+          <h4 class="h6">Armazenamento no navegador</h4>
+          <p>O site guarda no seu navegador somente a sua preferência de tema (claro ou escuro). Não usamos cookies de rastreamento.</p>
+          <h4 class="h6">Conteúdo de terceiros</h4>
+          <p>O mapa é fornecido pelo Google Maps e só é carregado quando você clica em <em>Mostrar mapa</em>.</p>
+          <h4 class="h6 mb-2">Seus direitos</h4>
+          <p class="mb-0">Você pode pedir a qualquer momento a consulta, a correção ou a exclusão dos seus dados pelo e-mail <a href="mailto:contato@clinitran.com.br">contato@clinitran.com.br</a>.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-marca" data-bs-dismiss="modal">Entendi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <img src="imagens/logo.png" class="logo-rodape" width="280" height="70" alt="Logomarca Clinitran Exames">
+          <p class="mt-3">Exames médicos e psicotécnicos para CNH: renovação, primeira habilitação, adição e mudança de categoria. Colatina, interior e região (ES).</p>
+        </div>
+        <nav class="col-6 col-md-3" aria-label="Links do rodapé">
+          <h3 class="h6">Navegação</h3>
+          <ul class="list-unstyled">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">Política de Privacidade</button></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-md-4">
+          <h3 class="h6">Atendimento</h3>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-clock me-1" aria-hidden="true"></i> Seg. a sex., 8h às 17h</li>
+            <li><i class="bi bi-telephone me-1" aria-hidden="true"></i> <a href="tel:+552731203502">(27) 3120-3502</a></li>
+            <li><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Vila Nova, Colatina (ES)</li>
+          </ul>
+          <div class="redes">
+            <a href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Clinitran"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+            <a href="mailto:contato@clinitran.com.br" aria-label="E-mail da Clinitran"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+            <a href="tel:+552731203502" aria-label="Telefone da Clinitran"><i class="bi bi-telephone" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="rodape-final">
+        <p class="mb-0">&copy; <span id="anoAtual">2026</span> Clinitran Exames. Todos os direitos reservados.</p>
+        <p class="mb-0">Desenvolvido por Elias Eder Gasparassi · Pós-graduação em Desenvolvimento Web · IFSULDEMINAS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aviso rápido (toast do Bootstrap, texto definido pelo JavaScript) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="toastAviso" class="toast toast-clinica" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2500">
+      <div class="toast-body" id="toastTexto">Pronto!</div>
+    </div>
+  </div>
+
+  <!-- Botão voltar ao topo (exibido pelo JavaScript) -->
+  <button type="button" id="btnTopo" class="btn-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- Scripts locais: Bootstrap e o JavaScript próprio -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
