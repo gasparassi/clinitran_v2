@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    Segurança: o GitHub Pages não permite configurar cabeçalhos HTTP, por isso a
+    Content Security Policy fica aqui. Tudo (Bootstrap, ícones, fontes, vídeo) é
+    servido pelo próprio site: nenhum script ou estilo de terceiros é carregado.
+    O único conteúdo externo é o mapa do Google, que só abre quando o visitante pede.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Dúvidas frequentes | Clinitran Exames</title>
+  <meta name="description" content="Clinitran Exames: clínica de trânsito em Colatina (ES). Respostas sobre documentos, CNH vencida, psicotécnico, validade e exame toxicológico.">
+  <meta name="author" content="Elias Eder Gasparassi">
+  <meta name="theme-color" content="#2B2F36">
+
+  <!-- Compartilhamento em redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Dúvidas frequentes | Clinitran Exames">
+  <meta property="og:description" content="Clinitran Exames: clínica de trânsito em Colatina (ES). Respostas sobre documentos, CNH vencida, psicotécnico, validade e exame toxicológico.">
+
+  <link rel="icon" type="image/svg+xml" href="../imagens/logo-icone.svg">
+
+  <!-- Bibliotecas locais: Bootstrap 5 e Bootstrap Icons -->
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/bootstrap-icons.min.css">
+  <!-- CSS próprio (depois do Bootstrap, para personalizá-lo) -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Aplica o tema claro/escuro antes de desenhar a página (evita "piscar") -->
+  <script src="../js/tema.js"></script>
+</head>
+<body class="pagina-interna">
+
+  <!-- Atalho de acessibilidade para quem navega pelo teclado -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Barra de progresso da leitura (largura controlada pelo JavaScript) -->
+  <div class="barra-progresso" id="barraProgresso" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header>
+    <nav id="menu" class="navbar navbar-expand-lg fixed-top navbar-vidro" aria-label="Menu principal">
+      <div class="container">
+        <div class="navbar-capsula">
+          <a class="navbar-brand" href="../index.html">
+            <img src="../imagens/logo-icone.svg" alt="" width="42" height="42">
+            <span class="marca">
+              <span class="marca-nome">CliniTran</span>
+              <span class="marca-slogan">Exames para CNH</span>
+            </span>
+          </a>
+
+          <div class="d-flex align-items-center gap-2 order-lg-last">
+            <a class="btn btn-marca d-none d-xl-inline-flex" href="contato.html">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar
+            </a>
+            <button type="button" class="btn-icone" id="btnTema" aria-label="Ativar tema escuro" title="Alternar tema claro/escuro">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler btn-icone" type="button" data-bs-toggle="collapse" data-bs-target="#menuLinks"
+                    aria-controls="menuLinks" aria-expanded="false" aria-label="Abrir menu">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse" id="menuLinks">
+            <ul class="navbar-nav mx-lg-auto">
+              <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+              <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+              <li class="nav-item"><a class="nav-link" href="simulador.html">Simulador</a></li>
+              <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre nós</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="duvidas.html">Dúvidas</a></li>
+              <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+            </ul>
+            <a class="btn btn-marca d-lg-none w-100 mt-2" href="contato.html">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar exame
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+    <section class="cabecalho-pagina" aria-labelledby="tituloPagina">
+      <div class="container revelar">
+        <nav aria-label="Trilha de navegação">
+          <ol class="breadcrumb breadcrumb-clinica">
+            <li class="breadcrumb-item"><a href="../index.html">Início</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Dúvidas</li>
+          </ol>
+        </nav>
+        <span class="subtitulo">Dúvidas</span>
+        <h1 id="tituloPagina">Perguntas frequentes</h1>
+        <p>As respostas para as dúvidas mais comuns sobre os exames e a sua CNH.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PERGUNTAS FREQUENTES ===================== -->
+    <section id="duvidas" class="secao" aria-label="Perguntas e respostas">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-12 col-lg-8 revelar">
+            <div class="accordion acordeao-clinica" id="acordeaoDuvidas">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#duvida1" aria-expanded="true" aria-controls="duvida1">
+                O que devo levar no dia do exame?
+              </button>
+            </h2>
+            <div id="duvida1" class="accordion-collapse collapse show" data-bs-parent="#acordeaoDuvidas">
+              <div class="accordion-body">
+                Documento oficial com foto, CPF e a CNH atual (se já tiver). Se usa óculos ou lentes de contato, leve-os: eles fazem parte do exame de visão.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida2" aria-expanded="false" aria-controls="duvida2">
+                Minha CNH está vencida. Ainda posso renovar?
+              </button>
+            </h2>
+            <div id="duvida2" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+              <div class="accordion-body">
+                Sim. Fazemos os exames normalmente e explicamos os próximos passos no Detran-ES. Lembre-se de que não é permitido dirigir com a carteira vencida há mais de 30 dias.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida3" aria-expanded="false" aria-controls="duvida3">
+                Quem precisa fazer o exame psicotécnico?
+              </button>
+            </h2>
+            <div id="duvida3" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+              <div class="accordion-body">
+                É obrigatório na primeira habilitação e para quem exerce atividade remunerada ao volante. Nos demais casos, confirmamos no atendimento se ele é necessário.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida4" aria-expanded="false" aria-controls="duvida4">
+                Qual é a validade da CNH depois da renovação?
+              </button>
+            </h2>
+            <div id="duvida4" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+              <div class="accordion-body">
+                Depende da idade: em geral, 10 anos para quem tem menos de 50 anos, 5 anos dos 50 aos 69 e 3 anos a partir dos 70. Use o <a href="simulador.html">simulador</a> para calcular a sua.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida5" aria-expanded="false" aria-controls="duvida5">
+                Quanto tempo leva o atendimento?
+              </button>
+            </h2>
+            <div id="duvida5" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+              <div class="accordion-body">
+                O exame médico costuma ser rápido. Quando também há exame psicotécnico, reserve um pouco mais de tempo. Agendando antes, você evita espera.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida6" aria-expanded="false" aria-controls="duvida6">
+                Vocês fazem o exame toxicológico?
+              </button>
+            </h2>
+            <div id="duvida6" class="accordion-collapse collapse" data-bs-parent="#acordeaoDuvidas">
+              <div class="accordion-body">
+                O toxicológico, exigido nas categorias C, D e E, é feito em laboratório credenciado. Nós orientamos você sobre como e quando fazê-lo.
+              </div>
+            </div>
+          </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4 revelar atraso-1">
+            <aside class="info-contato" aria-label="Ainda com dúvidas">
+              <h2 class="h4">Ainda com dúvidas?</h2>
+              <p>Fale com a nossa equipe. Respondemos pelo WhatsApp de segunda a sexta, das 8h às 17h.</p>
+              <div class="d-grid gap-2">
+                <a class="btn btn-whatsapp" href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Chamar no WhatsApp
+                </a>
+                <a class="btn btn-vidro" href="contato.html">
+                  <i class="bi bi-envelope me-1" aria-hidden="true"></i> Enviar mensagem
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Política de Privacidade -->
+  <div class="modal fade modal-clinica" id="modalPrivacidade" tabindex="-1" aria-labelledby="modalPrivacidadeTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-icone" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+          <h2 class="modal-title" id="modalPrivacidadeTitulo">Política de Privacidade</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p>Respeitamos a sua privacidade e seguimos a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+          <h3 class="h6">Quais dados coletamos</h3>
+          <p>Somente os dados que você digita no formulário: nome, e-mail, telefone, assunto, data de preferência e mensagem.</p>
+          <h3 class="h6">Como os dados são enviados</h3>
+          <p>
+            Este site <strong>não grava nem envia</strong> os seus dados para servidores. Ao confirmar, a mensagem é aberta
+            no seu WhatsApp ou no seu aplicativo de e-mail, e <strong>você decide</strong> se quer enviá-la à clínica.
+          </p>
+          <h3 class="h6">Para que usamos</h3>
+          <p>Apenas para responder ao seu contato e agendar o seu exame. Não vendemos nem compartilhamos os seus dados.</p>
+          <h3 class="h6">Armazenamento no navegador</h3>
+          <p>O site guarda no seu navegador somente a sua preferência de tema (claro ou escuro). Não usamos cookies de rastreamento.</p>
+          <h3 class="h6">Conteúdo de terceiros</h3>
+          <p>O mapa é fornecido pelo Google Maps e só é carregado quando você clica em <em>Mostrar mapa</em>, na página de contato.</p>
+          <h3 class="h6 mb-2">Seus direitos</h3>
+          <p class="mb-0">Você pode pedir a qualquer momento a consulta, a correção ou a exclusão dos seus dados pelo e-mail <a href="mailto:contato@clinitran.com.br">contato@clinitran.com.br</a>.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-marca" data-bs-dismiss="modal">Entendi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <img src="../imagens/logo.png" class="logo-rodape" width="280" height="70" alt="Logomarca Clinitran Exames">
+          <p class="mt-3">Exames médicos e psicotécnicos para CNH: renovação, primeira habilitação, adição e mudança de categoria. Colatina, interior e região (ES).</p>
+        </div>
+        <nav class="col-6 col-md-3" aria-label="Links do rodapé">
+          <h2 class="h6">Navegação</h2>
+          <ul class="list-unstyled">
+            <li><a href="../index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="simulador.html">Simulador</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="duvidas.html">Dúvidas frequentes</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">Política de Privacidade</button></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-md-4">
+          <h2 class="h6">Atendimento</h2>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-clock me-1" aria-hidden="true"></i> Seg. a sex., 8h às 17h</li>
+            <li><i class="bi bi-telephone me-1" aria-hidden="true"></i> <a href="tel:+552731203502">(27) 3120-3502</a></li>
+            <li><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Vila Nova, Colatina (ES)</li>
+          </ul>
+          <div class="redes">
+            <a href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Clinitran"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+            <a href="mailto:contato@clinitran.com.br" aria-label="E-mail da Clinitran"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+            <a href="tel:+552731203502" aria-label="Telefone da Clinitran"><i class="bi bi-telephone" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="rodape-final">
+        <p class="mb-0">&copy; <span id="anoAtual">2026</span> Clinitran Exames. Todos os direitos reservados.</p>
+        <p class="mb-0">Desenvolvido por Elias Eder Gasparassi · Pós-graduação em Desenvolvimento Web · IFSULDEMINAS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aviso rápido (toast do Bootstrap, texto definido pelo JavaScript) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="toastAviso" class="toast toast-clinica" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2500">
+      <div class="toast-body" id="toastTexto">Pronto!</div>
+    </div>
+  </div>
+
+  <!-- Botão voltar ao topo (exibido pelo JavaScript) -->
+  <button type="button" id="btnTopo" class="btn-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- Scripts locais: Bootstrap, dados do site, funções comuns e o script desta página -->
+  <script src="../js/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/dados.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

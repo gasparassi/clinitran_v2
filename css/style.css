@@ -775,6 +775,11 @@ h1, h2, h3 {
   border-color: rgba(43, 47, 54, 0.5);
 }
 
+/* Páginas internas no tema claro: cápsula quase opaca sobre o cabeçalho escuro */
+[data-bs-theme='light'] .pagina-interna .navbar-capsula {
+  background: rgba(255, 248, 241, 0.94);
+}
+
 /* Menu no topo da página, no tema claro */
 [data-bs-theme='light'] .navbar-capsula {
   border-color: var(--cor-borda);
@@ -879,8 +884,7 @@ h1, h2, h3 {
 }
 
 .titulo-secao h2,
-#sobre h2,
-#duvidas h2 {
+#sobre h2 {
   position: relative;
   padding-bottom: 1rem;
   font-size: clamp(2rem, 4vw, 2.75rem);
@@ -889,7 +893,7 @@ h1, h2, h3 {
 /* Faixa laranja inclinada sob o título (como a pintura da estrada) */
 .titulo-secao h2::after,
 #sobre h2::after,
-#duvidas h2::after {
+.cabecalho-pagina h1::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -902,7 +906,7 @@ h1, h2, h3 {
 }
 
 #sobre h2::after,
-#duvidas h2::after {
+.cabecalho-pagina h1::after {
   left: 0;
   transform: skewX(-30deg);
 }
@@ -928,6 +932,140 @@ h1, h2, h3 {
 [data-bs-theme='dark'] .subtitulo,
 .secao-escura .subtitulo {
   color: #E6C25A;
+}
+
+/* Cabeçalho das páginas internas (faixa escura com título e trilha) */
+.cabecalho-pagina {
+  position: relative;
+  padding: calc(var(--altura-menu) + 3.5rem) 0 3.5rem;
+  overflow: hidden;
+  color: #FFFFFF;
+  background:
+    linear-gradient(90deg, rgba(26, 28, 33, 0.96) 0%, rgba(26, 28, 33, 0.8) 55%, rgba(26, 28, 33, 0.55) 100%),
+    var(--cl-asfalto-profundo) url('../imagens/estrada-poster.jpg') center 65% / cover no-repeat;
+  isolation: isolate;
+}
+
+/* Faixa dourada tracejada na base, como a pintura da estrada */
+.cabecalho-pagina::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--cl-dourado) 0 40px, transparent 40px 70px);
+  opacity: 0.8;
+}
+
+.cabecalho-pagina h1 {
+  position: relative;
+  max-width: 40rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.cabecalho-pagina p {
+  max-width: 40rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.1rem;
+}
+
+.cabecalho-pagina .subtitulo {
+  color: #E6C25A;
+}
+
+/* Trilha de navegação (breadcrumb do Bootstrap personalizado) */
+.breadcrumb-clinica {
+  --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.5);
+  --bs-breadcrumb-item-active-color: #E6C25A;
+  margin-bottom: 1.2rem;
+  font-size: 0.92rem;
+}
+
+.breadcrumb-clinica a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.breadcrumb-clinica a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Cards de atalho da página inicial (o card inteiro é um link) */
+.card-atalho {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.card-atalho .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 2rem;
+}
+
+.card-atalho .h4 {
+  margin: 0.4rem 0 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+}
+
+.card-atalho:hover,
+.card-atalho:focus-visible {
+  color: var(--cor-texto);
+  border-color: rgba(224, 123, 46, 0.5);
+  box-shadow: var(--sombra-forte);
+  transform: translateY(-6px);
+}
+
+.atalho-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  color: var(--cor-link);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+.atalho-seta i {
+  transition: transform var(--transicao);
+}
+
+.card-atalho:hover .atalho-seta i {
+  transform: translateX(5px);
+}
+
+/* Faixa de chamada para ação (agendar, simulador) */
+.chamada-final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem;
+  border-radius: var(--raio);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(224, 123, 46, 0.35), transparent 60%),
+    var(--cl-asfalto);
+  color: #EEE8E1;
+  box-shadow: var(--sombra-forte);
+}
+
+.chamada-final h2 {
+  margin-bottom: 0.4rem;
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
 /* ---------- 9. Serviços ---------- */
@@ -1138,7 +1276,7 @@ h1, h2, h3 {
   padding: 1.5rem;
 }
 
-.modal-clinica .modal-body h4 {
+.modal-clinica .modal-body h3 {
   margin-top: 1.2rem;
   font-weight: 800;
 }
@@ -1340,7 +1478,7 @@ h1, h2, h3 {
   background: var(--gradiente-placa);
 }
 
-.painel-resultado h3 {
+.painel-resultado h2 {
   margin-bottom: 1.2rem;
 }
 
@@ -1589,18 +1727,19 @@ h1, h2, h3 {
   box-shadow: var(--sombra-forte);
 }
 
-.info-contato a,
+.info-contato a:not(.btn),
 .info-contato .btn-link-acao {
   color: #F4CF5D;
 }
 
-.info-contato a:hover,
+.info-contato a:not(.btn):hover,
 .info-contato .btn-link-acao:hover {
   color: #FFFFFF;
 }
 
-.info-contato h3 {
+.info-contato h2 {
   color: #FFFFFF;
+  font-weight: 800;
 }
 
 .status-claro {
@@ -1809,7 +1948,7 @@ h1, h2, h3 {
   background: var(--cl-placa);
 }
 
-.rodape h3 {
+.rodape h2 {
   margin-bottom: 1rem;
   color: var(--cl-dourado);
   font-weight: 800;

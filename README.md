@@ -15,33 +15,42 @@ Trabalho final do **Módulo I – Desenvolvimento Web Front-end** da Pós-gradua
 
 Também funciona sem servidor: basta abrir o `index.html` no navegador.
 
-## Seções do site
+## Páginas do site
 
-| Seção | Conteúdo |
-|---|---|
-| **Início** | Boas-vindas sobre vídeo de fundo, indicador "aberto/fechado" e carrossel de imagens |
-| **Serviços** | Cards com filtro por categoria, busca e modal de detalhes |
-| **Simulador** | "Qual exame eu preciso?": roteiro de exames, documentos e validade estimada da CNH |
-| **Sobre nós** | História, números animados, missão, visão e valores |
-| **Dúvidas** | Perguntas frequentes em accordion |
-| **Contato** | Endereço, telefones, horários, mapa sob demanda e formulário |
-| **Rodapé** | Navegação, atendimento e Política de Privacidade (modal) |
+O site tem 6 páginas, ligadas pelo menu fixo. As páginas internas têm cabeçalho próprio com trilha de navegação
+(breadcrumb).
+
+| Página | Arquivo | Conteúdo |
+|---|---|---|
+| **Início** | `index.html` | Boas-vindas sobre vídeo de fundo, indicador "aberto/fechado", carrossel, serviços em destaque, atalhos e chamada para agendar |
+| **Serviços** | `paginas/servicos.html` | Cards com filtro por categoria, busca e modal de detalhes |
+| **Simulador** | `paginas/simulador.html` | "Qual exame eu preciso?": roteiro de exames, documentos e validade estimada da CNH |
+| **Sobre nós** | `paginas/sobre.html` | História, números animados, missão, visão e valores |
+| **Dúvidas** | `paginas/duvidas.html` | Perguntas frequentes em accordion e atalho para o WhatsApp |
+| **Contato** | `paginas/contato.html` | Endereço, telefones, horários, mapa sob demanda e formulário |
+
+Todas as páginas têm o mesmo menu, rodapé e Política de Privacidade (modal).
 
 ## Funcionalidades
 
 **Bootstrap personalizado** (em `css/style.css`): navbar, carousel, cards, buttons, modal, formulários,
-accordion e toast, todos com a identidade visual da marca.
+accordion, breadcrumb e toast, todos com a identidade visual da marca.
 
-**JavaScript próprio** (em `js/main.js`):
+**JavaScript próprio**, organizado por página:
 
-- cards de serviços gerados a partir de um array, com filtro por categoria e busca sem acentos;
-- modal preenchido dinamicamente, com botão que leva os dados ao formulário;
-- simulador com regras por situação e categoria, cálculo de idade e validade da CNH (10, 5 ou 3 anos);
-- validação completa do formulário, máscara de telefone, contador de caracteres e campo de data condicional;
-- envio da mensagem pronta pelo WhatsApp ou e-mail do visitante;
-- status "aberto/fechado" pelo horário real e destaque do dia atual;
-- tema claro/escuro salvo no navegador, barra de progresso, link ativo no menu, botão voltar ao topo,
-  animações de entrada, números animados, efeito 3D, pausa do vídeo, copiar endereço e mapa carregado sob demanda.
+| Arquivo | Usado em | Funcionalidades |
+|---|---|---|
+| `js/dados.js` | todas | Lista de serviços e dados de contato da clínica |
+| `js/main.js` | todas | Tema claro/escuro salvo no navegador, menu, barra de progresso, botão voltar ao topo, animações de entrada, status "aberto/fechado" e criação dos cards |
+| `js/inicio.js` | Início | Pausa do vídeo e cards dos serviços em destaque |
+| `js/servicos.js` | Serviços | Filtro por categoria, busca sem acentos e modal preenchido dinamicamente |
+| `js/simulador.js` | Simulador | Regras por situação e categoria, cálculo de idade e validade da CNH (10, 5 ou 3 anos) |
+| `js/sobre.js` | Sobre nós | Números animados e figura com efeito 3D |
+| `js/contato.js` | Contato | Validação completa do formulário, máscara de telefone, contador, campo de data condicional, envio pelo WhatsApp ou e-mail, copiar endereço e mapa sob demanda |
+
+As páginas conversam entre si pelo endereço (URL): um destaque do Início abre o serviço já detalhado na página
+de Serviços, e os botões "Quero agendar" (Serviços) e "Agendar com este roteiro" (Simulador) levam ao Contato com
+o assunto e a mensagem preenchidos.
 
 ## Identidade visual
 
@@ -62,18 +71,26 @@ As escolhas estão explicadas no documento **Descrição Empresa Clinitran** (`.
 
 ```
 elias_eder_gasparassi/
-├── index.html                          # Página única com todas as seções
+├── index.html                          # Página inicial
 ├── Descrição Empresa Clinitran.docx    # Documento de planejamento e identidade visual
 ├── Descrição Empresa Clinitran.pdf
 ├── README.md
+├── paginas/
+│   ├── servicos.html
+│   ├── simulador.html
+│   ├── sobre.html
+│   ├── duvidas.html
+│   └── contato.html
 ├── css/
 │   ├── style.css                       # Estilo próprio (personaliza o Bootstrap)
 │   ├── bootstrap.min.css               # Bootstrap 5.3.9
 │   ├── bootstrap-icons.min.css         # Bootstrap Icons 1.13.2 (+ arquivos .woff/.woff2)
 │   └── exo-2*.woff2, nunito-sans.woff2 # Fontes da marca
 ├── js/
-│   ├── main.js                         # Funcionalidades do site
-│   ├── tema.js                         # Tema claro/escuro e proteção contra clickjacking
+│   ├── tema.js                         # Tema claro/escuro e proteção contra clickjacking (carregado no início)
+│   ├── dados.js                        # Serviços e contato (compartilhados entre as páginas)
+│   ├── main.js                         # Funções comuns a todas as páginas
+│   ├── inicio.js, servicos.js, simulador.js, sobre.js, contato.js   # Um script por página
 │   └── bootstrap.bundle.min.js         # Bootstrap 5.3.9
 ├── imagens/                            # Logo, símbolo, ilustrações e capa do vídeo
 └── videos/                             # Vídeo de fundo (WebM e MP4)
@@ -89,6 +106,8 @@ Como o GitHub Pages não permite configurar cabeçalhos HTTP, as proteções est
 - **Trusted Types** e criação de conteúdo apenas com `createElement`/`textContent`, o que impede a injeção de código (XSS);
 - **anti-clickjacking:** o site não abre dentro de iframes de outros domínios;
 - **formulário:** validação, limites de tamanho, honeypot contra robôs e intervalo mínimo entre envios;
+- **dados recebidos pela URL:** o Contato só aceita um assunto da lista, trata a mensagem como texto e limpa o
+  endereço depois de preencher o formulário;
 - **privacidade (LGPD):** nenhum dado pessoal é gravado; o mapa só é carregado com a permissão do visitante;
   links externos usam `rel="noopener noreferrer"`.
 
@@ -96,7 +115,7 @@ Como o GitHub Pages não permite configurar cabeçalhos HTTP, as proteções est
 
 O site é 100% responsivo: usa o grid do Bootstrap (cards em uma coluna no celular, duas no tablet e três no
 computador) e media queries próprias. Foi testado em 10 tamanhos de tela, de 320 px a 2560 px, sem rolagem
-lateral em nenhum deles.
+lateral em nenhuma das 6 páginas.
 
 | Tela | Tamanhos testados | Adaptações |
 |---|---|---|
