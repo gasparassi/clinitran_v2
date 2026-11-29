@@ -92,9 +92,26 @@ Como o GitHub Pages não permite configurar cabeçalhos HTTP, as proteções est
 - **privacidade (LGPD):** nenhum dado pessoal é gravado; o mapa só é carregado com a permissão do visitante;
   links externos usam `rel="noopener noreferrer"`.
 
-## Acessibilidade e responsividade
+## Responsividade
 
-- Layout responsivo com o grid do Bootstrap, testado em computador, tablet e celular.
+O site é 100% responsivo: usa o grid do Bootstrap (cards em uma coluna no celular, duas no tablet e três no
+computador) e media queries próprias. Foi testado em 10 tamanhos de tela, de 320 px a 2560 px, sem rolagem
+lateral em nenhum deles.
+
+| Tela | Tamanhos testados | Adaptações |
+|---|---|---|
+| Celular | 320, 360, 375 e 414 px | Menu recolhido, colunas empilhadas, espaçamento reduzido, filtros em várias linhas e textos compactos |
+| Celular deitado | 844 × 390 px | Início mais baixo, carrossel menor e indicador de rolagem oculto |
+| Tablet | 768 e 1024 px | Cards em duas colunas e menu recolhido até 992 px |
+| Notebook | 1280 × 720 px | Início compacto em telas baixas, com o título ajustado também pela altura |
+| Monitores grandes | 1920 e 2560 px | Conteúdo mais largo (1560 e 1880 px) e textos proporcionalmente maiores |
+
+- O título principal usa `clamp()`, que considera a largura e a altura da tela.
+- Botões, links e indicadores do carrossel têm área de toque de no mínimo 24 px (WCAG 2.2).
+- Imagens e vídeo se ajustam à largura disponível sem distorção (`img-fluid`, `object-fit` e `aspect-ratio`).
+
+## Acessibilidade
+
 - Atalho "Pular para o conteúdo", foco visível, textos alternativos, atributos ARIA e contraste adequado.
 - Respeita a opção "reduzir movimento" do sistema: o vídeo começa pausado e as animações são desativadas.
 
