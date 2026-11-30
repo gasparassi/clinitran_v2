@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
-@section('titulo', 'Clinitran Exames | Exames médicos e psicotécnicos para CNH em Colatina (ES)')
-@section('descricao', 'Clinitran Exames: clínica de trânsito em Colatina (ES). Exames médicos e psicotécnicos para renovação, primeira habilitação, adição e mudança de categoria da CNH, de A a E.')
+@section('titulo', $t['seo.titulo'])
+@section('descricao', $t['seo.descricao'])
 
 @push('scripts')
   <script src="{{ asset('js/inicio.js') }}" defer></script>
@@ -26,19 +26,18 @@
             <span class="status-texto">Verificando horário...</span>
           </p>
           <h1 id="tituloInicio">
-            Bem-vindo à Clinitran.
-            <span class="texto-gradiente">Sua CNH começa com um bom exame.</span>
+            {{ $t['hero.titulo'] }}
+            <span class="texto-gradiente">{{ $t['hero.destaque'] }}</span>
           </h1>
           <p class="hero-lead">
-            Clínica de trânsito em Colatina (ES) com exames médicos e psicotécnicos para
-            renovação, primeira habilitação, adição e mudança de categoria, de A a E.
+            {{ $t['hero.texto'] }}
           </p>
           <div class="d-flex flex-wrap gap-3 mb-4">
             <a href="{{ url('paginas/contato.html') }}" class="btn btn-marca btn-lg">
-              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar exame
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $t['hero.botao_agendar'] }}
             </a>
             <a href="{{ url('paginas/simulador.html') }}" class="btn btn-vidro btn-lg">
-              <i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Qual exame eu preciso?
+              <i class="bi bi-signpost-split me-1" aria-hidden="true"></i> {{ $t['hero.botao_simulador'] }}
             </a>
           </div>
           <ul class="hero-chips">
@@ -110,9 +109,9 @@
   <section id="destaques" class="secao" aria-labelledby="tituloDestaques">
     <div class="container">
       <header class="titulo-secao revelar">
-        <span class="subtitulo">Em destaque</span>
-        <h2 id="tituloDestaques">Nossos principais serviços</h2>
-        <p>Os exames mais procurados pelos motoristas de Colatina e região.</p>
+        <span class="subtitulo">{{ $t['destaques.subtitulo'] }}</span>
+        <h2 id="tituloDestaques">{{ $t['destaques.titulo'] }}</h2>
+        <p>{{ $t['destaques.texto'] }}</p>
       </header>
 
       {{-- Cards criados pelo JavaScript a partir da lista de serviços (js/dados.js) --}}
@@ -120,7 +119,7 @@
 
       <div class="text-center mt-5 revelar">
         <a href="{{ url('paginas/servicos.html') }}" class="btn btn-contorno btn-lg">
-          Ver todos os serviços <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          {{ $t['destaques.botao'] }} <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
         </a>
       </div>
     </div>
@@ -130,8 +129,8 @@
   <section class="secao secao-suave" aria-labelledby="tituloAtalhos">
     <div class="container">
       <header class="titulo-secao revelar">
-        <span class="subtitulo">Por onde começar</span>
-        <h2 id="tituloAtalhos">Tudo o que você precisa para a sua CNH</h2>
+        <span class="subtitulo">{{ $t['atalhos.subtitulo'] }}</span>
+        <h2 id="tituloAtalhos">{{ $t['atalhos.titulo'] }}</h2>
       </header>
       <div class="row g-4">
         @foreach ($atalhos as $atalho)
@@ -155,12 +154,12 @@
     <div class="container">
       <div class="chamada-final revelar">
         <div>
-          <h2 id="tituloChamada">Pronto para agendar o seu exame?</h2>
-          <p class="mb-0">Atendemos de segunda a sexta, das 8h às 17h, na Vila Nova, em Colatina (ES).</p>
+          <h2 id="tituloChamada">{{ $t['chamada.titulo'] }}</h2>
+          <p class="mb-0">{{ $t['chamada.texto'] }}</p>
         </div>
         <div class="d-flex flex-wrap gap-3">
           <a href="{{ url('paginas/contato.html') }}" class="btn btn-marca btn-lg">
-            <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar exame
+            <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $t['chamada.botao'] }}
           </a>
           <a class="btn btn-whatsapp btn-lg" href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> WhatsApp
