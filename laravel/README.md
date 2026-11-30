@@ -31,7 +31,7 @@ php artisan serve
 | Painel: editar os textos por seção, restaurar o texto original | `app/Filament/Resources/Textos/` |
 | Carrossel no banco: imagem, descrição, título e texto de cada slide | `app/Models/Slide.php` |
 | Painel: enviar imagens, criar, reordenar (arrastar), ocultar e restaurar slides | `app/Filament/Resources/Slides/` |
-
+| Página de contato em Blade (`/contato`); o endereço antigo `paginas/contato.html` redireciona mantendo os parâmetros | `resources/views/paginas/contato.blade.php` |
 | Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
 | Dados de contato (telefones, e-mail, endereço, horário), também para o JavaScript em `/js/dados-contato.js` | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
 
@@ -57,7 +57,7 @@ script.
 2. Use `{{ $t['sua.chave'] }}` na view (ou `Texto::daPagina('pagina')` em outra página).
 3. Rode `php artisan db:seed --class=TextoSeeder`. Ele só cria o que falta e não apaga o que o cliente já editou.
 
-As outras páginas (serviços, simulador, sobre, dúvidas e contato) ainda são as cópias estáticas em
+As outras páginas (serviços, simulador, sobre e dúvidas) ainda são as cópias estáticas em
 `public/paginas/`. Elas já carregam as cores do painel.
 
 ## Acesso ao painel

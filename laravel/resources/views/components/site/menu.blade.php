@@ -9,7 +9,7 @@
       'simulador' => ['rotulo' => 'Simulador', 'url' => url('paginas/simulador.html')],
       'sobre'     => ['rotulo' => 'Sobre nós', 'url' => url('paginas/sobre.html')],
       'duvidas'   => ['rotulo' => 'Dúvidas',   'url' => url('paginas/duvidas.html')],
-      'contato'   => ['rotulo' => 'Contato',   'url' => url('paginas/contato.html')],
+      'contato'   => ['rotulo' => 'Contato',   'url' => route('contato')],
   ];
 @endphp
 

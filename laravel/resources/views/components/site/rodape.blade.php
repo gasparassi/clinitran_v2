@@ -13,7 +13,7 @@
           <li><a href="{{ url('paginas/simulador.html') }}">Simulador</a></li>
           <li><a href="{{ url('paginas/sobre.html') }}">Sobre nós</a></li>
           <li><a href="{{ url('paginas/duvidas.html') }}">Dúvidas frequentes</a></li>
-          <li><a href="{{ url('paginas/contato.html') }}">Contato</a></li>
+          <li><a href="{{ route('contato') }}">Contato</a></li>
           <li><button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">{{ $tg['privacidade.titulo'] }}</button></li>
         </ul>
       </nav>

@@ -131,6 +131,12 @@ class Contato extends Model
         return "Seg. a sex., {$this->abre}h às {$this->fecha}h";
     }
 
+    /** "08h às 17h", como na página de contato. */
+    public function horarioIntervalo(): string
+    {
+        return sprintf('%02dh às %02dh', $this->abre, $this->fecha);
+    }
+
     /**
      * Dados que o JavaScript usa (status aberto/fechado, formulário e mapa),
      * no mesmo formato do antigo objeto CLINITRAN.contato.

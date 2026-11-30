@@ -38,7 +38,8 @@
   {{-- Aplica o tema claro/escuro antes de desenhar a página (evita "piscar") --}}
   <script src="{{ asset('js/tema.js') }}"></script>
 </head>
-<body>
+{{-- Páginas internas usam class="pagina-interna" (menu com fundo no tema claro) --}}
+<body @isset($classeBody) class="{{ $classeBody }}" @endisset>
 
   {{-- Atalho de acessibilidade para quem navega pelo teclado --}}
   <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>

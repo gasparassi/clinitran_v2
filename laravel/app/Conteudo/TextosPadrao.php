@@ -64,6 +64,24 @@ final class TextosPadrao
             'chamada.botao' => ['Chamada para agendar', 'Botão', 'linha', 'Agendar exame'],
         ],
 
+        'contato' => [
+            'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Contato e agendamento | Clinitran Exames'],
+            'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
+                'Clinitran Exames: clínica de trânsito em Colatina (ES). Endereço, telefone, WhatsApp, horários e formulário para agendar o seu exame.'],
+
+            'cabecalho.subtitulo' => ['Cabeçalho', 'Chamada pequena', 'linha', 'Fale conosco'],
+            'cabecalho.titulo' => ['Cabeçalho', 'Título', 'linha', 'Contato e agendamento'],
+            'cabecalho.texto' => ['Cabeçalho', 'Texto', 'paragrafo', 'Preencha o formulário e envie pelo WhatsApp ou e-mail, com a mensagem já pronta.'],
+
+            'horarios.titulo' => ['Informações de contato', 'Título dos horários', 'linha', 'Horário de atendimento'],
+            'horarios.dias_uteis' => ['Informações de contato', 'Dias de atendimento', 'linha', 'Segunda a sexta'],
+            'horarios.fechado' => ['Informações de contato', 'Dias sem atendimento', 'linha', 'Sábado, domingo e feriados'],
+            'mapa.texto' => ['Informações de contato', 'Aviso do mapa', 'paragrafo', 'O mapa é fornecido pelo Google e só é carregado com a sua permissão.'],
+            'mapa.botao' => ['Informações de contato', 'Botão do mapa', 'linha', 'Mostrar mapa'],
+
+            'formulario.botao' => ['Formulário', 'Botão de enviar', 'linha', 'Preparar mensagem'],
+        ],
+
         // Partes que aparecem em todas as páginas.
         'global' => [
             'marca.nome' => ['Menu', 'Nome da marca', 'linha', 'CliniTran'],
@@ -110,6 +128,7 @@ final class TextosPadrao
     /** Ordem das páginas no painel. */
     public const NOMES_PAGINAS = [
         'inicio' => 'Página inicial',
+        'contato' => 'Contato',
         'global' => 'Todas as páginas',
     ];
 
