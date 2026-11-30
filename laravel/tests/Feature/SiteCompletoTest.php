@@ -52,15 +52,13 @@ class SiteCompletoTest extends TestCase
         }
     }
 
-    public function test_todas_as_paginas_carregam_os_dados_do_painel_antes_do_dados_js(): void
+    public function test_todas_as_paginas_carregam_as_cores_do_painel(): void
     {
         foreach (self::PAGINAS as $endereco) {
             $html = $this->get($endereco)->getContent();
 
-            foreach (['css/tema.css', 'js/dados-contato.js', 'js/dados-servicos.js'] as $arquivo) {
-                $this->assertStringContainsString($arquivo, $html, "{$endereco} sem {$arquivo}");
-            }
-            $this->assertLessThan(strpos($html, 'js/dados.js'), strpos($html, 'js/dados-servicos.js'), $endereco);
+            $this->assertStringContainsString('css/tema.css', $html, "{$endereco} sem tema.css");
+            $this->assertStringNotContainsString('dados-servicos.js', $html, $endereco);
         }
     }
 

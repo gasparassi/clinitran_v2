@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\ContatoPaginaController;
 use App\Http\Controllers\DadosContatoJsController;
-use App\Http\Controllers\DadosServicosJsController;
 use App\Http\Controllers\DuvidasPaginaController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\PreferenciasController;
@@ -15,7 +14,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', InicioController::class)->name('inicio');
-Route::get('/servicos', ServicosPaginaController::class)->name('servicos');
+Route::get('/servicos', [ServicosPaginaController::class, 'index'])->name('servicos');
+Route::get('/servicos/{id}', [ServicosPaginaController::class, 'show'])->whereNumber('id')->name('servicos.detalhe');
 Route::get('/simulador', SimuladorPaginaController::class)->name('simulador');
 Route::get('/sobre', SobrePaginaController::class)->name('sobre');
 Route::get('/duvidas', DuvidasPaginaController::class)->name('duvidas');
@@ -31,7 +31,6 @@ Route::get('/css/tema.css', TemaCssController::class)->name('tema.css');
 
 // Dados de contato para o JavaScript (precisa vir antes de js/dados.js).
 Route::get('/js/dados-contato.js', DadosContatoJsController::class)->name('dados-contato.js');
-Route::get('/js/dados-servicos.js', DadosServicosJsController::class)->name('dados-servicos.js');
 
 // Endereços do site estático antigo (favoritos, links externos, Google):
 // levam às páginas novas, mantendo os parâmetros (ex.: ?servico=2 ou

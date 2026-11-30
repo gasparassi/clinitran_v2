@@ -7,7 +7,7 @@
     3. (menu do celular: CSS)
     4. (animações de entrada: CSS)
     5. (status aberto/fechado: no servidor)
-    6. Card de serviço (usado no Início e em Serviços)
+    6. (card de serviço: componente Blade)
     7. Inicialização
 
    Cada página carrega, depois deste arquivo, o seu próprio
@@ -96,44 +96,13 @@
 
   /* ---------- 5. Status "aberto/fechado": agora no servidor ---------- */
 
-  /* ---------- 6. Card de serviço ---------- */
-  // Com "destino", o botão vira um link para outra página;
-  // sem ele, é um botão que abre o modal na própria página.
-  function criarCardServico(servico, destino = null) {
-    const coluna = criar('div', 'col-12 col-md-6 col-lg-4');
-    const card = criar('article', 'card card-servico h-100');
-    const corpo = criar('div', 'card-body d-flex flex-column');
-
-    const caixaIcone = criar('span', 'card-icone');
-    caixaIcone.append(icone(servico.icone));
-
-    const acao = criar(destino ? 'a' : 'button', 'btn btn-contorno mt-auto btn-detalhes', 'Saiba mais ');
-    if (destino) {
-      acao.href = destino;
-    } else {
-      acao.type = 'button';
-      acao.dataset.id = servico.id;
-    }
-    acao.setAttribute('aria-label', `Saiba mais sobre ${servico.titulo}`);
-    acao.append(icone('bi-arrow-right'));
-
-    corpo.append(
-      caixaIcone,
-      criar('span', 'etiqueta', CLINITRAN.nomesCategorias[servico.categoria]),
-      criar('h3', 'card-title', servico.titulo),
-      criar('p', 'card-text', servico.resumo),
-      acao
-    );
-    card.append(corpo);
-    coluna.append(card);
-    return coluna;
-  }
+  /* ---------- 6. Card de serviço: agora componente Blade (site/card-servico) ---------- */
 
   /* ---------- 7. Inicialização ---------- */
 
   // Funções disponíveis para os scripts de cada página
   window.Clinitran = Object.freeze({
     $, $$, criar, icone, normalizar, limparTexto, formatarData, hojeISO, diaUtil,
-    linkContato, avisar, movimentoReduzido, criarCardServico
+    linkContato, avisar, movimentoReduzido
   });
 })();

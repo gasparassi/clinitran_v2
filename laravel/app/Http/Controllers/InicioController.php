@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Conteudo\Markdown;
 use App\Models\Contato;
+use App\Models\Servico;
 use App\Models\Slide;
 use App\Models\Texto;
 use Illuminate\View\View;
@@ -33,6 +34,8 @@ class InicioController extends Controller
             ],
 
             'slides' => Slide::paraCarrossel(),
+
+            'destaques' => Servico::doSite()->where('destaque', true)->values(),
 
             'faixa' => Texto::itens($t['faixa.itens']),
 

@@ -18,13 +18,12 @@ class ServicosTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** Lê o JSON de window.CLINITRAN_SERVICOS = Object.freeze([...]); */
-    private function servicosDoJs(): array
+    /** Títulos dos cards na ordem em que aparecem na página. */
+    private function titulosDosCards(string $endereco): array
     {
-        $js = $this->get('/js/dados-servicos.js')->assertOk()->getContent();
-        preg_match('/Object\.freeze\((.*)\);\s*$/s', $js, $m);
+        preg_match_all('#<h3 class="card-title">([^<]+)</h3>#', $this->get($endereco)->assertOk()->getContent(), $m);
 
-        return json_decode($m[1], true, flags: JSON_THROW_ON_ERROR);
+        return array_map('html_entity_decode', $m[1]);
     }
 
     private function dadosDoServico(array $extra = []): array
@@ -45,32 +44,76 @@ class ServicosTest extends TestCase
         ], $extra);
     }
 
-    // ---------- Página ----------
+    // ---------- Página de serviços (no servidor, sem JavaScript) ----------
 
     public function test_pagina_responde_com_o_conteudo_original(): void
     {
-        $this->get('/servicos')
+        $response = $this->get('/servicos')
             ->assertOk()
             ->assertSee('<title>Serviços | Clinitran Exames</title>', false)
             ->assertSee('<h1 id="tituloPagina">Nossos serviços</h1>', false)
             ->assertSee('toque em <strong>Saiba mais</strong> para ver', false)
-            ->assertSee('data-categoria="habilitacao"', false)
-            ->assertSee('<li class="breadcrumb-item active" aria-current="page">Serviços</li>', false);
-    }
-
-    public function test_mantem_os_ids_e_destinos_que_o_javascript_usa(): void
-    {
-        $response = $this->get('/servicos');
-
-        foreach (['listaServicos', 'buscaServico', 'resultadoBusca', 'modalServico', 'modalServicoTitulo', 'modalServicoDescricao', 'modalServicoItens', 'modalServicoPublico', 'modalServicoIcone', 'btnAgendarServico'] as $id) {
-            $response->assertSee('id="'.$id.'"', false);
-        }
-
-        $response->assertSee('data-destino="'.route('contato').'"', false)
-            ->assertSee('js/dados-servicos.js')
-            ->assertSee('js/servicos.js');
+            ->assertSee('value="habilitacao"', false)
+            ->assertSee('<li class="breadcrumb-item active" aria-current="page">Serviços</li>', false)
+            ->assertSee('6 serviço(s) encontrado(s).')
+            ->assertDontSee('js/servicos.js')
+            ->assertDontSee('modalServico');
 
         $this->assertMatchesRegularExpression('#<body\s+class="pagina-interna"\s*>#', $response->getContent());
+    }
+
+    public function test_sem_servicos_no_banco_mostra_os_originais(): void
+    {
+        $this->assertSame(array_column(ServicosPadrao::SERVICOS, 'titulo'), $this->titulosDosCards('/servicos'));
+    }
+
+    public function test_filtra_por_categoria(): void
+    {
+        $this->seed(ServicoSeeder::class);
+
+        $this->assertSame(['Exame médico', 'Exame psicotécnico'], $this->titulosDosCards('/servicos?categoria=exames'));
+        $this->get('/servicos?categoria=exames')
+            ->assertSee('class="btn btn-filtro ativo" aria-pressed="true">Exames</button>', false);
+
+        // Categoria inventada é ignorada.
+        $this->assertCount(6, $this->titulosDosCards('/servicos?categoria=inventada'));
+    }
+
+    public function test_busca_ignora_acentos_e_maiusculas_e_olha_os_itens(): void
+    {
+        $this->seed(ServicoSeeder::class);
+
+        $this->assertSame(['Exame psicotécnico', 'Renovação da CNH', 'Primeira habilitação', 'Adição e mudança de categoria'],
+            $this->titulosDosCards('/servicos?busca=PSICOTECNICO'));
+        // "toxicológico" só aparece nos itens de dois serviços.
+        $this->assertSame(['Adição e mudança de categoria', 'Orientação completa'], $this->titulosDosCards('/servicos?busca=toxicologico'));
+        // Busca + categoria.
+        $this->assertSame(['Orientação completa'], $this->titulosDosCards('/servicos?busca=toxicologico&categoria=orientacao'));
+    }
+
+    public function test_sem_resultado_mostra_aviso(): void
+    {
+        $this->get('/servicos?busca=xyz')
+            ->assertSee('0 serviço(s) encontrado(s).')
+            ->assertSee('Nenhum serviço encontrado.');
+    }
+
+    public function test_busca_digitada_volta_escapada_no_campo(): void
+    {
+        $this->get('/servicos?busca='.urlencode('"><script>alert(1)</script>'))
+            ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    public function test_respeita_ativo_e_ordem(): void
+    {
+        $this->seed(ServicoSeeder::class);
+        Servico::find(1)->update(['ativo' => false]);
+        Servico::find(6)->update(['ordem' => 0]);
+
+        $titulos = $this->titulosDosCards('/servicos');
+
+        $this->assertNotContains('Exame médico', $titulos);
+        $this->assertSame('Orientação completa', $titulos[0]);
     }
 
     public function test_cabecalho_escapa_html_mas_aceita_negrito(): void
@@ -84,66 +127,51 @@ class ServicosTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false);
     }
 
-    public function test_pagina_inicial_leva_os_destaques_para_a_nova_pagina(): void
-    {
-        $this->get('/')
-            ->assertSee('data-destino="'.route('servicos').'"', false)
-            ->assertDontSee('paginas/servicos.html');
-    }
+    // ---------- Página de cada serviço (antes era um modal) ----------
 
-    public function test_endereco_antigo_redireciona_mantendo_o_servico(): void
-    {
-        $this->get('/paginas/servicos.html?servico=2')
-            ->assertStatus(301)
-            ->assertRedirect(route('servicos', ['servico' => 2]));
-    }
-
-    // ---------- Dados para o JavaScript ----------
-
-    public function test_sem_servicos_no_banco_entrega_os_originais(): void
-    {
-        $servicos = $this->servicosDoJs();
-
-        $this->assertCount(6, $servicos);
-        $this->assertSame('Exame médico', $servicos[0]['titulo']);
-    }
-
-    public function test_seeder_mantem_os_ids_originais(): void
+    public function test_pagina_do_servico(): void
     {
         $this->seed(ServicoSeeder::class);
 
-        $this->assertSame([1, 2, 3, 4, 5, 6], Servico::orderBy('id')->pluck('id')->all());
-        $this->assertSame(ServicosPadrao::SERVICOS[1]['itens'], Servico::find(2)->itens);
+        $this->get('/servicos/2')
+            ->assertOk()
+            ->assertSee('<title>Exame psicotécnico | Clinitran Exames</title>', false)
+            ->assertSee('<li>Entrevista com o(a) psicólogo(a)</li>', false)
+            ->assertSee('primeira habilitação e motoristas profissionais')
+            ->assertSee('<a href="'.route('servicos').'">Serviços</a>', false)
+            ->assertSee(e(route('contato', ['assunto' => 'Primeira habilitação', 'mensagem' => 'Olá! Gostaria de agendar: Exame psicotécnico.'])), false);
     }
 
-    public function test_js_tem_o_mesmo_formato_do_antigo_dados_js(): void
+    public function test_servico_inativo_ou_inexistente_da_404(): void
     {
         $this->seed(ServicoSeeder::class);
+        Servico::find(3)->update(['ativo' => false]);
 
-        $this->assertSame(ServicosPadrao::SERVICOS, $this->servicosDoJs());
+        $this->get('/servicos/3')->assertNotFound();
+        $this->get('/servicos/999')->assertNotFound();
     }
 
-    public function test_js_respeita_ativo_e_ordem(): void
+    public function test_cards_levam_a_pagina_do_servico(): void
     {
-        $this->seed(ServicoSeeder::class);
-        Servico::find(1)->update(['ativo' => false]);
-        Servico::find(6)->update(['ordem' => 0]);
-
-        $titulos = array_column($this->servicosDoJs(), 'titulo');
-
-        $this->assertNotContains('Exame médico', $titulos);
-        $this->assertSame('Orientação completa', $titulos[0]);
+        $this->get('/servicos')->assertSee('href="'.route('servicos.detalhe', 4).'"', false);
     }
 
-    public function test_js_nao_deixa_texto_escapar_da_string(): void
+    public function test_links_antigos_do_modal_redirecionam(): void
+    {
+        $this->get('/servicos?servico=2')->assertStatus(301)->assertRedirect(route('servicos.detalhe', 2));
+        $this->get('/paginas/servicos.html?servico=5')->assertRedirect(route('servicos', ['servico' => 5]));
+    }
+
+    // ---------- Destaques da página inicial ----------
+
+    public function test_pagina_inicial_mostra_os_destaques_no_servidor(): void
     {
         $this->seed(ServicoSeeder::class);
-        Servico::find(1)->update(['titulo' => '"]});alert(1)</script>']);
+        Servico::find(6)->update(['destaque' => true]);
+        Servico::find(1)->update(['destaque' => false]);
 
-        $js = $this->get('/js/dados-servicos.js')->getContent();
-
-        $this->assertStringNotContainsString('"]});alert', $js);
-        $this->assertStringNotContainsString('</script>', $js);
+        $this->assertSame(['Exame psicotécnico', 'Renovação da CNH', 'Orientação completa'], $this->titulosDosCards('/'));
+        $this->get('/')->assertDontSee('js/inicio.js')->assertDontSee('paginas/servicos.html');
     }
 
     // ---------- Painel ----------
@@ -165,7 +193,8 @@ class ServicosTest extends TestCase
         $novo = Servico::where('titulo', 'Exame toxicológico')->firstOrFail();
         $this->assertSame(7, $novo->ordem);
         $this->assertSame(['Coleta no local', 'Resultado em até 15 dias'], $novo->itens);
-        $this->assertContains('Exame toxicológico', array_column($this->servicosDoJs(), 'titulo'));
+        $this->get('/servicos')->assertSee('Exame toxicológico');
+        $this->get(route('servicos.detalhe', $novo->id))->assertOk()->assertSee('Resultado em até 15 dias');
     }
 
     public function test_painel_recusa_valores_fora_das_listas(): void
@@ -208,6 +237,7 @@ class ServicosTest extends TestCase
 
         Livewire::test(ManageServicos::class)->callAction('restaurarServicos');
 
-        $this->assertSame(ServicosPadrao::SERVICOS, $this->servicosDoJs());
+        $this->assertSame(array_column(ServicosPadrao::SERVICOS, 'titulo'), Servico::orderBy('ordem')->pluck('titulo')->all());
+        $this->assertSame([1, 2, 3, 4, 5, 6], Servico::orderBy('ordem')->pluck('id')->all());
     }
 }
