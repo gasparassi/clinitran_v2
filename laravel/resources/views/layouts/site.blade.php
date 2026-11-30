@@ -7,7 +7,7 @@
   {{--
     Mesma Content Security Policy do site estático: tudo é servido pelo próprio
     site e nenhum script ou estilo inline é permitido. Por isso as cores
-    dinâmicas, quando existirem, devem vir de um arquivo CSS (não de <style>).
+    dinâmicas vêm de um arquivo CSS gerado pelo Laravel (/css/tema.css).
   --}}
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
   {{-- CSS próprio (depois do Bootstrap, para personalizá-lo) --}}
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  {{-- Cores da marca definidas no CMS (sobrescrevem as de style.css) --}}
+  <link rel="stylesheet" href="{{ route('tema.css') }}">
   @stack('estilos')
 
   {{-- Aplica o tema claro/escuro antes de desenhar a página (evita "piscar") --}}
