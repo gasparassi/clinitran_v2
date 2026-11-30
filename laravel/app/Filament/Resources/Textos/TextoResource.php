@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\Textos;
 
+use App\Conteudo\Markdown;
 use App\Conteudo\TextosPadrao;
 use App\Filament\Resources\Textos\Pages\ManageTextos;
 use App\Models\Texto;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -50,6 +52,7 @@ class TextoResource extends Resource
         'linha' => 150,
         'paragrafo' => 600,
         'lista' => 1000,
+        'markdown' => 5000,
     ];
 
     public static function form(Schema $schema): Schema
@@ -65,10 +68,23 @@ class TextoResource extends Resource
                     ->required()
                     ->maxLength(self::LIMITES['linha']),
 
+                // Texto formatado: editor de Markdown com os botões úteis aqui.
+                MarkdownEditor::make('valor')
+                    ->label(fn (?Texto $record) => $record?->rotulo)
+                    ->visible(fn (?Texto $record) => $tipo($record) === 'markdown')
+                    ->required()
+                    ->maxLength(self::LIMITES['markdown'])
+                    ->toolbarButtons([
+                        ['bold', 'italic', 'link'],
+                        ['heading', 'bulletList', 'orderedList'],
+                        ['undo', 'redo'],
+                    ])
+                    ->helperText('Use ### para títulos. Escreva '.implode(', ', Markdown::MARCADORES).' para inserir os dados de contato atuais.'),
+
                 // Parágrafo ou lista: caixa de texto maior.
                 Textarea::make('valor')
                     ->label(fn (?Texto $record) => $record?->rotulo)
-                    ->visible(fn (?Texto $record) => $tipo($record) !== 'linha')
+                    ->visible(fn (?Texto $record) => in_array($tipo($record), ['paragrafo', 'lista'], true))
                     ->required()
                     ->autosize()
                     ->rows(4)
@@ -90,8 +106,12 @@ class TextoResource extends Resource
                     ->label('Seção')
                     ->titlePrefixedWithLabel(false)
                     ->collapsible()
-                    // Seções na ordem em que aparecem na página, não em ordem alfabética.
-                    ->orderQueryUsing(fn (Builder $query) => $query->orderBy('ordem')),
+                    // "Página inicial › Topo da página"
+                    ->getKeyFromRecordUsing(fn (Texto $record) => "{$record->pagina}|{$record->secao}")
+                    ->getTitleFromRecordUsing(fn (Texto $record) => (TextosPadrao::NOMES_PAGINAS[$record->pagina] ?? $record->pagina)." › {$record->secao}")
+                    // Páginas na ordem de NOMES_PAGINAS e seções na ordem em que
+                    // aparecem na página (não em ordem alfabética).
+                    ->orderQueryUsing(fn (Builder $query) => self::ordenarPorPagina($query)->orderBy('ordem')),
             )
             ->groupingSettingsHidden()
             ->columns([
@@ -134,6 +154,19 @@ class TextoResource extends Resource
                         Notification::make()->title('Texto original restaurado')->success()->send();
                     }),
             ]);
+    }
+
+    /** ORDER BY CASE pagina WHEN 'inicio' THEN 0 WHEN 'global' THEN 1 ... END */
+    private static function ordenarPorPagina(Builder $query): Builder
+    {
+        $paginas = array_keys(TextosPadrao::NOMES_PAGINAS);
+        $casos = implode(' ', array_fill(0, count($paginas), 'WHEN ? THEN ?'));
+        $valores = [];
+        foreach ($paginas as $posicao => $pagina) {
+            array_push($valores, $pagina, $posicao);
+        }
+
+        return $query->orderByRaw("CASE pagina {$casos} ELSE 999 END", $valores);
     }
 
     public static function canCreate(): bool

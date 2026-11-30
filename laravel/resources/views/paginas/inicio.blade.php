@@ -168,7 +168,7 @@
           <a href="{{ url('paginas/contato.html') }}" class="btn btn-marca btn-lg">
             <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $t['chamada.botao'] }}
           </a>
-          <a class="btn btn-whatsapp btn-lg" href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-whatsapp btn-lg" href="{{ $contato->whatsappLink() }}" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> WhatsApp
           </a>
         </div>

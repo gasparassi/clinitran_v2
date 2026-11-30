@@ -32,6 +32,19 @@ php artisan serve
 | Carrossel no banco: imagem, descrição, título e texto de cada slide | `app/Models/Slide.php` |
 | Painel: enviar imagens, criar, reordenar (arrastar), ocultar e restaurar slides | `app/Filament/Resources/Slides/` |
 
+| Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
+| Dados de contato (telefones, e-mail, endereço, horário), também para o JavaScript em `/js/dados-contato.js` | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
+
+### Dados de contato
+
+Telefones são guardados só com dígitos e DDD; a formatação "(27) 3120-3502" e os links `tel:` e `wa.me` são
+gerados a partir deles. Na política de privacidade (e em outros textos em Markdown), `{email}`, `{telefone}` e
+`{whatsapp}` são trocados pelos dados atuais.
+
+As páginas que ainda são estáticas (`public/paginas/`) já usam os dados do painel no JavaScript (formulário, mapa e
+aviso de aberto/fechado), mas o menu, o rodapé e os contatos escritos no HTML delas só mudam quando forem migradas
+para Blade.
+
 ### Imagens enviadas pelo painel
 
 Ficam em `public/uploads/` (fora do git), sem precisar de `storage:link`. Em produção, essa pasta precisa ter

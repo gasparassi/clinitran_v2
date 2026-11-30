@@ -25,6 +25,7 @@ class Texto extends Model
         'linha' => 'Uma linha',
         'paragrafo' => 'Parágrafo',
         'lista' => 'Lista (um item por linha)',
+        'markdown' => 'Texto formatado (Markdown)',
     ];
 
     protected static function booted(): void

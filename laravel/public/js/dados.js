@@ -7,7 +7,9 @@
 'use strict';
 
 const CLINITRAN = Object.freeze({
-  contato: Object.freeze({
+  // Na versão Laravel, os dados vêm do painel (js/dados-contato.js, carregado
+  // antes deste arquivo). Os valores abaixo são a reserva se ele faltar.
+  contato: window.CLINITRAN_CONTATO || Object.freeze({
     whatsapp: '5527998330777',
     email: 'contato@clinitran.com.br',
     endereco: 'R. Ettore Dalmaschio, 85 - Vila Nova, Colatina - ES, 29702-140',

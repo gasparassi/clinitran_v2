@@ -9,7 +9,8 @@ namespace App\Conteudo;
  * banco a partir daqui, o painel usa para "restaurar o original" e a página
  * usa como reserva se alguma linha não existir no banco.
  *
- * Tipos: linha (uma linha), paragrafo (texto corrido), lista (um item por linha).
+ * Tipos: linha (uma linha), paragrafo (texto corrido), lista (um item por linha)
+ * e markdown (texto com títulos e negrito; ver App\Conteudo\Markdown).
  */
 final class TextosPadrao
 {
@@ -62,10 +63,54 @@ final class TextosPadrao
             'chamada.texto' => ['Chamada para agendar', 'Texto', 'paragrafo', 'Atendemos de segunda a sexta, das 8h às 17h, na Vila Nova, em Colatina (ES).'],
             'chamada.botao' => ['Chamada para agendar', 'Botão', 'linha', 'Agendar exame'],
         ],
+
+        // Partes que aparecem em todas as páginas.
+        'global' => [
+            'marca.nome' => ['Menu', 'Nome da marca', 'linha', 'CliniTran'],
+            'marca.slogan' => ['Menu', 'Frase abaixo do nome', 'linha', 'Exames para CNH'],
+            'menu.botao' => ['Menu', 'Botão de agendar (computador)', 'linha', 'Agendar'],
+            'menu.botao_celular' => ['Menu', 'Botão de agendar (celular)', 'linha', 'Agendar exame'],
+
+            'rodape.descricao' => ['Rodapé', 'Texto sobre a clínica', 'paragrafo',
+                'Exames médicos e psicotécnicos para CNH: renovação, primeira habilitação, adição e mudança de categoria. Colatina, interior e região (ES).'],
+            'rodape.copyright' => ['Rodapé', 'Direitos autorais (depois do ano)', 'linha', 'Clinitran Exames. Todos os direitos reservados.'],
+
+            'privacidade.titulo' => ['Política de privacidade', 'Título (também é o link no rodapé)', 'linha', 'Política de Privacidade'],
+            'privacidade.texto' => ['Política de privacidade', 'Texto', 'markdown', <<<'MD'
+                Respeitamos a sua privacidade e seguimos a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
+
+                ### Quais dados coletamos
+
+                Somente os dados que você digita no formulário: nome, e-mail, telefone, assunto, data de preferência e mensagem.
+
+                ### Como os dados são enviados
+
+                Este site **não grava nem envia** os seus dados para servidores. Ao confirmar, a mensagem é aberta no seu WhatsApp ou no seu aplicativo de e-mail, e **você decide** se quer enviá-la à clínica.
+
+                ### Para que usamos
+
+                Apenas para responder ao seu contato e agendar o seu exame. Não vendemos nem compartilhamos os seus dados.
+
+                ### Armazenamento no navegador
+
+                O site guarda no seu navegador somente a sua preferência de tema (claro ou escuro). Não usamos cookies de rastreamento.
+
+                ### Conteúdo de terceiros
+
+                O mapa é fornecido pelo Google Maps e só é carregado quando você clica em *Mostrar mapa*, na página de contato.
+
+                ### Seus direitos
+
+                Você pode pedir a qualquer momento a consulta, a correção ou a exclusão dos seus dados pelo e-mail {email}.
+                MD],
+            'privacidade.botao' => ['Política de privacidade', 'Botão para fechar', 'linha', 'Entendi'],
+        ],
     ];
 
+    /** Ordem das páginas no painel. */
     public const NOMES_PAGINAS = [
         'inicio' => 'Página inicial',
+        'global' => 'Todas as páginas',
     ];
 
     /**

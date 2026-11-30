@@ -2260,3 +2260,14 @@ h1, h2, h3 {
     transform: none;
   }
 }
+
+/* ---------- Textos formatados pelo painel (Markdown) ---------- */
+/* Os títulos "###" ficam do tamanho dos antigos <h3 class="h6">. */
+.texto-formatado h3,
+.texto-formatado h4 {
+  font-size: 1rem;
+}
+
+.texto-formatado > :last-child {
+  margin-bottom: 0;
+}
