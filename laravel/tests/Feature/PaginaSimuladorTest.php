@@ -19,12 +19,15 @@ class PaginaSimuladorTest extends TestCase
             ->assertSee('<h1 id="tituloPagina">Qual exame eu preciso?</h1>', false)
             ->assertSee('Qual é a sua situação?')
             ->assertSee('Simulação informativa.')
-            ->assertSee('js/simulador.js');
+            ->assertDontSee('js/simulador.js')
+            // Já vem com o roteiro padrão (renovação, categoria B).
+            ->assertSee('<strong>Exame médico</strong>', false)
+            ->assertSee('Informe a data de nascimento para calcular.');
 
         $this->assertMatchesRegularExpression('#<body\s+class="pagina-interna"\s*>#', $response->getContent());
     }
 
-    public function test_mantem_os_valores_e_ids_que_o_javascript_usa(): void
+    public function test_formulario_get_com_os_valores_das_opcoes(): void
     {
         $html = $this->get('/simulador')->getContent();
 
@@ -41,7 +44,9 @@ class PaginaSimuladorTest extends TestCase
         $this->assertMatchesRegularExpression('#id="catB" value="B"\s+checked#', $html);
         $this->assertSame(2, substr_count($html, 'checked'));
 
-        $this->assertStringContainsString('data-destino="'.route('contato').'"', $html);
+        $this->assertStringContainsString('action="'.route('simulador').'#resultadoTitulo" method="get"', $html);
+        $this->assertStringContainsString('name="nascimento"', $html);
+        $this->assertStringContainsString('name="remunerada" value="1"', $html);
     }
 
     public function test_textos_vem_do_banco(): void
@@ -55,5 +60,31 @@ class PaginaSimuladorTest extends TestCase
     public function test_endereco_antigo_redireciona(): void
     {
         $this->get('/paginas/simulador.html')->assertStatus(301)->assertRedirect(route('simulador'));
+    }
+
+    public function test_envio_mostra_o_roteiro_calculado_e_mantem_as_respostas(): void
+    {
+        $html = $this->get('/simulador?situacao=mudanca&categoria=D&nascimento=2006-01-01&remunerada=1')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('#id="sitMudanca" value="mudanca"\s+checked#', $html);
+        $this->assertMatchesRegularExpression('#id="catD" value="D"\s+checked#', $html);
+        $this->assertStringContainsString('value="2006-01-01"', $html);
+        $this->assertMatchesRegularExpression('#name="remunerada" value="1"\s+checked#', $html);
+        $this->assertStringContainsString('<strong>Exame toxicológico</strong>', $html);
+        $this->assertStringContainsString('exigem idade mínima de 21 anos', $html);
+        $this->assertStringContainsString(e(route('contato', ['assunto' => 'Adição ou mudança de categoria', 'mensagem' => 'Olá! Fiz a simulação no site: Mudança de categoria, categoria D, com atividade remunerada. Gostaria de agendar.'])), $html);
+    }
+
+    public function test_data_invalida_mostra_o_erro_no_campo(): void
+    {
+        $this->get('/simulador?nascimento=2015-01-01')
+            ->assertSee('is-invalid', false)
+            ->assertSee('É preciso ter pelo menos 18 anos para dirigir.');
+    }
+
+    public function test_avisa_quando_a_categoria_foi_ajustada(): void
+    {
+        $this->get('/simulador?situacao=mudanca&categoria=A')
+            ->assertSee('A categoria foi ajustada: para mudar categoria, as opções são C, D, E.');
     }
 }
