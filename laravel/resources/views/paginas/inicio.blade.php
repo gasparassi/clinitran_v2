@@ -3,10 +3,6 @@
 @section('titulo', $t['seo.titulo'])
 @section('descricao', $t['seo.descricao'])
 
-@push('scripts')
-  <script src="{{ asset('js/inicio.js') }}" defer></script>
-@endpush
-
 @section('conteudo')
   {{-- ===================== INÍCIO (HOME) ===================== --}}
   <section id="inicio" class="hero" aria-labelledby="tituloInicio">
@@ -94,8 +90,12 @@
         <p>{{ $t['destaques.texto'] }}</p>
       </header>
 
-      {{-- Cards criados pelo JavaScript a partir da lista de serviços (js/dados.js) --}}
-      <div id="listaDestaques" class="row g-4" data-destino="{{ route('servicos') }}"></div>
+      {{-- Serviços marcados como destaque no painel --}}
+      <div id="listaDestaques" class="row g-4">
+        @foreach ($destaques as $servico)
+          <x-site.card-servico :servico="$servico" class="revelar" />
+        @endforeach
+      </div>
 
       <div class="text-center mt-5 revelar">
         <a href="{{ route('servicos') }}" class="btn btn-contorno btn-lg">

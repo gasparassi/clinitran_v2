@@ -66,7 +66,6 @@
   {{-- Scripts locais: Bootstrap, dados do site, funções comuns e o script de cada página --}}
   <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>
   <script src="{{ route('dados-contato.js') }}" defer></script>
-  <script src="{{ route('dados-servicos.js') }}" defer></script>
   <script src="{{ asset('js/dados.js') }}" defer></script>
   <script src="{{ asset('js/main.js') }}" defer></script>
   @stack('scripts')

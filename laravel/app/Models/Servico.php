@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Conteudo\ServicosPadrao;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Um serviço da clínica (cards da página de serviços e destaques da inicial).
@@ -75,30 +77,57 @@ class Servico extends Model
     }
 
     /**
-     * Serviços ativos no formato que o JavaScript espera (o mesmo do antigo
-     * CLINITRAN.servicos). Sem nenhum cadastrado, usa os originais.
+     * Serviços ativos, em ordem, como models. Sem nenhum cadastrado, usa os
+     * originais (não salvos), para o site nunca ficar sem serviços.
      *
-     * @return list<array<string, mixed>>
+     * @return Collection<int, Servico>
      */
-    public static function paraJavaScript(): array
+    public static function doSite(): Collection
     {
         if (! static::query()->exists()) {
-            return ServicosPadrao::SERVICOS;
+            return collect(ServicosPadrao::SERVICOS)
+                ->map(fn (array $s) => (new static)->forceFill([...$s, 'ativo' => true]));
         }
 
-        return static::where('ativo', true)->orderBy('ordem')->get()
-            ->map(fn (Servico $s) => [
-                'id' => $s->id,
-                'titulo' => $s->titulo,
-                'categoria' => $s->categoria,
-                'assunto' => $s->assunto,
-                'icone' => $s->icone,
-                'destaque' => $s->destaque,
-                'resumo' => $s->resumo,
-                'descricao' => $s->descricao,
-                'itens' => array_values($s->itens ?? []),
-                'publico' => $s->publico,
-            ])
-            ->all();
+        return static::where('ativo', true)->orderBy('ordem')->get();
+    }
+
+    /**
+     * Filtro da página de serviços (antes no servicos.js): categoria e busca
+     * sem diferenciar acentos nem maiúsculas, em título, resumo e itens.
+     *
+     * @param  Collection<int, Servico>  $servicos
+     * @return Collection<int, Servico>
+     */
+    public static function filtrar(Collection $servicos, ?string $categoria, ?string $busca): Collection
+    {
+        $termo = self::normalizar((string) $busca);
+
+        return $servicos
+            ->filter(fn (Servico $s) => ! $categoria || $s->categoria === $categoria)
+            ->filter(fn (Servico $s) => $termo === '' || str_contains(
+                self::normalizar($s->titulo.' '.$s->resumo.' '.implode(' ', $s->itens ?? [])),
+                $termo,
+            ))
+            ->values();
+    }
+
+    private static function normalizar(string $texto): string
+    {
+        return mb_strtolower(trim(Str::ascii($texto)));
+    }
+
+    public function nomeCategoria(): string
+    {
+        return self::CATEGORIAS[$this->categoria] ?? $this->categoria;
+    }
+
+    /** Link "Quero agendar": formulário de contato já com assunto e mensagem. */
+    public function linkAgendar(): string
+    {
+        return route('contato', [
+            'assunto' => $this->assunto,
+            'mensagem' => "Olá! Gostaria de agendar: {$this->titulo}.",
+        ]);
     }
 }

@@ -24,11 +24,10 @@ class PaginaInicialTest extends TestCase
         $this->get('/')->assertSee('aria-current="page"', false);
     }
 
-    public function test_carrega_os_scripts_da_pagina(): void
+    public function test_pagina_inicial_nao_tem_script_proprio(): void
     {
-        $this->get('/')
-            ->assertSee('js/main.js')
-            ->assertSee('js/inicio.js');
+        // Destaques, vídeo, carrossel e efeitos agora são Blade/CSS.
+        $this->get('/')->assertDontSee('js/inicio.js');
     }
 
     public function test_mantem_a_politica_de_seguranca_de_conteudo(): void
