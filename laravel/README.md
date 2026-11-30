@@ -29,6 +29,14 @@ php artisan serve
 | Painel: editar as cores, restaurar a paleta original | `app/Filament/Resources/Cores/` |
 | Textos da página inicial no banco (35 campos, incluindo título e descrição para o Google) | `app/Models/Texto.php` |
 | Painel: editar os textos por seção, restaurar o texto original | `app/Filament/Resources/Textos/` |
+| Carrossel no banco: imagem, descrição, título e texto de cada slide | `app/Models/Slide.php` |
+| Painel: enviar imagens, criar, reordenar (arrastar), ocultar e restaurar slides | `app/Filament/Resources/Slides/` |
+
+### Imagens enviadas pelo painel
+
+Ficam em `public/uploads/` (fora do git), sem precisar de `storage:link`. Em produção, essa pasta precisa ter
+permissão de escrita e entrar no backup. Aceita JPG, PNG e WebP de até 2 MB; SVG não é aceito porque pode conter
+script.
 
 ### Como adicionar um texto editável
 
