@@ -122,10 +122,10 @@
       </header>
 
       {{-- Cards criados pelo JavaScript a partir da lista de serviços (js/dados.js) --}}
-      <div id="listaDestaques" class="row g-4"></div>
+      <div id="listaDestaques" class="row g-4" data-destino="{{ route('servicos') }}"></div>
 
       <div class="text-center mt-5 revelar">
-        <a href="{{ url('paginas/servicos.html') }}" class="btn btn-contorno btn-lg">
+        <a href="{{ route('servicos') }}" class="btn btn-contorno btn-lg">
           {{ $t['destaques.botao'] }} <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
         </a>
       </div>

@@ -18,6 +18,15 @@ final class Markdown
 {
     public const MARCADORES = ['{email}', '{telefone}', '{whatsapp}'];
 
+    /** Só negrito, itálico e links, sem parágrafo em volta (para uma linha de texto). */
+    public static function emLinha(string $texto): HtmlString
+    {
+        return new HtmlString(Str::inlineMarkdown($texto, [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+        ]));
+    }
+
     public static function paraHtml(string $texto, Contato $contato): HtmlString
     {
         $texto = strtr($texto, [

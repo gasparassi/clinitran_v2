@@ -5,7 +5,7 @@
   // apontam para as cópias estáticas em public/paginas/.
   $links = [
       'inicio'    => ['rotulo' => 'Início',    'url' => route('inicio')],
-      'servicos'  => ['rotulo' => 'Serviços',  'url' => url('paginas/servicos.html')],
+      'servicos'  => ['rotulo' => 'Serviços',  'url' => route('servicos')],
       'simulador' => ['rotulo' => 'Simulador', 'url' => url('paginas/simulador.html')],
       'sobre'     => ['rotulo' => 'Sobre nós', 'url' => url('paginas/sobre.html')],
       'duvidas'   => ['rotulo' => 'Dúvidas',   'url' => url('paginas/duvidas.html')],

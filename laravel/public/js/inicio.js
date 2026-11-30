@@ -54,11 +54,13 @@
   /* ---------- 2. Destaques ---------- */
   // Os cards levam à página de serviços, que abre o detalhe escolhido
   const listaDestaques = $('#listaDestaques');
+  // Na versão Laravel, o endereço da página de serviços vem do HTML.
+  const paginaServicos = listaDestaques.dataset.destino || 'paginas/servicos.html';
   const destaques = CLINITRAN.servicos.filter((servico) => servico.destaque);
 
   listaDestaques.replaceChildren(
     ...destaques.map((servico) => {
-      const coluna = criarCardServico(servico, `paginas/servicos.html?servico=${servico.id}`);
+      const coluna = criarCardServico(servico, `${paginaServicos}?servico=${servico.id}`);
       coluna.classList.add('revelar');
       return coluna;
     })

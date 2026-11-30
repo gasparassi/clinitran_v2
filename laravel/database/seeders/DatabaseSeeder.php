@@ -22,6 +22,6 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call([CorSeeder::class, ContatoSeeder::class, TextoSeeder::class, SlideSeeder::class]);
+        $this->call([CorSeeder::class, ContatoSeeder::class, TextoSeeder::class, SlideSeeder::class, ServicoSeeder::class]);
     }
 }
