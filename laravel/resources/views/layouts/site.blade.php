@@ -42,7 +42,7 @@
   {{-- Atalho de acessibilidade para quem navega pelo teclado --}}
   <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
-  {{-- Barra de progresso da leitura (largura controlada pelo JavaScript) --}}
+  {{-- Barra de progresso da leitura (animação ligada à rolagem, CSS) --}}
   <div class="barra-progresso" id="barraProgresso" aria-hidden="true"></div>
 
   <x-site.menu :ativo="$paginaAtiva ?? null" />
@@ -62,8 +62,8 @@
     </div>
   </div>
 
-  {{-- Botão voltar ao topo (exibido pelo JavaScript) --}}
-  <button type="button" id="btnTopo" class="btn-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+  {{-- Voltar ao topo: link comum; aparece ao rolar (CSS, seção 15) --}}
+  <a href="#" id="btnTopo" class="btn-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
 
   {{-- Scripts locais: Bootstrap, dados do site, funções comuns e o script de cada página --}}
   <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>

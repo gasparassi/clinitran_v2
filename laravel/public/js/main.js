@@ -4,8 +4,8 @@
    Sumário
     1. Funções auxiliares (usadas também pelos scripts das páginas)
     2. (tema: no servidor)
-    3. Menu, barra de progresso e botão topo
-    4. Animações de entrada
+    3. Menu (fecha no celular ao escolher um link)
+    4. (animações de entrada: CSS)
     5. (status aberto/fechado: no servidor)
     6. Card de serviço (usado no Início e em Serviços)
     7. Inicialização
@@ -90,23 +90,9 @@
 
   /* ---------- 2. Tema claro/escuro: agora no servidor (cookie) ---------- */
 
-  /* ---------- 3. Menu, progresso e botão topo ---------- */
-  const menu = $('#menu');
+  /* ---------- 3. Menu ---------- */
+  // (barra de progresso, menu ao rolar e botão topo: agora em CSS)
   const menuLinks = $('#menuLinks');
-  const barraProgresso = $('#barraProgresso');
-  const btnTopo = $('#btnTopo');
-
-  function aoRolar() {
-    const posicao = window.scrollY;
-    const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
-
-    menu.classList.toggle('rolando', posicao > 40);
-    btnTopo.classList.toggle('visivel', posicao > 500);
-    barraProgresso.style.transform = `scaleX(${alturaTotal > 0 ? posicao / alturaTotal : 0})`;
-  }
-
-  window.addEventListener('scroll', aoRolar, { passive: true });
-  btnTopo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: movimentoReduzido ? 'auto' : 'smooth' }));
 
   // No celular, fecha o menu ao escolher um link
   $$('a', menuLinks).forEach((link) => {
@@ -117,19 +103,7 @@
     });
   });
 
-  /* ---------- 4. Animações de entrada ---------- */
-  const observadorRevelar = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada) => {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add('visivel');
-        observadorRevelar.unobserve(entrada.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  function observarRevelar(base = document) {
-    $$('.revelar:not(.visivel)', base).forEach((elemento) => observadorRevelar.observe(elemento));
-  }
+  /* ---------- 4. Animações de entrada: agora em CSS ---------- */
 
   /* ---------- 5. Status "aberto/fechado": agora no servidor ---------- */
 
@@ -166,24 +140,11 @@
     return coluna;
   }
 
-  // Efeito "holofote": a luz do card acompanha o ponteiro do mouse
-  function ativarHolofote(lista) {
-    lista.addEventListener('pointermove', (evento) => {
-      const card = evento.target.closest('.card-servico');
-      if (!card) return;
-      const area = card.getBoundingClientRect();
-      card.style.setProperty('--x', `${evento.clientX - area.left}px`);
-      card.style.setProperty('--y', `${evento.clientY - area.top}px`);
-    });
-  }
-
   /* ---------- 7. Inicialização ---------- */
-  observarRevelar();
-  aoRolar();
 
   // Funções disponíveis para os scripts de cada página
   window.Clinitran = Object.freeze({
     $, $$, criar, icone, normalizar, limparTexto, formatarData, hojeISO, diaUtil,
-    linkContato, avisar, movimentoReduzido, observarRevelar, criarCardServico, ativarHolofote
+    linkContato, avisar, movimentoReduzido, criarCardServico
   });
 })();

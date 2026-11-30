@@ -3,10 +3,6 @@
 @section('titulo', $t['seo.titulo'])
 @section('descricao', $t['seo.descricao'])
 
-@push('scripts')
-  <script src="{{ asset('js/sobre.js') }}" defer></script>
-@endpush
-
 @section('conteudo')
   <x-site.cabecalho-pagina
       trilha="Sobre nós"
@@ -19,7 +15,7 @@
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-12 col-lg-6 revelar">
-          {{-- #figuraClinica: o js/sobre.js aplica o efeito 3D --}}
+          {{-- Efeito 3D ao passar o mouse: CSS (.figura-clinica:hover) --}}
           <figure class="figura-clinica" id="figuraClinica">
             <img src="{{ asset($t['historia.imagem']) }}" class="img-fluid" width="600" height="450" alt="{{ $t['historia.imagem_alt'] }}">
             <figcaption class="selo-flutuante">
@@ -33,12 +29,12 @@
           <h2 id="tituloSobre">{{ $t['historia.titulo'] }}</h2>
           {{ $historiaHtml }}
 
-          {{-- Números animados pelo JavaScript ao aparecerem na tela (data-alvo) --}}
+          {{-- Números com animação de entrada em CSS (seção 15 do style.css) --}}
           <dl class="row text-center numeros g-3 mt-2">
             @foreach ($numeros as $numero)
               <div class="col-4">
                 <dt class="visually-hidden">{{ $numero['nome'] }}</dt>
-                <dd><span class="numero" data-alvo="{{ $numero['valor'] }}">0</span><small>{{ $numero['legenda'] }}</small></dd>
+                <dd><span class="numero">{{ $numero['valor'] }}</span><small>{{ $numero['legenda'] }}</small></dd>
               </div>
             @endforeach
           </dl>
