@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Cache;
  *
  * Pode rodar várias vezes: cria só os textos que faltam e atualiza seção,
  * rótulo, tipo e ordem, mas nunca o valor que o cliente escreveu.
+ * Textos que deixaram de existir no código (ex.: o botão do antigo modal
+ * de privacidade) são apagados, para não ficarem órfãos no painel.
  */
 class TextoSeeder extends Seeder
 {
@@ -34,6 +36,10 @@ class TextoSeeder extends Seeder
 
                 $texto->save();
             }
+
+            Texto::where('pagina', $pagina)
+                ->whereNotIn('chave', array_keys(TextosPadrao::PAGINAS[$pagina]))
+                ->delete();
 
             // O DatabaseSeeder desliga os eventos dos models, então limpamos o cache aqui.
             Cache::forget(Texto::chaveCache($pagina));

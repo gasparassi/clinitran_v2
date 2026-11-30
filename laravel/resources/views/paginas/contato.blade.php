@@ -119,7 +119,7 @@
                   <input class="form-check-input" type="checkbox" id="aceite" name="aceite" aria-describedby="erro-aceite">
                   <label class="form-check-label" for="aceite">
                     Li e concordo com a
-                    <button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">{{ $tg['privacidade.titulo'] }}</button>. *
+                    <a href="{{ route('privacidade') }}" target="_blank">{{ $tg['privacidade.titulo'] }}</a> (abre em outra aba). *
                   </label>
                   <div class="invalid-feedback" id="erro-aceite"></div>
                 </div>

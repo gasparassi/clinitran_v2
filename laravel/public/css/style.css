@@ -574,13 +574,35 @@ h1, h2, h3 {
 }
 
 /* Carrossel personalizado */
+/* Carrossel sem JavaScript (componente site/carrossel): rádios escondidos,
+   marcadores e setas são <label>, e a faixa desliza conforme o rádio marcado. */
 .carrossel-clinica {
+  position: relative;
   overflow: hidden;
   border-radius: var(--raio);
 }
 
+.carrossel-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carrossel-trilho {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.carrossel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+}
+
 /* As ilustrações têm o desenho à direita: o recorte mantém esse lado visível */
-.carrossel-clinica .carousel-item img {
+.carrossel-slide img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: right center;
@@ -610,33 +632,38 @@ h1, h2, h3 {
   margin: 0 1.5rem 1rem;
 }
 
-.carrossel-clinica .carousel-indicators [data-bs-target] {
+.carrossel-clinica .carousel-indicators label {
   box-sizing: content-box;
   width: 26px;
   height: 5px;
-  border: 0;
+  margin: 0 3px;
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
   border-radius: 50rem;
   background-color: rgba(255, 255, 255, 0.5);
   background-clip: padding-box; /* a cor fica só no traço; as bordas transparentes ampliam a área de toque */
+  cursor: pointer;
   transition: width var(--transicao), background-color var(--transicao);
 }
 
-.carrossel-clinica .carousel-indicators .active {
-  width: 44px;
-  background-color: var(--cl-dourado);
+/* Foco do teclado (o rádio é invisível): contorno nos marcadores */
+.carrossel-clinica:has(.carrossel-radio:focus-visible) .carousel-indicators {
+  outline: 2px solid var(--cl-dourado);
+  outline-offset: 4px;
+  border-radius: 50rem;
 }
 
 .carrossel-clinica .carousel-control-prev,
 .carrossel-clinica .carousel-control-next {
   top: 1rem;
   bottom: auto;
+  display: none;
   width: 42px;
   height: 42px;
   border-radius: 50%;
   background: rgba(var(--cl-asfalto-profundo-rgb), 0.55);
   opacity: 0;
+  cursor: pointer;
   transition: opacity var(--transicao);
 }
 
@@ -644,9 +671,7 @@ h1, h2, h3 {
 .carrossel-clinica .carousel-control-next { right: 1rem; }
 
 .carrossel-clinica:hover .carousel-control-prev,
-.carrossel-clinica:hover .carousel-control-next,
-.carrossel-clinica .carousel-control-prev:focus-visible,
-.carrossel-clinica .carousel-control-next:focus-visible {
+.carrossel-clinica:hover .carousel-control-next {
   opacity: 1;
 }
 
@@ -654,6 +679,39 @@ h1, h2, h3 {
 .carrossel-clinica .carousel-control-next-icon {
   width: 1.1rem;
   height: 1.1rem;
+}
+
+/* Slide atual (até 8 slides; ver Slide::MAXIMO) */
+.carrossel-clinica:has(#carrosselSlide1:checked) .carrossel-trilho { transform: translateX(-0%); }
+.carrossel-clinica:has(#carrosselSlide2:checked) .carrossel-trilho { transform: translateX(-100%); }
+.carrossel-clinica:has(#carrosselSlide3:checked) .carrossel-trilho { transform: translateX(-200%); }
+.carrossel-clinica:has(#carrosselSlide4:checked) .carrossel-trilho { transform: translateX(-300%); }
+.carrossel-clinica:has(#carrosselSlide5:checked) .carrossel-trilho { transform: translateX(-400%); }
+.carrossel-clinica:has(#carrosselSlide6:checked) .carrossel-trilho { transform: translateX(-500%); }
+.carrossel-clinica:has(#carrosselSlide7:checked) .carrossel-trilho { transform: translateX(-600%); }
+.carrossel-clinica:has(#carrosselSlide8:checked) .carrossel-trilho { transform: translateX(-700%); }
+
+.carrossel-clinica:has(#carrosselSlide1:checked) .carousel-indicators label:nth-child(1),
+.carrossel-clinica:has(#carrosselSlide2:checked) .carousel-indicators label:nth-child(2),
+.carrossel-clinica:has(#carrosselSlide3:checked) .carousel-indicators label:nth-child(3),
+.carrossel-clinica:has(#carrosselSlide4:checked) .carousel-indicators label:nth-child(4),
+.carrossel-clinica:has(#carrosselSlide5:checked) .carousel-indicators label:nth-child(5),
+.carrossel-clinica:has(#carrosselSlide6:checked) .carousel-indicators label:nth-child(6),
+.carrossel-clinica:has(#carrosselSlide7:checked) .carousel-indicators label:nth-child(7),
+.carrossel-clinica:has(#carrosselSlide8:checked) .carousel-indicators label:nth-child(8) {
+  width: 44px;
+  background-color: var(--cl-dourado);
+}
+
+.carrossel-clinica:has(#carrosselSlide1:checked) .carrossel-setas label[data-de="1"],
+.carrossel-clinica:has(#carrosselSlide2:checked) .carrossel-setas label[data-de="2"],
+.carrossel-clinica:has(#carrosselSlide3:checked) .carrossel-setas label[data-de="3"],
+.carrossel-clinica:has(#carrosselSlide4:checked) .carrossel-setas label[data-de="4"],
+.carrossel-clinica:has(#carrosselSlide5:checked) .carrossel-setas label[data-de="5"],
+.carrossel-clinica:has(#carrosselSlide6:checked) .carrossel-setas label[data-de="6"],
+.carrossel-clinica:has(#carrosselSlide7:checked) .carrossel-setas label[data-de="7"],
+.carrossel-clinica:has(#carrosselSlide8:checked) .carrossel-setas label[data-de="8"] {
+  display: flex;
 }
 
 /* Botão pausar vídeo e indicador de rolagem */
@@ -1694,8 +1752,36 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
-.acordeao-clinica .accordion-button:not(.collapsed) {
+/* Acordeão com <details> (sem JavaScript). O <summary> usa as classes do
+   Bootstrap com "collapsed"; o estado aberto vem de details[open]. */
+.acordeao-clinica summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.acordeao-clinica summary::-webkit-details-marker {
+  display: none;
+}
+
+.acordeao-clinica details[open] > .accordion-button {
+  color: var(--bs-accordion-active-color);
+  background-color: var(--bs-accordion-active-bg);
   box-shadow: inset 4px 0 0 var(--cl-laranja);
+}
+
+.acordeao-clinica details[open] > .accordion-button::after {
+  background-image: var(--bs-accordion-btn-active-icon);
+  transform: var(--bs-accordion-btn-icon-transform);
+}
+
+.acordeao-clinica .accordion-button:focus-visible {
+  z-index: 3;
+  outline: 0;
+  box-shadow: var(--bs-accordion-btn-focus-box-shadow);
+}
+
+.acordeao-clinica .accordion-body {
+  padding-top: 0;
 }
 
 .acordeao-clinica .accordion-body {
@@ -2135,6 +2221,13 @@ h1, h2, h3 {
 
   .navbar-collapse {
     order: 3;
+    display: none;
+    flex-basis: 100%;
+  }
+
+  /* Menu do celular aberto pelo checkbox #menuAlternar (sem JavaScript) */
+  .navbar-capsula:has(.menu-alternar:checked) .navbar-collapse {
+    display: block;
   }
 
   .navbar-vidro .navbar-nav {
@@ -2145,16 +2238,17 @@ h1, h2, h3 {
     margin: 0.1rem 0;
   }
 
-  /* Menu aberto no celular: fundo sólido para leitura */
-  .navbar-capsula:has(.navbar-collapse.show),
-  .navbar-capsula:has(.navbar-collapse.collapsing) {
-    background: var(--cl-asfalto);
+  /* Menu aberto no celular: fundo sólido para leitura (sem a animação de rolagem) */
+  .navbar-vidro .navbar-capsula:has(.menu-alternar:checked) {
+    animation: none;
+    background: var(--cor-superficie);
+    border-color: var(--cor-borda);
   }
 
-  .navbar-vidro.rolando .navbar-capsula:has(.navbar-collapse.show),
-  [data-bs-theme='light'] .navbar-capsula:has(.navbar-collapse.show),
-  [data-bs-theme='light'] .navbar-capsula:has(.navbar-collapse.collapsing) {
-    background: var(--cor-superficie);
+  .navbar-capsula:has(.menu-alternar:checked) .nav-link:not(.active),
+  .navbar-capsula:has(.menu-alternar:checked) .marca-slogan {
+    animation: none;
+    color: var(--cor-texto);
   }
 
   .moldura-vidro {
@@ -2327,5 +2421,23 @@ h1, h2, h3 {
   .hero-video {
     display: none;
   }
+}
+
+/* ---------- Menu do celular (checkbox, sem JavaScript) ---------- */
+.menu-alternar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-alternar:focus-visible + .navbar-toggler {
+  outline: 2px solid var(--cl-dourado);
+  outline-offset: 2px;
+}
+
+.navbar-toggler {
+  cursor: pointer;
 }
 

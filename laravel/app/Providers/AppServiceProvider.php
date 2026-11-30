@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Conteudo\Markdown;
 use App\Models\Contato;
 use App\Models\Texto;
 use App\Support\Preferencias;
@@ -30,7 +29,6 @@ class AppServiceProvider extends ServiceProvider
         View::composer([
             'components.site.menu',
             'components.site.rodape',
-            'components.site.modal-privacidade',
         ], function (ViewInstance $view) {
             $contato = Contato::atual();
             $tg = Texto::daPagina('global');
@@ -38,7 +36,6 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'tg' => $tg,
                 'contato' => $contato,
-                'privacidadeHtml' => Markdown::paraHtml($tg['privacidade.texto'], $contato),
             ]);
         });
 

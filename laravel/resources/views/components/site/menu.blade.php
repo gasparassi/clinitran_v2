@@ -33,13 +33,14 @@
              aria-label="{{ $tema === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro' }}" title="Alternar tema claro/escuro">
             <i class="bi {{ $tema === 'dark' ? 'bi-sun' : 'bi-moon-stars' }}" aria-hidden="true"></i>
           </a>
-          <button class="navbar-toggler btn-icone" type="button" data-bs-toggle="collapse" data-bs-target="#menuLinks"
-                  aria-controls="menuLinks" aria-expanded="false" aria-label="Abrir menu">
+          {{-- Menu do celular sem JavaScript: o checkbox abre/fecha a lista (CSS :has) --}}
+          <input type="checkbox" id="menuAlternar" class="menu-alternar" aria-controls="menuLinks" aria-label="Abrir menu">
+          <label for="menuAlternar" class="navbar-toggler btn-icone" aria-hidden="true">
             <i class="bi bi-list" aria-hidden="true"></i>
-          </button>
+          </label>
         </div>
 
-        <div class="collapse navbar-collapse" id="menuLinks">
+        <div class="navbar-collapse" id="menuLinks">
           <ul class="navbar-nav mx-lg-auto">
             @foreach ($links as $chave => $link)
               <li class="nav-item">

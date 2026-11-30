@@ -6,6 +6,7 @@ use App\Http\Controllers\DadosServicosJsController;
 use App\Http\Controllers\DuvidasPaginaController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\PreferenciasController;
+use App\Http\Controllers\PrivacidadePaginaController;
 use App\Http\Controllers\ServicosPaginaController;
 use App\Http\Controllers\SimuladorPaginaController;
 use App\Http\Controllers\SobrePaginaController;
@@ -19,6 +20,7 @@ Route::get('/simulador', SimuladorPaginaController::class)->name('simulador');
 Route::get('/sobre', SobrePaginaController::class)->name('sobre');
 Route::get('/duvidas', DuvidasPaginaController::class)->name('duvidas');
 Route::get('/contato', ContatoPaginaController::class)->name('contato');
+Route::get('/privacidade', PrivacidadePaginaController::class)->name('privacidade');
 
 // Botões de tema e de animação (links comuns, sem JavaScript)
 Route::get('/preferencias/tema', [PreferenciasController::class, 'alternarTema'])->name('preferencias.tema');

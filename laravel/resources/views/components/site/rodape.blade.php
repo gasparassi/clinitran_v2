@@ -14,7 +14,7 @@
           <li><a href="{{ route('sobre') }}">Sobre nós</a></li>
           <li><a href="{{ route('duvidas') }}">Dúvidas frequentes</a></li>
           <li><a href="{{ route('contato') }}">Contato</a></li>
-          <li><button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">{{ $tg['privacidade.titulo'] }}</button></li>
+          <li><a href="{{ route('privacidade') }}">{{ $tg['privacidade.titulo'] }}</a></li>
         </ul>
       </nav>
       <div class="col-6 col-md-4">

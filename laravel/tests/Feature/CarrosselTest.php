@@ -86,7 +86,7 @@ class CarrosselTest extends TestCase
         Slide::where('ordem', '>', 1)->update(['ativo' => false]);
 
         $this->get('/')
-            ->assertSee('carousel-inner', false)
+            ->assertSee('carrossel-trilho', false)
             ->assertDontSee('carousel-indicators', false)
             ->assertDontSee('carousel-control-next', false);
     }
