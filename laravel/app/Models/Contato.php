@@ -181,21 +181,4 @@ class Contato extends Model
     {
         return sprintf('%02dh às %02dh', $this->abre, $this->fecha);
     }
-
-    /**
-     * Dados que o JavaScript usa (status aberto/fechado, formulário e mapa),
-     * no mesmo formato do antigo objeto CLINITRAN.contato.
-     *
-     * @return array{whatsapp: string, email: string, endereco: string, abre: int, fecha: int}
-     */
-    public function paraJavaScript(): array
-    {
-        return [
-            'whatsapp' => '55'.$this->whatsapp,
-            'email' => $this->email,
-            'endereco' => $this->endereco,
-            'abre' => (int) $this->abre,
-            'fecha' => (int) $this->fecha,
-        ];
-    }
 }

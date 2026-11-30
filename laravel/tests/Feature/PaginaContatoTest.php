@@ -38,26 +38,27 @@ class PaginaContatoTest extends TestCase
         $this->assertStringContainsString('<li class="breadcrumb-item active" aria-current="page">Contato</li>', $html);
     }
 
-    public function test_mantem_os_ids_que_o_javascript_usa(): void
+    public function test_pagina_sem_javascript(): void
     {
-        $response = $this->get('/contato');
+        $html = $this->get('/contato')->getContent();
 
-        foreach (['formContato', 'listaHorarios', 'enderecoClinica', 'btnCopiarEndereco', 'btnMapa', 'mapaArea', 'grupoData', 'contadorMensagem', 'alertaFormulario', 'btnEnviar'] as $id) {
-            $response->assertSee('id="'.$id.'"', false);
+        foreach (['formContato', 'listaHorarios', 'enderecoClinica', 'btnMapa', 'mapaArea', 'grupoData', 'btnEnviar'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html);
         }
 
-        // O destaque do dia de hoje agora vem do servidor (classe "hoje").
-        $response->assertSee('id="listaHorarios"', false)
-            ->assertSee('js/contato.js')
-            ->assertSee('js/dados-contato.js');
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringContainsString('action="'.route('contato.enviar').'#formContato" method="post"', $html);
+        $this->assertStringContainsString('name="_token"', $html);
+        $this->assertStringContainsString('Abrir no Google Maps', $html);
     }
 
     public function test_assuntos_tem_os_valores_que_os_links_usam(): void
     {
         $this->get('/contato')
-            ->assertSee('<option value="Renovação">Renovação da CNH</option>', false)
-            ->assertSee('<option value="Primeira habilitação">', false)
-            ->assertSee('<option value="Dúvidas">', false);
+            ->assertSee('value="Renovação"', false)
+            ->assertSee('Renovação da CNH')
+            ->assertSee('value="Primeira habilitação"', false)
+            ->assertSee('value="Dúvidas"', false);
     }
 
     public function test_usa_os_dados_de_contato_do_painel(): void

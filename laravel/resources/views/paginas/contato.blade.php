@@ -3,9 +3,10 @@
 @section('titulo', $t['seo.titulo'])
 @section('descricao', $t['seo.descricao'])
 
-@push('scripts')
-  <script src="{{ asset('js/contato.js') }}" defer></script>
-@endpush
+@php
+  // Campo com erro: classe do Bootstrap + atributos de acessibilidade.
+  $invalido = fn (string $campo) => $errors->has($campo);
+@endphp
 
 @section('conteudo')
   <x-site.cabecalho-pagina
@@ -30,9 +31,9 @@
                 <i class="bi bi-geo-alt" aria-hidden="true"></i>
                 <div>
                   <address class="mb-1" id="enderecoClinica">{{ $contato->endereco }}</address>
-                  <button type="button" class="btn-link-acao" id="btnCopiarEndereco">
-                    <i class="bi bi-copy" aria-hidden="true"></i> Copiar endereço
-                  </button>
+                  <a class="btn-link-acao" href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($contato->endereco) }}" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Abrir no Google Maps
+                  </a>
                 </div>
               </li>
               <li><i class="bi bi-telephone" aria-hidden="true"></i> <a href="{{ $contato->telefoneLink() }}">{{ $contato->telefoneFormatado() }}</a></li>
@@ -47,65 +48,112 @@
               <li @class(['hoje' => now()->isWeekend()])><span>{{ $t['horarios.fechado'] }}</span> <span>Fechado</span></li>
             </ul>
 
-            {{-- O mapa do Google só é carregado quando o visitante clica (privacidade) --}}
-            <div class="mapa-area" id="mapaArea">
-              <i class="bi bi-map" aria-hidden="true"></i>
-              <p>{{ $t['mapa.texto'] }}</p>
-              <button type="button" class="btn btn-contorno btn-sm" id="btnMapa">{{ $t['mapa.botao'] }}</button>
-            </div>
+            {{-- O mapa do Google só é carregado quando o visitante pede (privacidade):
+                 o botão é um link que recarrega a página com ?mapa=1. --}}
+            @if ($mostrarMapa)
+              <div class="mapa-area carregado" id="mapaArea">
+                <iframe class="mapa" title="Mapa com a localização da Clinitran Exames"
+                        src="https://www.google.com/maps?q={{ rawurlencode($contato->endereco) }}&amp;output=embed"
+                        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+              </div>
+            @else
+              <div class="mapa-area" id="mapaArea">
+                <i class="bi bi-map" aria-hidden="true"></i>
+                <p>{{ $t['mapa.texto'] }}</p>
+                <a class="btn btn-contorno btn-sm" id="btnMapa" href="{{ route('contato', ['mapa' => 1]) }}#mapaArea">{{ $t['mapa.botao'] }}</a>
+              </div>
+            @endif
           </aside>
         </div>
 
-        {{-- Formulário (validado com JavaScript; a mensagem é aberta no WhatsApp
-             ou no e-mail do visitante, nada é enviado ao servidor) --}}
+        {{-- Formulário: enviado ao servidor, que confere os campos e devolve o
+             link do WhatsApp ou do e-mail com a mensagem pronta (nada é gravado). --}}
         <div class="col-12 col-lg-7 revelar atraso-1">
-          <form id="formContato" class="form-clinica" novalidate>
+          <form id="formContato" class="form-clinica" action="{{ route('contato.enviar') }}#formContato" method="post" novalidate>
+            @csrf
+
+            @if ($envio && ! $envio['robo'])
+              <div id="alertaFormulario" class="alert alert-success" role="status" tabindex="-1">
+                <strong class="d-block">Tudo certo, {{ $envio['primeiroNome'] }}! Sua mensagem está pronta.</strong>
+                <span>Confira o resumo e toque no botão para enviá-la à clínica:</span>
+                <ul class="resumo-envio">
+                  <li>Assunto: {{ $envio['assunto'] }}</li>
+                  <li>Telefone: {{ $envio['telefone'] }}</li>
+                  @if ($envio['dataPreferida'])
+                    <li>Data de preferência: {{ $envio['dataPreferida'] }}</li>
+                  @endif
+                </ul>
+                @if ($envio['canal'] === 'email')
+                  <a class="btn btn-marca" href="{{ $envio['link'] }}"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Abrir meu e-mail</a>
+                @else
+                  <a class="btn btn-whatsapp" href="{{ $envio['link'] }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp me-1" aria-hidden="true"></i>Abrir o WhatsApp</a>
+                @endif
+              </div>
+            @elseif ($envio)
+              <div id="alertaFormulario" class="alert alert-success" role="status">Obrigado!</div>
+            @elseif ($errors->any())
+              <div id="alertaFormulario" class="alert alert-danger" role="alert">
+                <strong class="d-block">Verifique os campos destacados em vermelho.</strong>
+              </div>
+            @endif
+
             <div class="row g-3">
               <div class="col-12">
                 <label for="nome" class="form-label">Nome completo *</label>
-                <input type="text" class="form-control" id="nome" name="nome" placeholder="Seu nome" maxlength="80" autocomplete="name" aria-describedby="erro-nome" required>
-                <div class="invalid-feedback" id="erro-nome"></div>
+                <input type="text" @class(['form-control', 'is-invalid' => $invalido('nome')]) id="nome" name="nome" value="{{ $v['nome'] ?? '' }}"
+                       placeholder="Seu nome" maxlength="80" autocomplete="name" aria-describedby="erro-nome" required
+                       @if ($invalido('nome')) aria-invalid="true" @endif @if ($preenchido) autofocus @endif>
+                <div class="invalid-feedback" id="erro-nome">{{ $errors->first('nome') }}</div>
               </div>
               <div class="col-12 col-md-6">
                 <label for="email" class="form-label">E-mail *</label>
-                <input type="email" class="form-control" id="email" name="email" placeholder="voce@email.com" maxlength="100" autocomplete="email" aria-describedby="erro-email" required>
-                <div class="invalid-feedback" id="erro-email"></div>
+                <input type="email" @class(['form-control', 'is-invalid' => $invalido('email')]) id="email" name="email" value="{{ $v['email'] ?? '' }}"
+                       placeholder="voce@email.com" maxlength="100" autocomplete="email" aria-describedby="erro-email" required
+                       @if ($invalido('email')) aria-invalid="true" @endif>
+                <div class="invalid-feedback" id="erro-email">{{ $errors->first('email') }}</div>
               </div>
               <div class="col-12 col-md-6">
                 <label for="telefone" class="form-label">Telefone *</label>
-                <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(27) 99999-9999" maxlength="15" autocomplete="tel" inputmode="numeric" aria-describedby="erro-telefone" required>
-                <div class="invalid-feedback" id="erro-telefone"></div>
+                <input type="tel" @class(['form-control', 'is-invalid' => $invalido('telefone')]) id="telefone" name="telefone" value="{{ $v['telefone'] ?? '' }}"
+                       placeholder="(27) 99999-9999" maxlength="16" autocomplete="tel" inputmode="tel" aria-describedby="erro-telefone" required
+                       @if ($invalido('telefone')) aria-invalid="true" @endif>
+                <div class="invalid-feedback" id="erro-telefone">{{ $errors->first('telefone') }}</div>
               </div>
               <div class="col-12">
                 <label for="assunto" class="form-label">Assunto *</label>
-                <select class="form-select" id="assunto" name="assunto" aria-describedby="erro-assunto" required>
+                <select @class(['form-select', 'is-invalid' => $invalido('assunto')]) id="assunto" name="assunto" aria-describedby="erro-assunto" required
+                        @if ($invalido('assunto')) aria-invalid="true" @endif>
                   <option value="">Selecione...</option>
                   @foreach ($assuntos as $valor => $rotulo)
-                    <option value="{{ $valor }}">{{ $rotulo }}</option>
+                    <option value="{{ $valor }}" @selected(($v['assunto'] ?? '') === $valor)>{{ $rotulo }}</option>
                   @endforeach
                 </select>
-                <div class="invalid-feedback" id="erro-assunto"></div>
+                <div class="invalid-feedback" id="erro-assunto">{{ $errors->first('assunto') }}</div>
               </div>
-              {{-- Exibido apenas quando o assunto é um exame (evento change) --}}
-              <div class="col-12 d-none" id="grupoData">
+              {{-- Aparece só quando o assunto é um exame (CSS :has, sem JavaScript) --}}
+              <div class="col-12 grupo-data" id="grupoData">
                 <label for="dataPreferida" class="form-label">Data de preferência para o exame *</label>
-                <input type="date" class="form-control" id="dataPreferida" name="dataPreferida" aria-describedby="erro-dataPreferida">
-                <div class="invalid-feedback" id="erro-dataPreferida"></div>
+                <input type="date" @class(['form-control', 'is-invalid' => $invalido('dataPreferida')]) id="dataPreferida" name="dataPreferida" value="{{ $v['dataPreferida'] ?? '' }}"
+                       min="{{ $hoje }}" aria-describedby="erro-dataPreferida" @if ($invalido('dataPreferida')) aria-invalid="true" @endif>
+                <div class="invalid-feedback" id="erro-dataPreferida">{{ $errors->first('dataPreferida') }}</div>
               </div>
               <div class="col-12">
                 <label for="mensagem" class="form-label">Mensagem *</label>
-                <textarea class="form-control" id="mensagem" name="mensagem" rows="4" maxlength="500" placeholder="Como podemos ajudar?" aria-describedby="erro-mensagem contadorMensagem" required></textarea>
+                <textarea @class(['form-control', 'is-invalid' => $invalido('mensagem')]) id="mensagem" name="mensagem" rows="4" maxlength="500"
+                          placeholder="Como podemos ajudar?" aria-describedby="erro-mensagem dicaMensagem" required
+                          @if ($invalido('mensagem')) aria-invalid="true" @endif>{{ $v['mensagem'] ?? '' }}</textarea>
                 <div class="d-flex justify-content-between gap-2">
-                  <div class="invalid-feedback d-block" id="erro-mensagem"></div>
-                  <small class="contador" id="contadorMensagem">0/500</small>
+                  <div class="invalid-feedback d-block" id="erro-mensagem">{{ $errors->first('mensagem') }}</div>
+                  <small class="contador" id="dicaMensagem">Até 500 caracteres</small>
                 </div>
               </div>
               <fieldset class="col-12">
                 <legend class="form-label">Como prefere enviar? *</legend>
                 <div class="opcoes">
-                  <input type="radio" class="btn-check" name="canal" id="canalWhatsapp" value="whatsapp" checked>
+                  <input type="radio" class="btn-check" name="canal" id="canalWhatsapp" value="whatsapp" @checked(($v['canal'] ?? 'whatsapp') !== 'email')>
                   <label class="btn btn-opcao btn-opcao-claro" for="canalWhatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</label>
-                  <input type="radio" class="btn-check" name="canal" id="canalEmail" value="email">
+                  <input type="radio" class="btn-check" name="canal" id="canalEmail" value="email" @checked(($v['canal'] ?? '') === 'email')>
                   <label class="btn btn-opcao btn-opcao-claro" for="canalEmail"><i class="bi bi-envelope" aria-hidden="true"></i> E-mail</label>
                 </div>
               </fieldset>
@@ -116,16 +164,16 @@
               </div>
               <div class="col-12">
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="aceite" name="aceite" aria-describedby="erro-aceite">
+                  <input @class(['form-check-input', 'is-invalid' => $invalido('aceite')]) type="checkbox" id="aceite" name="aceite" value="1" aria-describedby="erro-aceite"
+                         @checked(! empty($v['aceite'])) @if ($invalido('aceite')) aria-invalid="true" @endif>
                   <label class="form-check-label" for="aceite">
                     Li e concordo com a
                     <a href="{{ route('privacidade') }}" target="_blank">{{ $tg['privacidade.titulo'] }}</a> (abre em outra aba). *
                   </label>
-                  <div class="invalid-feedback" id="erro-aceite"></div>
+                  <div class="invalid-feedback" id="erro-aceite">{{ $errors->first('aceite') }}</div>
                 </div>
               </div>
               <div class="col-12">
-                <div id="alertaFormulario" class="alert d-none" role="status" tabindex="-1"></div>
                 <button type="submit" class="btn btn-marca btn-lg w-100" id="btnEnviar">
                   <i class="bi bi-send me-1" aria-hidden="true"></i> <span>{{ $t['formulario.botao'] }}</span>
                 </button>

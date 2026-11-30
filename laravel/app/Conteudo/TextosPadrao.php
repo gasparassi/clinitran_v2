@@ -207,7 +207,7 @@ final class TextosPadrao
 
                 ### Como os dados são enviados
 
-                Este site **não grava nem envia** os seus dados para servidores. Ao confirmar, a mensagem é aberta no seu WhatsApp ou no seu aplicativo de e-mail, e **você decide** se quer enviá-la à clínica.
+                Este site **não grava** os seus dados. Ao enviar o formulário, eles passam pelo nosso servidor só para conferir os campos e montar a mensagem; depois ela é aberta no seu WhatsApp ou no seu aplicativo de e-mail, e **você decide** se quer enviá-la à clínica.
 
                 ### Para que usamos
 
