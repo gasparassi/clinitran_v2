@@ -32,13 +32,7 @@ final class TextosPadrao
             'hero.chip_2' => ['Topo da página', 'Selo 2 (ícone de carteira)', 'linha', 'Categorias A, B, C, D e E'],
             'hero.chip_3' => ['Topo da página', 'Selo 3 (ícone de escudo)', 'linha', 'Orientação com CNH vencida'],
 
-            // Carrossel
-            'slide_1.titulo' => ['Carrossel', 'Slide 1: título', 'linha', 'A visão em primeiro lugar'],
-            'slide_1.texto' => ['Carrossel', 'Slide 1: texto', 'linha', 'Enxergar bem é o primeiro passo para dirigir bem.'],
-            'slide_2.titulo' => ['Carrossel', 'Slide 2: título', 'linha', 'Todas as categorias'],
-            'slide_2.texto' => ['Carrossel', 'Slide 2: texto', 'linha', 'De moto a carreta: A, B, C, D e E em um só lugar.'],
-            'slide_3.titulo' => ['Carrossel', 'Slide 3: título', 'linha', 'Trânsito mais seguro'],
-            'slide_3.texto' => ['Carrossel', 'Slide 3: texto', 'linha', 'Avaliação com ética, atenção e agilidade.'],
+            // Carrossel: títulos e textos ficam na tabela slides (painel > Carrossel).
 
             // Faixa animada
             'faixa.itens' => ['Faixa animada', 'Itens da faixa', 'lista',
