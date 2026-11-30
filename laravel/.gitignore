@@ -15,9 +15,13 @@
 /auth.json
 /node_modules
 /public/build
+/public/css/filament
 /public/fonts-manifest.dev.json
+/public/fonts/filament
 /public/hot
+/public/js/filament
 /public/storage
+/public/uploads
 /storage/*.key
 /storage/pail
 /vendor
@@ -25,3 +29,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Arquivos temporários do driver NTFS (ntfs-3g)
+.fuse_hidden*

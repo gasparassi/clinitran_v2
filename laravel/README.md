@@ -1,58 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Clinitran Exames: versão Laravel com painel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Versão do site da Clinitran em **Laravel 13 + Blade**, com painel administrativo em **Filament 5** para o
+cliente alterar o conteúdo sem mexer no código. O site estático original continua na raiz do repositório.
 
-## About Laravel
+**Requisitos:** PHP 8.3+ (testado no 8.5) com as extensões `pdo_sqlite`, `intl`, `mbstring` e `zip`, e o Composer.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Como rodar
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+cd laravel
+composer install            # também publica os arquivos do Filament em public/
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed  # cria o banco SQLite e a paleta original
+php artisan make:filament-user
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Site: <http://localhost:8000>
+- Painel: <http://localhost:8000/admin> (entre com o usuário criado pelo `make:filament-user`)
 
-## Contributing
+## O que já está pronto
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Parte | Onde |
+|---|---|
+| Página inicial em Blade (layout, menu, rodapé e modal como componentes) | `resources/views/` e `app/Http/Controllers/InicioController.php` |
+| Cores da marca no banco, servidas em `/css/tema.css` | `app/Models/Cor.php` e `app/Http/Controllers/TemaCssController.php` |
+| Painel: editar as cores, restaurar a paleta original | `app/Filament/Resources/Cores/` |
+| Textos da página inicial no banco (35 campos, incluindo título e descrição para o Google) | `app/Models/Texto.php` |
+| Painel: editar os textos por seção, restaurar o texto original | `app/Filament/Resources/Textos/` |
+| Carrossel no banco: imagem, descrição, título e texto de cada slide | `app/Models/Slide.php` |
+| Painel: enviar imagens, criar, reordenar (arrastar), ocultar e restaurar slides | `app/Filament/Resources/Slides/` |
+| Página de contato em Blade (`/contato`); o endereço antigo `paginas/contato.html` redireciona mantendo os parâmetros | `resources/views/paginas/contato.blade.php` |
+| Página de serviços em Blade (`/servicos` e `/servicos/{id}`); serviços cadastrados no painel | `app/Models/Servico.php` e `app/Filament/Resources/Servicos/` |
+| Página de dúvidas em Blade (`/duvidas`); perguntas e respostas (Markdown) cadastradas no painel | `app/Models/Duvida.php` e `app/Filament/Resources/Duvidas/` |
+| Página Sobre nós em Blade (`/sobre`); textos, números e imagem da clínica editáveis em Textos do site | `resources/views/paginas/sobre.blade.php` |
+| Página do simulador em Blade (`/simulador`); textos editáveis, regras da CNH em `App\Conteudo\SimuladorCnh` | `resources/views/paginas/simulador.blade.php` |
+| Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
+| Dados de contato (telefones, e-mail, endereço, horário) | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
 
-## Code of Conduct
+### Dados de contato
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Telefones são guardados só com dígitos e DDD; a formatação "(27) 3120-3502" e os links `tel:` e `wa.me` são
+gerados a partir deles. Na política de privacidade (e em outros textos em Markdown), `{email}`, `{telefone}` e
+`{whatsapp}` e `{horario}` (ex.: "8h às 17h") são trocados pelos dados atuais.
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Imagens enviadas pelo painel
 
-## License
+Ficam em `public/uploads/` (fora do git; `slides/` para o carrossel e `paginas/` para imagens de textos, como a da página Sobre), sem precisar de `storage:link`. Em produção, essa pasta precisa ter
+permissão de escrita e entrar no backup. Aceita JPG, PNG e WebP de até 2 MB; SVG não é aceito porque pode conter
+script.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Como adicionar um texto editável
+
+1. Inclua a chave em `app/Conteudo/TextosPadrao.php`, com seção, rótulo, tipo e o texto original.
+2. Use `{{ $t['sua.chave'] }}` na view (ou `Texto::daPagina('pagina')` em outra página).
+3. Rode `php artisan db:seed --class=TextoSeeder`. Ele só cria o que falta e não apaga o que o cliente já editou.
+
+Todas as páginas do site são Blade. Os endereços do site estático (`index.html` e `paginas/*.html`) redirecionam
+para as rotas novas (301), mantendo parâmetros como `?servico=2` e `?assunto=...&mensagem=...`.
+
+## Sem JavaScript
+
+O site público não carrega nenhum JavaScript (a CSP da página usa `script-src 'none'`). Tudo é montado no servidor,
+com Blade, ou feito em CSS:
+
+| Recurso | Como funciona |
+|---|---|
+| Tema claro/escuro e pausar animação | Links que gravam a escolha em cookie (`PreferenciasController`) |
+| Status "aberto/fechado" | Calculado em PHP (`Contato::statusAtendimento`) |
+| Menu do celular, carrossel, perguntas frequentes | HTML e CSS (`:has()`, rádios/checkbox escondidos, `<details name>`) |
+| Animação de entrada, barra de progresso, menu ao rolar, botão topo | CSS com `animation-timeline` (sem suporte, o conteúdo aparece normalmente) |
+| Filtro e busca de serviços, simulador | Formulários GET, calculados no servidor (`Servico::filtrar`, `SimuladorCnh`) |
+| Formulário de contato | POST validado em PHP (`FormularioContato`); nada é gravado, nem na sessão |
+| Mapa | Link que recarrega a página com `?mapa=1` |
+| Política de privacidade e detalhes de cada serviço | Páginas próprias (`/privacidade`, `/servicos/{id}`) |
+
+O painel (`/admin`) é o Filament, que usa JavaScript próprio (Livewire).
+
+## Acesso ao painel
+
+Não há cadastro público. Todo usuário criado com `php artisan make:filament-user` pode entrar no painel
+(ver `User::canAccessPanel`).
+
+## Testes
+
+```sh
+php artisan test
+```

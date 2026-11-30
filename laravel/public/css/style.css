@@ -1,0 +1,2482 @@
+/* ==========================================================
+   Clinitran Exames - Estilo próprio (personaliza o Bootstrap 5)
+
+   Sumário
+    1. Fontes (arquivos locais)
+    2. Identidade visual: variáveis de cor e tema claro/escuro
+    3. Base e acessibilidade
+    4. Botões
+    5. Menu (navbar)
+    6. Início (hero, vídeo, carrossel)
+    7. Faixa rolante
+    8. Seções e títulos
+    9. Serviços (filtros, busca, cards, modal)
+   10. Simulador
+   11. Sobre nós (figura, números, missão/visão/valores)
+   12. Dúvidas (accordion)
+   13. Contato (informações, mapa, formulário)
+   14. Rodapé, toast e botão topo
+   15. Animações de entrada
+   16. Responsividade e movimento reduzido
+   ========================================================== */
+
+/* ---------- 1. Fontes ---------- */
+/* Exo 2 (títulos) e Nunito Sans (textos): fontes variáveis, licença SIL OFL */
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('exo-2.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('exo-2-italico.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('nunito-sans.woff2') format('woff2');
+}
+
+/* ---------- 2. Identidade visual ---------- */
+:root {
+  /* Paleta da marca (retirada da fachada da clínica) */
+  --cl-laranja: #E07B2E;          /* principal: parede da fachada */
+  --cl-laranja-escuro: #B85A16;   /* principal (tom para botões e contraste) */
+  --cl-laranja-profundo: #9C4A10;
+  --cl-dourado: #C9A227;          /* secundária: letras da placa */
+  --cl-azul: #1D5FA6;             /* destaque: placas de trânsito */
+  --cl-asfalto: #2B2F36;          /* escura: asfalto */
+  --cl-asfalto-profundo: #1A1C21;
+  --cl-placa: #FFF8F1;            /* fundo claro: branco da placa */
+  --cl-verde: #2E9E5B;
+  --cl-vermelho: #D64545;
+
+  /* Mesmas cores em R, G, B, para usar com transparência: rgba(var(--cl-laranja-rgb), 0.35).
+     Se mudar uma cor acima, mude também a versão -rgb (o CMS faz isso sozinho). */
+  --cl-laranja-rgb: 224, 123, 46;
+  --cl-laranja-escuro-rgb: 184, 90, 22;
+  --cl-laranja-profundo-rgb: 156, 74, 16;
+  --cl-dourado-rgb: 201, 162, 39;
+  --cl-azul-rgb: 29, 95, 166;
+  --cl-asfalto-rgb: 43, 47, 54;
+  --cl-asfalto-profundo-rgb: 26, 28, 33;
+  --cl-placa-rgb: 255, 248, 241;
+
+  /* Tipografia */
+  --fonte-titulo: 'Exo 2', 'Segoe UI', system-ui, sans-serif;
+  --fonte-texto: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* Formas e efeitos */
+  --raio: 18px;
+  --raio-pequeno: 12px;
+  --sombra: 0 10px 30px -12px rgba(var(--cl-asfalto-profundo-rgb), 0.25);
+  --sombra-forte: 0 24px 50px -18px rgba(var(--cl-asfalto-profundo-rgb), 0.45);
+  --gradiente-marca: linear-gradient(135deg, var(--cl-laranja-escuro), var(--cl-laranja-profundo));
+  --gradiente-placa: linear-gradient(120deg, var(--cl-dourado), var(--cl-laranja));
+  --transicao: 0.25s ease;
+  --altura-menu: 88px;
+
+  /* Bootstrap: fontes e foco */
+  --bs-body-font-family: var(--fonte-texto);
+  --bs-focus-ring-color: rgba(var(--cl-laranja-rgb), 0.35);
+}
+
+/* Tema claro */
+[data-bs-theme='light'] {
+  --cor-fundo: var(--cl-placa);
+  --cor-superficie: #FFFFFF;
+  --cor-superficie-2: #F7EDE2;
+  --cor-texto: var(--cl-asfalto);
+  --cor-texto-suave: #5A606A;
+  --cor-borda: rgba(var(--cl-asfalto-rgb), 0.12);
+  --cor-link: #A04E12;
+  --cor-vidro: rgba(var(--cl-placa-rgb), 0.72);
+
+  --bs-body-bg: var(--cor-fundo);
+  --bs-body-color: var(--cor-texto);
+  --bs-emphasis-color: var(--cl-asfalto);
+  --bs-border-color: var(--cor-borda);
+  --bs-link-color: var(--cor-link);
+  --bs-link-color-rgb: 160, 78, 18;
+  --bs-link-hover-color: var(--cl-asfalto);
+  --bs-link-hover-color-rgb: var(--cl-asfalto-rgb);
+}
+
+/* Tema escuro */
+[data-bs-theme='dark'] {
+  --cor-fundo: #121418;
+  --cor-superficie: #1C1F25;
+  --cor-superficie-2: #23272E;
+  --cor-texto: #EEE8E1;
+  --cor-texto-suave: #A9AFB8;
+  --cor-borda: rgba(255, 255, 255, 0.1);
+  --cor-link: #F0A062;
+  --cor-vidro: rgba(var(--cl-asfalto-profundo-rgb), 0.72);
+  --sombra: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+
+  --bs-body-bg: var(--cor-fundo);
+  --bs-body-color: var(--cor-texto);
+  --bs-emphasis-color: #FFFFFF;
+  --bs-border-color: var(--cor-borda);
+  --bs-link-color: var(--cor-link);
+  --bs-link-color-rgb: 240, 160, 98;
+  --bs-link-hover-color: #FFFFFF;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+}
+
+/* ---------- 3. Base e acessibilidade ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-menu);
+}
+
+body {
+  font-family: var(--fonte-texto);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar, .btn, .subtitulo {
+  font-family: var(--fonte-titulo);
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--cl-laranja);
+  color: #FFFFFF;
+}
+
+/* Foco visível em todos os elementos interativos (navegação por teclado) */
+:focus-visible {
+  outline: 3px solid var(--cl-dourado);
+  outline-offset: 3px;
+}
+
+.pular-conteudo {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cl-asfalto);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.pular-conteudo:focus {
+  top: 1rem;
+  color: #FFFFFF;
+}
+
+.barra-progresso {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1100;
+  height: 4px;
+  background: var(--gradiente-placa);
+  transform: scaleX(0);
+  transform-origin: left;
+  display: none;   /* só aparece com suporte a animação ligada à rolagem (seção 15) */
+}
+
+/* ---------- 4. Botões ---------- */
+.btn {
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: 50rem;
+  --bs-btn-padding-x: 1.4rem;
+  --bs-btn-padding-y: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: transform var(--transicao), box-shadow var(--transicao), background var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+
+.btn-lg {
+  --bs-btn-padding-x: 1.8rem;
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-font-size: 1.05rem;
+}
+
+/* Principal: laranja escuro com brilho que atravessa ao passar o mouse */
+.btn-marca {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradiente-marca);
+  color: #FFFFFF;
+  border: 0;
+  box-shadow: 0 8px 20px -8px rgba(var(--cl-laranja-escuro-rgb), 0.7);
+}
+
+.btn-marca::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.btn-marca:hover,
+.btn-marca:focus-visible {
+  color: #FFFFFF;
+  background: var(--gradiente-marca);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -10px rgba(var(--cl-laranja-escuro-rgb), 0.85);
+}
+
+.btn-marca:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-marca:active {
+  transform: translateY(0);
+}
+
+/* Vidro: usado sobre o vídeo do início */
+.btn-vidro {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.btn-vidro:hover,
+.btn-vidro:focus-visible {
+  color: var(--cl-asfalto);
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Contorno: secundário */
+.btn-contorno {
+  color: var(--cor-link);
+  background: transparent;
+  border: 2px solid currentColor;
+}
+
+.btn-contorno:hover,
+.btn-contorno:focus-visible {
+  color: #FFFFFF;
+  background: var(--cl-laranja-escuro);
+  border-color: var(--cl-laranja-escuro);
+}
+
+.btn-whatsapp {
+  color: #FFFFFF;
+  background: #1B8A4C;
+  border: 0;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus-visible {
+  color: #FFFFFF;
+  background: #146B3A;
+  transform: translateY(-2px);
+}
+
+/* Botão redondo só com ícone (tema, menu) */
+.btn-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: 1.2rem;
+  transition: transform var(--transicao), background var(--transicao), color var(--transicao);
+}
+
+.btn-icone:hover {
+  color: #FFFFFF;
+  background: var(--cl-laranja-escuro);
+  transform: rotate(-12deg);
+}
+
+/* Botão com aparência de link (abre modais, copia endereço) */
+.btn-link-acao {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-link);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-link-acao:hover {
+  color: var(--cl-laranja);
+}
+
+/* ---------- 5. Menu (navbar) ---------- */
+.navbar-vidro {
+  padding: 0.75rem 0;
+  transition: padding var(--transicao);
+}
+
+/* O menu fica dentro de uma "cápsula" de vidro flutuante */
+.navbar-capsula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  background: rgba(var(--cl-asfalto-profundo-rgb), 0.35);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: background var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.navbar-brand img {
+  transition: transform 0.6s ease;
+}
+
+.navbar-brand:hover img {
+  transform: rotate(-90deg);
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.marca-nome {
+  color: var(--cl-dourado);
+  font-family: var(--fonte-titulo);
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 800;
+  -webkit-text-stroke: 0.6px #7A5C0E;
+}
+
+.marca-slogan {
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--fonte-texto);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navbar-vidro .nav-link {
+  position: relative;
+  margin: 0 0.15rem;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 50rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  transition: color var(--transicao), background var(--transicao);
+}
+
+.navbar-vidro .nav-link:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-vidro .nav-link.active {
+  color: #FFFFFF;
+  background: var(--gradiente-marca);
+}
+
+.navbar-vidro .btn-icone {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.navbar-vidro .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Depois de rolar, o menu ganha as cores do tema: ver seção 15 (CSS puro). */
+
+/* ---------- 6. Início (hero) ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--altura-menu) + 2.5rem) 0 5.5rem;
+  overflow: hidden;
+  color: #FFFFFF;
+  background: var(--cl-asfalto-profundo) url('../imagens/estrada-poster.jpg') center / cover no-repeat;
+  isolation: isolate;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Camada escura para garantir a leitura do texto sobre o vídeo */
+.hero-sombra {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 40%, rgba(var(--cl-asfalto-profundo-rgb), 0.85), rgba(var(--cl-asfalto-profundo-rgb), 0.35) 60%),
+    linear-gradient(180deg, rgba(var(--cl-asfalto-profundo-rgb), 0.5) 0%, rgba(var(--cl-asfalto-profundo-rgb), 0.15) 40%, rgba(var(--cl-asfalto-profundo-rgb), 0.9) 100%);
+}
+
+.hero h1 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.1rem, min(5vw, 7.5vh), 3.9rem);
+  line-height: 1.05;
+}
+
+.texto-gradiente {
+  display: block;
+  background: linear-gradient(100deg, #F4CF5D, var(--cl-laranja) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lead {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.15rem;
+}
+
+/* Indicador "aberto/fechado" */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.status-pill .ponto {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #9AA0A8;
+}
+
+.status-pill.aberto .ponto {
+  background: #3DDC84;
+}
+
+.status-pill.aberto .ponto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulso 1.8s ease-out infinite;
+}
+
+.status-pill.fechado .ponto {
+  background: #FF7A6B;
+}
+
+@keyframes pulso {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.hero-chips i {
+  color: var(--cl-dourado);
+}
+
+/* Moldura de vidro em volta do carrossel */
+.moldura-vidro {
+  position: relative;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: calc(var(--raio) + 10px);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.8);
+  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+  transition: transform 0.6s ease;
+}
+
+.moldura-vidro:hover {
+  transform: perspective(1200px) rotateY(0) rotateX(0);
+}
+
+.moldura-vidro::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gradiente-placa);
+  opacity: 0.5;
+  filter: blur(18px);
+}
+
+/* Carrossel personalizado */
+/* Carrossel sem JavaScript (componente site/carrossel): rádios escondidos,
+   marcadores e setas são <label>, e a faixa desliza conforme o rádio marcado. */
+.carrossel-clinica {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+
+.carrossel-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carrossel-trilho {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.carrossel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+/* As ilustrações têm o desenho à direita: o recorte mantém esse lado visível */
+.carrossel-slide img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.carrossel-clinica .carousel-caption {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 3rem 1.5rem 2.6rem;
+  text-align: left;
+  background: linear-gradient(0deg, rgba(var(--cl-asfalto-profundo-rgb), 0.92), transparent);
+}
+
+.carrossel-clinica .carousel-caption h2 {
+  margin-bottom: 0.25rem;
+  color: var(--cl-dourado);
+}
+
+.carrossel-clinica .carousel-caption p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.carrossel-clinica .carousel-indicators {
+  justify-content: flex-start;
+  margin: 0 1.5rem 1rem;
+}
+
+.carrossel-clinica .carousel-indicators label {
+  box-sizing: content-box;
+  width: 26px;
+  height: 5px;
+  margin: 0 3px;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-radius: 50rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  background-clip: padding-box; /* a cor fica só no traço; as bordas transparentes ampliam a área de toque */
+  cursor: pointer;
+  transition: width var(--transicao), background-color var(--transicao);
+}
+
+/* Foco do teclado (o rádio é invisível): contorno nos marcadores */
+.carrossel-clinica:has(.carrossel-radio:focus-visible) .carousel-indicators {
+  outline: 2px solid var(--cl-dourado);
+  outline-offset: 4px;
+  border-radius: 50rem;
+}
+
+.carrossel-clinica .carousel-control-prev,
+.carrossel-clinica .carousel-control-next {
+  top: 1rem;
+  bottom: auto;
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(var(--cl-asfalto-profundo-rgb), 0.55);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--transicao);
+}
+
+.carrossel-clinica .carousel-control-prev { left: auto; right: 4rem; }
+.carrossel-clinica .carousel-control-next { right: 1rem; }
+
+.carrossel-clinica:hover .carousel-control-prev,
+.carrossel-clinica:hover .carousel-control-next {
+  opacity: 1;
+}
+
+.carrossel-clinica .carousel-control-prev-icon,
+.carrossel-clinica .carousel-control-next-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Slide atual (até 8 slides; ver Slide::MAXIMO) */
+.carrossel-clinica:has(#carrosselSlide1:checked) .carrossel-trilho { transform: translateX(-0%); }
+.carrossel-clinica:has(#carrosselSlide2:checked) .carrossel-trilho { transform: translateX(-100%); }
+.carrossel-clinica:has(#carrosselSlide3:checked) .carrossel-trilho { transform: translateX(-200%); }
+.carrossel-clinica:has(#carrosselSlide4:checked) .carrossel-trilho { transform: translateX(-300%); }
+.carrossel-clinica:has(#carrosselSlide5:checked) .carrossel-trilho { transform: translateX(-400%); }
+.carrossel-clinica:has(#carrosselSlide6:checked) .carrossel-trilho { transform: translateX(-500%); }
+.carrossel-clinica:has(#carrosselSlide7:checked) .carrossel-trilho { transform: translateX(-600%); }
+.carrossel-clinica:has(#carrosselSlide8:checked) .carrossel-trilho { transform: translateX(-700%); }
+
+.carrossel-clinica:has(#carrosselSlide1:checked) .carousel-indicators label:nth-child(1),
+.carrossel-clinica:has(#carrosselSlide2:checked) .carousel-indicators label:nth-child(2),
+.carrossel-clinica:has(#carrosselSlide3:checked) .carousel-indicators label:nth-child(3),
+.carrossel-clinica:has(#carrosselSlide4:checked) .carousel-indicators label:nth-child(4),
+.carrossel-clinica:has(#carrosselSlide5:checked) .carousel-indicators label:nth-child(5),
+.carrossel-clinica:has(#carrosselSlide6:checked) .carousel-indicators label:nth-child(6),
+.carrossel-clinica:has(#carrosselSlide7:checked) .carousel-indicators label:nth-child(7),
+.carrossel-clinica:has(#carrosselSlide8:checked) .carousel-indicators label:nth-child(8) {
+  width: 44px;
+  background-color: var(--cl-dourado);
+}
+
+.carrossel-clinica:has(#carrosselSlide1:checked) .carrossel-setas label[data-de="1"],
+.carrossel-clinica:has(#carrosselSlide2:checked) .carrossel-setas label[data-de="2"],
+.carrossel-clinica:has(#carrosselSlide3:checked) .carrossel-setas label[data-de="3"],
+.carrossel-clinica:has(#carrosselSlide4:checked) .carrossel-setas label[data-de="4"],
+.carrossel-clinica:has(#carrosselSlide5:checked) .carrossel-setas label[data-de="5"],
+.carrossel-clinica:has(#carrosselSlide6:checked) .carrossel-setas label[data-de="6"],
+.carrossel-clinica:has(#carrosselSlide7:checked) .carrossel-setas label[data-de="7"],
+.carrossel-clinica:has(#carrosselSlide8:checked) .carrossel-setas label[data-de="8"] {
+  display: flex;
+}
+
+/* Botão pausar vídeo e indicador de rolagem */
+.btn-video {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50rem;
+  background: rgba(var(--cl-asfalto-profundo-rgb), 0.5);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  backdrop-filter: blur(6px);
+}
+
+.btn-video:hover {
+  background: rgba(var(--cl-asfalto-profundo-rgb), 0.85);
+}
+
+.indicador-rolagem {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50rem;
+  transform: translateX(-50%);
+}
+
+.indicador-rolagem span {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--cl-dourado);
+  transform: translateX(-50%);
+  animation: rolar 1.8s ease-in-out infinite;
+}
+
+@keyframes rolar {
+  0% { opacity: 0; transform: translate(-50%, 0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 14px); }
+}
+
+/* Início no tema claro: camada creme sobre o vídeo e textos escuros,
+   para que a troca de tema já seja visível no topo da página */
+[data-bs-theme='light'] .hero {
+  color: var(--cl-asfalto);
+}
+
+[data-bs-theme='light'] .hero-sombra {
+  background:
+    linear-gradient(90deg, rgba(var(--cl-placa-rgb), 0.96) 0%, rgba(var(--cl-placa-rgb), 0.88) 45%, rgba(var(--cl-placa-rgb), 0.35) 100%),
+    linear-gradient(180deg, rgba(var(--cl-placa-rgb), 0.6) 0%, transparent 35%, rgba(var(--cl-placa-rgb), 0.95) 100%);
+}
+
+[data-bs-theme='light'] .texto-gradiente {
+  background-image: linear-gradient(100deg, var(--cl-laranja-escuro), #8A6D0F 80%);
+}
+
+[data-bs-theme='light'] .hero-lead {
+  color: #3D424A;
+}
+
+[data-bs-theme='light'] .hero .status-pill,
+[data-bs-theme='light'] .hero-chips li {
+  border-color: rgba(var(--cl-asfalto-rgb), 0.15);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-bs-theme='light'] .hero-chips i {
+  color: var(--cl-laranja-escuro);
+}
+
+[data-bs-theme='light'] .hero .btn-vidro {
+  color: var(--cl-asfalto);
+  border-color: var(--cl-asfalto);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+[data-bs-theme='light'] .hero .btn-vidro:hover,
+[data-bs-theme='light'] .hero .btn-vidro:focus-visible {
+  color: #FFFFFF;
+  background: var(--cl-asfalto);
+}
+
+[data-bs-theme='light'] .btn-video {
+  border-color: rgba(var(--cl-asfalto-rgb), 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--cl-asfalto);
+}
+
+[data-bs-theme='light'] .indicador-rolagem {
+  border-color: rgba(var(--cl-asfalto-rgb), 0.5);
+}
+
+/* Páginas internas no tema claro: cápsula quase opaca sobre o cabeçalho escuro */
+[data-bs-theme='light'] .pagina-interna .navbar-capsula {
+  background: rgba(var(--cl-placa-rgb), 0.94);
+}
+
+/* Menu no topo da página, no tema claro */
+[data-bs-theme='light'] .navbar-capsula {
+  border-color: var(--cor-borda);
+  background: rgba(var(--cl-placa-rgb), 0.6);
+}
+
+[data-bs-theme='light'] .navbar-vidro .marca-slogan,
+[data-bs-theme='light'] .navbar-vidro .nav-link {
+  color: var(--cl-asfalto);
+}
+
+[data-bs-theme='light'] .navbar-vidro .nav-link:hover {
+  color: var(--cl-asfalto);
+  background: var(--cor-superficie-2);
+}
+
+[data-bs-theme='light'] .navbar-vidro .nav-link.active {
+  color: #FFFFFF;
+}
+
+[data-bs-theme='light'] .navbar-vidro .btn-icone {
+  border-color: var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cl-asfalto);
+}
+
+/* ---------- 7. Faixa rolante ---------- */
+/* Envoltório que esconde o texto que passa das bordas (evita rolagem lateral) */
+.faixa-envoltorio {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.faixa-rolante {
+  overflow: hidden;
+  padding: 0.9rem 0;
+  background: var(--gradiente-marca);
+  color: #FFFFFF;
+  box-shadow: 0 10px 30px -12px rgba(var(--cl-laranja-escuro-rgb), 0.6);
+}
+
+.faixa-trilho {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  animation: deslizar 32s linear infinite;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.faixa-trilho i {
+  color: var(--cl-dourado);
+  font-size: 0.5rem;
+}
+
+.faixa-rolante:hover .faixa-trilho {
+  animation-play-state: paused;
+}
+
+@keyframes deslizar {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 8. Seções e títulos ---------- */
+.secao {
+  position: relative;
+  padding: 6rem 0;
+}
+
+.secao-suave {
+  background: var(--cor-superficie-2);
+}
+
+/* Seção escura com a faixa da estrada desenhada ao fundo */
+.secao-escura {
+  color: #EEE8E1;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(var(--cl-dourado-rgb), 0.35) 46px 86px) center bottom 2.2rem / 100% 5px no-repeat,
+    radial-gradient(ellipse at 85% 0%, rgba(var(--cl-laranja-rgb), 0.22), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(var(--cl-azul-rgb), 0.25), transparent 50%),
+    var(--cl-asfalto-profundo);
+}
+
+.secao-escura .titulo-secao h2 {
+  color: #FFFFFF;
+}
+
+.secao-escura .titulo-secao p {
+  color: #C3C8CF;
+}
+
+.titulo-secao {
+  max-width: 46rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.titulo-secao h2,
+#sobre h2 {
+  position: relative;
+  padding-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+/* Faixa laranja inclinada sob o título (como a pintura da estrada) */
+.titulo-secao h2::after,
+#sobre h2::after,
+.cabecalho-pagina h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 72px;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--cl-laranja) 0 18px, transparent 18px 26px);
+  transform: translateX(-50%) skewX(-30deg);
+}
+
+#sobre h2::after,
+.cabecalho-pagina h1::after {
+  left: 0;
+  transform: skewX(-30deg);
+}
+
+.titulo-secao p {
+  color: var(--cor-texto-suave);
+}
+
+.subtitulo {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(var(--cl-dourado-rgb), 0.45);
+  border-radius: 50rem;
+  background: rgba(var(--cl-dourado-rgb), 0.12);
+  color: #8A6D0F;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-bs-theme='dark'] .subtitulo,
+.secao-escura .subtitulo {
+  color: #E6C25A;
+}
+
+/* Cabeçalho das páginas internas (faixa escura com título e trilha) */
+.cabecalho-pagina {
+  position: relative;
+  padding: calc(var(--altura-menu) + 3.5rem) 0 3.5rem;
+  overflow: hidden;
+  color: #FFFFFF;
+  background:
+    linear-gradient(90deg, rgba(var(--cl-asfalto-profundo-rgb), 0.96) 0%, rgba(var(--cl-asfalto-profundo-rgb), 0.8) 55%, rgba(var(--cl-asfalto-profundo-rgb), 0.55) 100%),
+    var(--cl-asfalto-profundo) url('../imagens/estrada-poster.jpg') center 65% / cover no-repeat;
+  isolation: isolate;
+}
+
+/* Faixa dourada tracejada na base, como a pintura da estrada */
+.cabecalho-pagina::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--cl-dourado) 0 40px, transparent 40px 70px);
+  opacity: 0.8;
+}
+
+.cabecalho-pagina h1 {
+  position: relative;
+  max-width: 40rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.cabecalho-pagina p {
+  max-width: 40rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.1rem;
+}
+
+.cabecalho-pagina .subtitulo {
+  color: #E6C25A;
+}
+
+/* Trilha de navegação (breadcrumb do Bootstrap personalizado) */
+.breadcrumb-clinica {
+  --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.5);
+  --bs-breadcrumb-item-active-color: #E6C25A;
+  margin-bottom: 1.2rem;
+  font-size: 0.92rem;
+}
+
+.breadcrumb-clinica a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.breadcrumb-clinica a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Cards de atalho da página inicial (o card inteiro é um link) */
+.card-atalho {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.card-atalho .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 2rem;
+}
+
+.card-atalho .h4 {
+  margin: 0.4rem 0 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+}
+
+.card-atalho:hover,
+.card-atalho:focus-visible {
+  color: var(--cor-texto);
+  border-color: rgba(var(--cl-laranja-rgb), 0.5);
+  box-shadow: var(--sombra-forte);
+  transform: translateY(-6px);
+}
+
+.atalho-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  color: var(--cor-link);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+.atalho-seta i {
+  transition: transform var(--transicao);
+}
+
+.card-atalho:hover .atalho-seta i {
+  transform: translateX(5px);
+}
+
+/* Faixa de chamada para ação (agendar, simulador) */
+.chamada-final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem;
+  border-radius: var(--raio);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(var(--cl-laranja-rgb), 0.35), transparent 60%),
+    var(--cl-asfalto);
+  color: #EEE8E1;
+  box-shadow: var(--sombra-forte);
+}
+
+.chamada-final h2 {
+  margin-bottom: 0.4rem;
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* ---------- 9. Serviços ---------- */
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50rem;
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.btn-filtro {
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-padding-y: 0.45rem;
+  color: var(--cor-texto);
+  background: transparent;
+  border: 0;
+}
+
+.btn-filtro:hover {
+  color: var(--cor-texto);
+  background: var(--cor-superficie-2);
+}
+
+.btn-filtro.ativo,
+.btn-filtro.ativo:hover {
+  color: #FFFFFF;
+  background: var(--cl-asfalto);
+}
+
+[data-bs-theme='dark'] .btn-filtro.ativo {
+  color: var(--cl-asfalto);
+  background: var(--cl-placa);
+}
+
+.busca {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.busca i {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  color: var(--cor-texto-suave);
+  transform: translateY(-50%);
+}
+
+.busca .form-control {
+  padding-left: 2.6rem;
+  border-radius: 50rem;
+  background: var(--cor-superficie-2);
+  border-color: transparent;
+}
+
+/* Card de serviço com "holofote" ao passar o mouse (centralizado no topo) */
+.card-servico {
+  --x: 50%;
+  --y: 0%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+  animation: surgir 0.45s ease both;
+}
+
+.card-servico::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--x) var(--y), rgba(var(--cl-laranja-rgb), 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity var(--transicao);
+  pointer-events: none;
+}
+
+.card-servico:hover {
+  border-color: rgba(var(--cl-laranja-rgb), 0.5);
+  box-shadow: var(--sombra-forte);
+  transform: translateY(-6px);
+}
+
+.card-servico:hover::before {
+  opacity: 1;
+}
+
+.card-servico .card-body {
+  padding: 1.75rem;
+}
+
+.card-icone {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1.2rem;
+  border-radius: 16px;
+  background: var(--gradiente-placa);
+  color: #FFFFFF;
+  font-size: 1.7rem;
+  box-shadow: 0 10px 20px -10px rgba(var(--cl-laranja-rgb), 0.8);
+  transition: transform 0.4s ease;
+}
+
+.card-servico:hover .card-icone {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--cor-link);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-servico .card-title {
+  font-size: 1.3rem;
+}
+
+.card-servico .card-text {
+  color: var(--cor-texto-suave);
+}
+
+.card-servico .btn-detalhes {
+  align-self: flex-start;
+}
+
+.card-servico .btn-detalhes i {
+  transition: transform var(--transicao);
+}
+
+.card-servico .btn-detalhes:hover i {
+  transform: translateX(4px);
+}
+
+.sem-resultados {
+  padding: 3rem 1rem;
+  border: 2px dashed var(--cor-borda);
+  border-radius: var(--raio);
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.sem-resultados i {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Modais personalizados */
+.modal-clinica .modal-content {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-forte);
+}
+
+.modal-clinica .modal-header {
+  gap: 0.75rem;
+  padding: 1.2rem 1.5rem;
+  border: 0;
+  border-top: 5px solid var(--cl-laranja);
+  background: var(--cl-asfalto);
+  color: #FFFFFF;
+}
+
+.modal-clinica .modal-title {
+  flex: 1;
+  font-size: 1.3rem;
+}
+
+.modal-icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradiente-placa);
+  font-size: 1.3rem;
+}
+
+.modal-clinica .modal-body {
+  padding: 1.5rem;
+}
+
+.modal-clinica .modal-body h3 {
+  margin-top: 1.2rem;
+  font-weight: 800;
+}
+
+.modal-clinica .modal-footer {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.lista-check {
+  padding-left: 0;
+  list-style: none;
+}
+
+.lista-check li {
+  position: relative;
+  margin-bottom: 0.35rem;
+  padding-left: 1.7rem;
+}
+
+.lista-check li::before {
+  content: '\F272'; /* bi-check2 do Bootstrap Icons */
+  position: absolute;
+  left: 0;
+  color: var(--cl-laranja);
+  font-family: 'bootstrap-icons';
+  font-weight: 700;
+}
+
+/* ---------- 10. Simulador ---------- */
+.painel-vidro {
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.pergunta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.numero-passo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--cl-dourado);
+  color: var(--cl-asfalto);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-opcao {
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: 0.55rem;
+  gap: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #EEE8E1;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-opcao:hover {
+  color: #FFFFFF;
+  border-color: var(--cl-dourado);
+  background: rgba(var(--cl-dourado-rgb), 0.12);
+}
+
+.btn-check:checked + .btn-opcao {
+  color: var(--cl-asfalto);
+  border-color: var(--cl-dourado);
+  background: var(--cl-dourado);
+  box-shadow: 0 8px 20px -10px rgba(var(--cl-dourado-rgb), 0.9);
+}
+
+.btn-check:disabled + .btn-opcao {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
+
+.btn-check:focus-visible + .btn-opcao {
+  outline: 3px solid var(--cl-dourado);
+  outline-offset: 2px;
+}
+
+.opcoes-categoria .btn-opcao {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Versão das opções para fundo claro (formulário de contato) */
+.btn-opcao-claro {
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+  background: var(--cor-superficie-2);
+}
+
+.btn-opcao-claro:hover {
+  color: var(--cor-texto);
+}
+
+.btn-check:checked + .btn-opcao-claro {
+  color: #FFFFFF;
+  border-color: var(--cl-laranja-escuro);
+  background: var(--gradiente-marca);
+}
+
+.dica {
+  min-height: 1.5rem;
+  margin: 0.75rem 0 0;
+  color: #C3C8CF;
+  font-size: 0.92rem;
+}
+
+.secao-escura .form-label {
+  color: #DDD7CF;
+  font-weight: 600;
+}
+
+.secao-escura .form-control {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  color-scheme: dark;
+}
+
+.secao-escura .form-control:focus {
+  border-color: var(--cl-dourado);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 0.25rem rgba(var(--cl-dourado-rgb), 0.25);
+}
+
+.secao-escura .invalid-feedback {
+  color: #FF9C8F;
+}
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0.3rem;
+}
+
+.interruptor .form-check-input {
+  flex-shrink: 0;
+  float: none;
+  width: 3em;
+  height: 1.5em;
+  margin: 0;
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.interruptor .form-check-input:checked {
+  border-color: var(--cl-dourado);
+  background-color: var(--cl-dourado);
+}
+
+.interruptor .form-check-label {
+  line-height: 1.35;
+  color: #DDD7CF;
+  cursor: pointer;
+}
+
+/* Painel com o resultado do simulador */
+.painel-resultado {
+  position: relative;
+  padding: 2rem;
+  border-radius: var(--raio);
+  background: var(--cl-placa);
+  color: var(--cl-asfalto);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.8);
+}
+
+.painel-resultado::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  border-radius: var(--raio) var(--raio) 0 0;
+  background: var(--gradiente-placa);
+}
+
+.painel-resultado h2 {
+  margin-bottom: 1.2rem;
+}
+
+.roteiro {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Linha tracejada ligando as etapas, como a faixa da estrada */
+.roteiro::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 17px;
+  width: 3px;
+  background: repeating-linear-gradient(180deg, var(--cl-laranja) 0 10px, transparent 10px 16px);
+}
+
+.roteiro li {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.45rem 0;
+  animation: surgir 0.4s ease both;
+}
+
+.roteiro li:nth-child(2) { animation-delay: 0.06s; }
+.roteiro li:nth-child(3) { animation-delay: 0.12s; }
+.roteiro li:nth-child(4) { animation-delay: 0.18s; }
+.roteiro li:nth-child(5) { animation-delay: 0.24s; }
+
+.roteiro-icone {
+  position: relative;
+  display: grid;
+  flex: 0 0 37px;
+  place-items: center;
+  height: 37px;
+  border-radius: 50%;
+  background: var(--cl-asfalto);
+  color: #FFFFFF;
+}
+
+.roteiro li.opcional .roteiro-icone {
+  background: var(--cl-azul);
+}
+
+.roteiro strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+}
+
+.roteiro small {
+  color: #5A606A;
+}
+
+.validade {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cl-asfalto);
+  color: #FFFFFF;
+}
+
+.validade i {
+  color: var(--cl-dourado);
+  font-size: 1.8rem;
+}
+
+.validade strong {
+  color: var(--cl-dourado);
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+}
+
+.aviso-legal {
+  margin: 1.2rem 0 0;
+  color: #5A606A;
+  font-size: 0.85rem;
+}
+
+/* ---------- 11. Sobre nós ---------- */
+.figura-clinica {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  margin: 0;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.4s ease-out;
+}
+
+/* Inclinação 3D ao passar o mouse (antes seguia o ponteiro via JavaScript) */
+.figura-clinica:hover {
+  --rx: 3deg;
+  --ry: -6deg;
+}
+
+.figura-clinica img {
+  border-radius: calc(var(--raio) + 6px);
+  box-shadow: var(--sombra-forte);
+}
+
+.figura-clinica::before {
+  content: '';
+  position: absolute;
+  inset: 8% -4% -6% 10%;
+  z-index: -1;
+  border-radius: calc(var(--raio) + 6px);
+  background: repeating-linear-gradient(-45deg, var(--cl-laranja) 0 14px, transparent 14px 28px);
+  opacity: 0.25;
+}
+
+.selo-flutuante {
+  position: absolute;
+  bottom: -1.2rem;
+  left: -0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-forte);
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+.selo-flutuante i {
+  color: var(--cl-laranja);
+  font-size: 1.6rem;
+}
+
+.selo-flutuante span {
+  line-height: 1.2;
+}
+
+.selo-flutuante strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+}
+
+@keyframes flutuar {
+  50% { transform: translateY(-8px); }
+}
+
+.numeros dd {
+  margin: 0;
+  padding: 1rem 0.5rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.numero {
+  display: block;
+  background: var(--gradiente-placa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--fonte-titulo);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.numeros small {
+  display: block;
+  color: var(--cor-texto-suave);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.card-valor {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.card-valor:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-forte);
+}
+
+.card-valor .card-body {
+  padding: 2rem;
+}
+
+.icone-circulo {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: rgba(var(--cl-laranja-rgb), 0.14);
+  color: var(--cl-laranja);
+  font-size: 1.6rem;
+}
+
+/* ---------- 12. Dúvidas (accordion) ---------- */
+.acordeao-clinica {
+  --bs-accordion-bg: var(--cor-superficie);
+  --bs-accordion-border-color: var(--cor-borda);
+  --bs-accordion-border-radius: var(--raio);
+  --bs-accordion-inner-border-radius: var(--raio);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--cl-laranja-rgb), 0.25);
+  --bs-accordion-active-bg: var(--cor-superficie);
+  --bs-accordion-active-color: var(--cor-link);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.acordeao-clinica .accordion-item {
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.acordeao-clinica .accordion-button {
+  padding: 1.2rem 1.4rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Acordeão com <details> (sem JavaScript). O <summary> usa as classes do
+   Bootstrap com "collapsed"; o estado aberto vem de details[open]. */
+.acordeao-clinica summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.acordeao-clinica summary::-webkit-details-marker {
+  display: none;
+}
+
+.acordeao-clinica details[open] > .accordion-button {
+  color: var(--bs-accordion-active-color);
+  background-color: var(--bs-accordion-active-bg);
+  box-shadow: inset 4px 0 0 var(--cl-laranja);
+}
+
+.acordeao-clinica details[open] > .accordion-button::after {
+  background-image: var(--bs-accordion-btn-active-icon);
+  transform: var(--bs-accordion-btn-icon-transform);
+}
+
+.acordeao-clinica .accordion-button:focus-visible {
+  z-index: 3;
+  outline: 0;
+  box-shadow: var(--bs-accordion-btn-focus-box-shadow);
+}
+
+.acordeao-clinica .accordion-body {
+  padding-top: 0;
+}
+
+.acordeao-clinica .accordion-body {
+  padding: 0 1.4rem 1.3rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- 13. Contato ---------- */
+.info-contato {
+  position: relative;
+  padding: 2rem;
+  border-top: 6px solid var(--cl-laranja);
+  border-radius: var(--raio);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(var(--cl-laranja-rgb), 0.25), transparent 60%),
+    var(--cl-asfalto);
+  color: #EEE8E1;
+  box-shadow: var(--sombra-forte);
+}
+
+.info-contato a:not(.btn),
+.info-contato .btn-link-acao {
+  color: #F4CF5D;
+}
+
+.info-contato a:not(.btn):hover,
+.info-contato .btn-link-acao:hover {
+  color: #FFFFFF;
+}
+
+.info-contato h2 {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.status-claro {
+  color: #FFFFFF;
+}
+
+.lista-contato li {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.lista-contato > li > i {
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cl-laranja);
+}
+
+.lista-contato li > a {
+  align-self: center;
+}
+
+.lista-contato address {
+  font-style: normal;
+}
+
+.lista-contato .btn-link-acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  font-size: 0.88rem;
+}
+
+/* Caixa de seleção do aceite um pouco maior (mais fácil de tocar) */
+.form-clinica .form-check-input {
+  width: 1.3em;
+  height: 1.3em;
+  margin-top: 0.15em;
+}
+
+.form-clinica .form-check-label {
+  padding-left: 0.3rem;
+}
+
+.horarios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+/* Linha do dia atual (marcada pelo JavaScript) */
+.horarios li.hoje {
+  border-bottom-color: transparent;
+  background: rgba(var(--cl-dourado-rgb), 0.18);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.mapa-area {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: var(--raio-pequeno);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.mapa-area > i {
+  color: var(--cl-dourado);
+  font-size: 1.8rem;
+}
+
+.mapa-area p {
+  margin: 0;
+  color: #C3C8CF;
+}
+
+.mapa-area .btn-contorno {
+  color: #F4CF5D;
+}
+
+.mapa-area.carregado {
+  padding: 0;
+  border: 0;
+}
+
+.mapa {
+  width: 100%;
+  height: 240px;
+  border: 0;
+  border-radius: var(--raio-pequeno);
+}
+
+.form-clinica {
+  height: 100%;
+  padding: 2rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.form-clinica .form-label,
+.form-clinica legend {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.form-clinica .form-control,
+.form-clinica .form-select {
+  padding: 0.7rem 1rem;
+  border-color: var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-superficie-2);
+}
+
+.form-clinica .form-control:focus,
+.form-clinica .form-select:focus {
+  border-color: var(--cl-laranja);
+  background-color: var(--cor-superficie);
+  box-shadow: 0 0 0 0.25rem rgba(var(--cl-laranja-rgb), 0.2);
+}
+
+.form-clinica .form-control.is-invalid,
+.form-clinica .form-select.is-invalid {
+  border-color: var(--cl-vermelho);
+}
+
+.form-clinica .form-control.is-valid,
+.form-clinica .form-select.is-valid {
+  border-color: var(--cl-verde);
+}
+
+.form-check-input:checked {
+  border-color: var(--cl-laranja-escuro);
+  background-color: var(--cl-laranja-escuro);
+}
+
+.form-check-input:focus {
+  border-color: var(--cl-laranja);
+  box-shadow: 0 0 0 0.25rem rgba(var(--cl-laranja-rgb), 0.25);
+}
+
+.contador {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: var(--cor-texto-suave);
+}
+
+.contador.limite {
+  color: var(--cl-vermelho);
+  font-weight: 700;
+}
+
+/* Honeypot: fora da tela para pessoas, visível para robôs */
+.campo-oculto {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-clinica .alert {
+  border: 0;
+  border-left: 5px solid;
+  border-radius: var(--raio-pequeno);
+}
+
+.resumo-envio {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.resumo-envio li {
+  line-height: 1.4;
+}
+
+/* ---------- 14. Rodapé, toast e botão topo ---------- */
+.rodape {
+  position: relative;
+  padding: 4.5rem 0 1.5rem;
+  border-top: 6px solid var(--cl-laranja);
+  background: var(--cl-asfalto-profundo);
+  color: #C3C8CF;
+}
+
+.logo-rodape {
+  width: 260px;
+  height: auto;
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cl-placa);
+}
+
+.rodape h2 {
+  margin-bottom: 1rem;
+  color: var(--cl-dourado);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rodape li {
+  margin-bottom: 0.45rem;
+}
+
+.rodape a,
+.rodape .btn-link-acao {
+  color: #EEE8E1;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.rodape a:hover,
+.rodape .btn-link-acao:hover {
+  color: var(--cl-laranja);
+}
+
+.redes {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 1.15rem;
+  transition: background var(--transicao), transform var(--transicao);
+}
+
+.redes a:hover {
+  color: #FFFFFF;
+  background: var(--cl-laranja-escuro);
+  transform: translateY(-3px);
+}
+
+.rodape hr {
+  margin: 2.5rem 0 1.5rem;
+  border-color: rgba(255, 255, 255, 0.15);
+  opacity: 1;
+}
+
+.rodape-final {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.toast-clinica {
+  border: 0;
+  border-left: 5px solid var(--cl-dourado);
+  border-radius: var(--raio-pequeno);
+  background: var(--cl-asfalto);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-topo {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gradiente-marca);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  box-shadow: var(--sombra-forte);
+  transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
+}
+
+.btn-topo:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- 15. Efeitos ligados à rolagem (CSS puro, sem JavaScript) ---------- */
+/*
+   Usam animation-timeline (Chrome, Edge e Safari recentes). Sem suporte, nada
+   fica escondido: o conteúdo aparece direto, o menu já vem no estilo "rolado",
+   o botão de topo fica sempre visível e a barra de progresso não aparece.
+*/
+
+/* Menu no estilo "rolado" (valores usados nos dois casos abaixo) */
+@keyframes menu-rolado        { to { padding: 0.4rem 0; } }
+@keyframes capsula-rolada     { to { background: var(--cor-vidro); border-color: var(--cor-borda); box-shadow: var(--sombra); } }
+@keyframes texto-menu-rolado  { to { color: var(--cor-texto); } }
+@keyframes icone-menu-rolado  { to { background: var(--cor-superficie); border-color: var(--cor-borda); color: var(--cor-texto); } }
+
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes progresso-leitura {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes mostrar-topo {
+  from { opacity: 0; visibility: hidden; transform: translateY(20px); }
+  to   { opacity: 1; visibility: visible; transform: none; }
+}
+
+@keyframes surgir-numero {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: scroll()) {
+  /* Menu: muda de estilo nos primeiros 60px de rolagem */
+  .navbar-vidro,
+  .navbar-vidro .navbar-capsula,
+  .navbar-vidro .marca-slogan,
+  .navbar-vidro .nav-link:not(.active),
+  .navbar-vidro .btn-icone {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 60px;
+  }
+  .navbar-vidro { animation-name: menu-rolado; }
+  .navbar-vidro .navbar-capsula { animation-name: capsula-rolada; }
+  .navbar-vidro .marca-slogan,
+  .navbar-vidro .nav-link:not(.active) { animation-name: texto-menu-rolado; }
+  .navbar-vidro .btn-icone { animation-name: icone-menu-rolado; }
+
+  /* Barra de progresso da leitura */
+  .barra-progresso {
+    display: block;
+    animation: progresso-leitura linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Botão "voltar ao topo": aparece depois de ~500px */
+  .btn-topo {
+    animation: mostrar-topo linear both;
+    animation-timeline: scroll(root);
+    animation-range: 400px 500px;
+  }
+}
+
+/* Sem suporte: menu já no estilo "rolado" (o fundo do topo pode ser claro ou escuro) */
+@supports not (animation-timeline: scroll()) {
+  .navbar-vidro { padding: 0.4rem 0; }
+  .navbar-vidro .navbar-capsula { background: var(--cor-vidro); border-color: var(--cor-borda); box-shadow: var(--sombra); }
+  .navbar-vidro .marca-slogan,
+  .navbar-vidro .nav-link:not(.active) { color: var(--cor-texto); }
+  .navbar-vidro .btn-icone { background: var(--cor-superficie); border-color: var(--cor-borda); color: var(--cor-texto); }
+}
+
+/* Entrada dos blocos ao aparecerem na tela */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revelar {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .revelar.atraso-1 { animation-range: entry 10% entry 55%; }
+    .revelar.atraso-2 { animation-range: entry 20% entry 65%; }
+
+    .numero {
+      animation: surgir-numero linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 70%;
+    }
+  }
+}
+
+/* ---------- 16. Responsividade e movimento reduzido ---------- */
+@media (max-width: 991.98px) {
+  :root {
+    --altura-menu: 76px;
+  }
+
+  .navbar-capsula {
+    border-radius: 22px;
+  }
+
+  .navbar-collapse {
+    order: 3;
+    display: none;
+    flex-basis: 100%;
+  }
+
+  /* Menu do celular aberto pelo checkbox #menuAlternar (sem JavaScript) */
+  .navbar-capsula:has(.menu-alternar:checked) .navbar-collapse {
+    display: block;
+  }
+
+  .navbar-vidro .navbar-nav {
+    padding-top: 0.75rem;
+  }
+
+  .navbar-vidro .nav-link {
+    margin: 0.1rem 0;
+  }
+
+  /* Menu aberto no celular: fundo sólido para leitura (sem a animação de rolagem) */
+  .navbar-vidro .navbar-capsula:has(.menu-alternar:checked) {
+    animation: none;
+    background: var(--cor-superficie);
+    border-color: var(--cor-borda);
+  }
+
+  .navbar-capsula:has(.menu-alternar:checked) .nav-link:not(.active),
+  .navbar-capsula:has(.menu-alternar:checked) .marca-slogan {
+    animation: none;
+    color: var(--cor-texto);
+  }
+
+  .moldura-vidro {
+    transform: none;
+  }
+
+  /* O fundo listrado da fachada não pode passar da borda da tela */
+  .figura-clinica::before {
+    inset: 6% 0 -5% 8%;
+  }
+
+  .secao {
+    padding: 4.5rem 0;
+  }
+
+  .barra-filtros {
+    border-radius: var(--raio);
+  }
+
+  .busca {
+    max-width: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .status-pill {
+    font-size: 0.8rem;
+  }
+
+  .marca-slogan {
+    display: none;
+  }
+
+  .hero {
+    padding-bottom: 6.5rem;
+  }
+
+  .btn-video .btn-video-texto {
+    display: none;
+  }
+
+  .indicador-rolagem {
+    display: none;
+  }
+
+  .painel-vidro,
+  .painel-resultado,
+  .form-clinica,
+  .info-contato {
+    padding: 1.4rem;
+  }
+
+  .carrossel-clinica .carousel-caption {
+    padding: 2rem 1rem 2.2rem;
+  }
+
+  .carrossel-clinica .carousel-caption p {
+    display: none;
+  }
+
+  .numero {
+    font-size: 2rem;
+  }
+}
+
+/* Notebooks com tela baixa (ex.: 1366x768, 1280x720): início mais compacto */
+@media (min-width: 992px) and (max-height: 820px) {
+  .hero {
+    padding-top: calc(var(--altura-menu) + 1rem);
+    padding-bottom: 4rem;
+  }
+
+  .status-pill {
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-lead {
+    margin-bottom: 1.4rem;
+  }
+
+  .moldura-vidro {
+    max-width: 560px;
+    margin-left: auto;
+  }
+}
+
+/* Celular deitado: menos espaço vertical */
+@media (max-width: 991.98px) and (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--altura-menu) + 1.5rem);
+  }
+
+  .moldura-vidro {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .indicador-rolagem {
+    display: none;
+  }
+}
+
+/* Telas Full HD largas e 2K/4K: conteúdo mais largo e textos proporcionalmente maiores */
+@media (min-width: 1800px) {
+  html {
+    font-size: 17px;
+  }
+
+  .container {
+    max-width: 1560px;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 19px;
+  }
+
+  .container {
+    max-width: 1880px;
+  }
+}
+
+/* Respeita quem pediu menos movimento nas configurações do sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .faixa-trilho {
+    animation: none;
+  }
+
+}
+
+/* ---------- Textos formatados pelo painel (Markdown) ---------- */
+/* Os títulos "###" ficam do tamanho dos antigos <h3 class="h6">. */
+.texto-formatado h3,
+.texto-formatado h4 {
+  font-size: 1rem;
+}
+
+.texto-formatado > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Animação pausada pelo visitante (cookie, sem JavaScript) ---------- */
+/* O vídeo nem é enviado (ver inicio.blade.php); aqui param a faixa e o indicador. */
+.animacao-pausada .faixa-trilho,
+.animacao-pausada .indicador-rolagem span {
+  animation: none;
+}
+
+/* Quem pede menos movimento no sistema também fica só com a imagem de fundo. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
+/* ---------- Menu do celular (checkbox, sem JavaScript) ---------- */
+.menu-alternar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-alternar:focus-visible + .navbar-toggler {
+  outline: 2px solid var(--cl-dourado);
+  outline-offset: 2px;
+}
+
+.navbar-toggler {
+  cursor: pointer;
+}
+
+/* ---------- Simulador sem JavaScript ---------- */
+/* Dica: o servidor manda as 5; aparece só a da categoria marcada. */
+.dicas-categoria .dica {
+  display: none;
+}
+#formSimulador:has(#catA:checked) .dica[data-categoria="A"],
+#formSimulador:has(#catB:checked) .dica[data-categoria="B"],
+#formSimulador:has(#catC:checked) .dica[data-categoria="C"],
+#formSimulador:has(#catD:checked) .dica[data-categoria="D"],
+#formSimulador:has(#catE:checked) .dica[data-categoria="E"] {
+  display: block;
+}
+
+.dica-aviso {
+  color: var(--cl-dourado);
+}
+
+/* Categorias que não se aplicam à situação marcada ficam esmaecidas
+   (o servidor ajusta a categoria ao enviar, se preciso). */
+#formSimulador:has(#sitPrimeira:checked) label[for="catC"],
+#formSimulador:has(#sitPrimeira:checked) label[for="catD"],
+#formSimulador:has(#sitPrimeira:checked) label[for="catE"],
+#formSimulador:has(#sitAdicao:checked) label[for="catC"],
+#formSimulador:has(#sitAdicao:checked) label[for="catD"],
+#formSimulador:has(#sitAdicao:checked) label[for="catE"],
+#formSimulador:has(#sitMudanca:checked) label[for="catA"],
+#formSimulador:has(#sitMudanca:checked) label[for="catB"] {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+/* ---------- Formulário de contato sem JavaScript ---------- */
+/* A data de preferência só aparece quando o assunto é um exame. */
+#formContato:has(#assunto option[value=""]:checked) .grupo-data,
+#formContato:has(#assunto option[value="Dúvidas"]:checked) .grupo-data,
+#formContato:has(#assunto option[value="Outro"]:checked) .grupo-data {
+  display: none;
+}
+
