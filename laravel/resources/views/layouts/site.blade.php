@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="light">
+<html lang="pt-BR" data-bs-theme="{{ $tema }}"@if ($animacaoPausada) class="animacao-pausada"@endif>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,8 +35,6 @@
   <link rel="stylesheet" href="{{ route('tema.css') }}">
   @stack('estilos')
 
-  {{-- Aplica o tema claro/escuro antes de desenhar a página (evita "piscar") --}}
-  <script src="{{ asset('js/tema.js') }}"></script>
 </head>
 {{-- Páginas internas usam class="pagina-interna" (menu com fundo no tema claro) --}}
 <body @isset($classeBody) class="{{ $classeBody }}" @endisset>

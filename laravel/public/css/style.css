@@ -2271,3 +2271,18 @@ h1, h2, h3 {
 .texto-formatado > :last-child {
   margin-bottom: 0;
 }
+
+/* ---------- Animação pausada pelo visitante (cookie, sem JavaScript) ---------- */
+/* O vídeo nem é enviado (ver inicio.blade.php); aqui param a faixa e o indicador. */
+.animacao-pausada .faixa-trilho,
+.animacao-pausada .indicador-rolagem span {
+  animation: none;
+}
+
+/* Quem pede menos movimento no sistema também fica só com a imagem de fundo. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+

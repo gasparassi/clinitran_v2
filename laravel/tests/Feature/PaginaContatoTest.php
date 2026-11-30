@@ -46,7 +46,8 @@ class PaginaContatoTest extends TestCase
             $response->assertSee('id="'.$id.'"', false);
         }
 
-        $response->assertSee('data-dias="1,2,3,4,5"', false)
+        // O destaque do dia de hoje agora vem do servidor (classe "hoje").
+        $response->assertSee('id="listaHorarios"', false)
             ->assertSee('js/contato.js')
             ->assertSee('js/dados-contato.js');
     }

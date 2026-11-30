@@ -10,20 +10,23 @@
 @section('conteudo')
   {{-- ===================== INÍCIO (HOME) ===================== --}}
   <section id="inicio" class="hero" aria-labelledby="tituloInicio">
-    {{-- Vídeo de fundo (estrada à noite), sem som --}}
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
-           poster="{{ asset('imagens/estrada-poster.jpg') }}" aria-hidden="true">
-      <source src="{{ asset('videos/estrada.webm') }}" type="video/webm">
-      <source src="{{ asset('videos/estrada.mp4') }}" type="video/mp4">
-    </video>
+    {{-- Vídeo de fundo (estrada à noite), sem som. Com a animação pausada
+         pelo visitante, fica só a imagem de fundo do .hero (CSS). --}}
+    @unless ($animacaoPausada)
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
+             poster="{{ asset('imagens/estrada-poster.jpg') }}" aria-hidden="true">
+        <source src="{{ asset('videos/estrada.webm') }}" type="video/webm">
+        <source src="{{ asset('videos/estrada.mp4') }}" type="video/mp4">
+      </video>
+    @endunless
     <div class="hero-sombra" aria-hidden="true"></div>
 
     <div class="container hero-conteudo">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-12 col-lg-6 revelar">
-          <p class="status-pill" data-status>
+          <p @class(['status-pill', $status['aberto'] ? 'aberto' : 'fechado'])>
             <span class="ponto" aria-hidden="true"></span>
-            <span class="status-texto">Verificando horário...</span>
+            <span class="status-texto">{{ $status['texto'] }}</span>
           </p>
           <h1 id="tituloInicio">
             {{ $t['hero.titulo'] }}
@@ -90,11 +93,12 @@
       </div>
     </div>
 
-    {{-- Botão para pausar o vídeo de fundo (acessibilidade) --}}
-    <button type="button" class="btn-video" id="btnVideo" aria-pressed="false">
-      <i class="bi bi-pause-fill" aria-hidden="true"></i>
-      <span class="btn-video-texto">Pausar animação</span>
-    </button>
+    {{-- Pausar o vídeo e a faixa animada (acessibilidade). Link comum: grava
+         a escolha em cookie e volta para esta página. --}}
+    <a class="btn-video" id="btnVideo" href="{{ route('preferencias.animacao', ['voltar' => request()->getRequestUri()]) }}">
+      <i class="bi {{ $animacaoPausada ? 'bi-play-fill' : 'bi-pause-fill' }}" aria-hidden="true"></i>
+      <span class="btn-video-texto">{{ $animacaoPausada ? 'Reproduzir animação' : 'Pausar animação' }}</span>
+    </a>
     <a href="#destaques" class="indicador-rolagem" aria-label="Rolar para os destaques"><span></span></a>
   </section>
 
