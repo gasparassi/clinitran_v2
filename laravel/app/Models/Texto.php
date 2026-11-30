@@ -6,6 +6,7 @@ use App\Conteudo\TextosPadrao;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Um texto editável do site.
@@ -26,7 +27,15 @@ class Texto extends Model
         'paragrafo' => 'Parágrafo',
         'lista' => 'Lista (um item por linha)',
         'markdown' => 'Texto formatado (Markdown)',
+        'numero' => 'Número',
+        'imagem' => 'Imagem',
     ];
+
+    /** Imagens: caminho a partir de public/ (ex.: imagens/clinica.svg). */
+    public const DISCO_IMAGENS = 'site';
+
+    /** Pasta das imagens enviadas pelo painel (dentro de public/). */
+    public const DIRETORIO_IMAGENS = 'uploads/paginas';
 
     protected static function booted(): void
     {
@@ -35,6 +44,26 @@ class Texto extends Model
 
         static::saved($limpar);
         static::deleted($limpar);
+
+        // Trocou uma imagem: apaga a enviada antes. Só apaga o que está em
+        // uploads/paginas, nunca as imagens originais do site.
+        static::updated(function (Texto $texto) {
+            if ($texto->tipo === 'imagem' && $texto->wasChanged('valor')) {
+                static::apagarImagemEnviada($texto->getOriginal('valor'));
+            }
+        });
+        static::deleted(function (Texto $texto) {
+            if ($texto->tipo === 'imagem') {
+                static::apagarImagemEnviada($texto->valor);
+            }
+        });
+    }
+
+    private static function apagarImagemEnviada(?string $caminho): void
+    {
+        if ($caminho && str_starts_with($caminho, self::DIRETORIO_IMAGENS.'/')) {
+            Storage::disk(self::DISCO_IMAGENS)->delete($caminho);
+        }
     }
 
     public static function chaveCache(string $pagina): string

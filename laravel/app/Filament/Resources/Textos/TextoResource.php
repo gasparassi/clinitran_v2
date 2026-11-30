@@ -9,6 +9,7 @@ use App\Models\Texto;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -53,6 +54,8 @@ class TextoResource extends Resource
         'paragrafo' => 600,
         'lista' => 1000,
         'markdown' => 5000,
+        'numero' => 9999,     // valor máximo
+        'imagem' => 2048,     // KB
     ];
 
     public static function form(Schema $schema): Schema
@@ -80,6 +83,33 @@ class TextoResource extends Resource
                         ['undo', 'redo'],
                     ])
                     ->helperText('Use ### para títulos. Escreva '.implode(', ', Markdown::MARCADORES).' para inserir os dados de contato atuais.'),
+
+                // Número (contadores animados).
+                TextInput::make('valor')
+                    ->label(fn (?Texto $record) => $record?->rotulo)
+                    ->visible(fn (?Texto $record) => $tipo($record) === 'numero')
+                    ->required()
+                    ->integer()
+                    ->minValue(0)
+                    ->maxValue(self::LIMITES['numero']),
+
+                // Imagem: envia para public/uploads/paginas, recortada em 4:3.
+                FileUpload::make('valor')
+                    ->label(fn (?Texto $record) => $record?->rotulo)
+                    ->visible(fn (?Texto $record) => $tipo($record) === 'imagem')
+                    ->required()
+                    ->image()
+                    ->disk(Texto::DISCO_IMAGENS)
+                    ->directory(Texto::DIRETORIO_IMAGENS)
+                    ->visibility('public')
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->maxSize(self::LIMITES['imagem'])
+                    ->imageCropAspectRatio('4:3')
+                    ->imageResizeTargetWidth('1200')
+                    ->imageResizeTargetHeight('900')
+                    ->imageEditor()
+                    ->imageEditorAspectRatioOptions(['4:3'])
+                    ->helperText('JPG, PNG ou WebP de até 2 MB, recortada no formato 4:3. "Restaurar original" volta à ilustração do site.'),
 
                 // Parágrafo ou lista: caixa de texto maior.
                 Textarea::make('valor')

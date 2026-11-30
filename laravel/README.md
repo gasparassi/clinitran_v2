@@ -34,6 +34,7 @@ php artisan serve
 | Página de contato em Blade (`/contato`); o endereço antigo `paginas/contato.html` redireciona mantendo os parâmetros | `resources/views/paginas/contato.blade.php` |
 | Página de serviços em Blade (`/servicos`); serviços cadastrados no painel e entregues ao JavaScript em `/js/dados-servicos.js` | `app/Models/Servico.php` e `app/Filament/Resources/Servicos/` |
 | Página de dúvidas em Blade (`/duvidas`); perguntas e respostas (Markdown) cadastradas no painel | `app/Models/Duvida.php` e `app/Filament/Resources/Duvidas/` |
+| Página Sobre nós em Blade (`/sobre`); textos, números e imagem da clínica editáveis em Textos do site | `resources/views/paginas/sobre.blade.php` |
 | Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
 | Dados de contato (telefones, e-mail, endereço, horário), também para o JavaScript em `/js/dados-contato.js` | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
 
@@ -49,7 +50,7 @@ para Blade.
 
 ### Imagens enviadas pelo painel
 
-Ficam em `public/uploads/` (fora do git), sem precisar de `storage:link`. Em produção, essa pasta precisa ter
+Ficam em `public/uploads/` (fora do git; `slides/` para o carrossel e `paginas/` para imagens de textos, como a da página Sobre), sem precisar de `storage:link`. Em produção, essa pasta precisa ter
 permissão de escrita e entrar no backup. Aceita JPG, PNG e WebP de até 2 MB; SVG não é aceito porque pode conter
 script.
 
@@ -59,8 +60,8 @@ script.
 2. Use `{{ $t['sua.chave'] }}` na view (ou `Texto::daPagina('pagina')` em outra página).
 3. Rode `php artisan db:seed --class=TextoSeeder`. Ele só cria o que falta e não apaga o que o cliente já editou.
 
-As outras páginas (simulador e sobre) ainda são as cópias estáticas em
-`public/paginas/`. Elas já carregam as cores do painel.
+A página do simulador ainda é a cópia estática em
+`public/paginas/`. Ela já carrega as cores do painel.
 
 ## Acesso ao painel
 

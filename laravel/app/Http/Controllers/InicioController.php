@@ -45,7 +45,7 @@ class InicioController extends Controller
                     'acao' => $t['atalho_1.acao'],
                 ],
                 [
-                    'url' => url('paginas/sobre.html'),
+                    'url' => route('sobre'),
                     'icone' => 'bi-building',
                     'titulo' => $t['atalho_2.titulo'],
                     'texto' => $t['atalho_2.texto'],

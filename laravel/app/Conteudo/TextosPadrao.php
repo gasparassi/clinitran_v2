@@ -83,6 +83,53 @@ final class TextosPadrao
             'chamada.botao' => ['Chamada para o simulador', 'Botão', 'linha', 'Usar o simulador'],
         ],
 
+        'sobre' => [
+            'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Sobre nós | Clinitran Exames'],
+            'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
+                'Clinitran Exames: clínica de trânsito em Colatina (ES). Conheça a nossa história, missão, visão e valores.'],
+
+            'cabecalho.subtitulo' => ['Cabeçalho', 'Chamada pequena', 'linha', 'Sobre nós'],
+            'cabecalho.titulo' => ['Cabeçalho', 'Título', 'linha', 'Conheça a Clinitran'],
+            'cabecalho.texto' => ['Cabeçalho', 'Texto', 'paragrafo',
+                'Uma clínica de trânsito nova em Colatina (ES), feita para tornar os exames da CNH rápidos, claros e acolhedores.'],
+
+            'historia.imagem' => ['Nossa história', 'Imagem da clínica', 'imagem', 'imagens/clinica.svg'],
+            'historia.imagem_alt' => ['Nossa história', 'Descrição da imagem (para leitores de tela)', 'paragrafo',
+                'Ilustração da fachada da Clinitran Exames: parede laranja com a placa da clínica, janela e porta com grade'],
+            'historia.selo_destaque' => ['Nossa história', 'Selo sobre a imagem: parte em negrito', 'linha', 'Vila Nova'],
+            'historia.selo_texto' => ['Nossa história', 'Selo sobre a imagem: resto', 'linha', 'Colatina (ES)'],
+            'historia.subtitulo' => ['Nossa história', 'Chamada pequena', 'linha', 'Nossa história'],
+            'historia.titulo' => ['Nossa história', 'Título', 'linha', 'Uma clínica nova, feita para o motorista'],
+            'historia.texto' => ['Nossa história', 'Texto', 'markdown', <<<'MD'
+                A **Clinitran Exames** nasceu no bairro Vila Nova, em Colatina (ES), com um objetivo simples: tornar os exames da CNH rápidos, claros e acolhedores. Somos uma clínica de trânsito especializada em **exames médicos e psicotécnicos**.
+
+                Atendemos renovação, primeira habilitação, adição e mudança de categoria, de motociclistas a motoristas profissionais de caminhão, ônibus e carreta. E orientamos você em todo o processo, inclusive quando a carteira já está vencida.
+
+                A visão é o sentido mais usado ao volante. Por isso o nosso símbolo é um **volante com um olho no centro**.
+                MD],
+
+            'numero_1.valor' => ['Números', 'Número 1: valor', 'numero', '5'],
+            'numero_1.legenda' => ['Números', 'Número 1: legenda', 'linha', 'categorias atendidas (A a E)'],
+            'numero_1.nome' => ['Números', 'Número 1: nome (para leitores de tela)', 'linha', 'Categorias atendidas'],
+            'numero_2.valor' => ['Números', 'Número 2: valor', 'numero', '2'],
+            'numero_2.legenda' => ['Números', 'Número 2: legenda', 'linha', 'tipos de exame: médico e psicotécnico'],
+            'numero_2.nome' => ['Números', 'Número 2: nome (para leitores de tela)', 'linha', 'Tipos de exame'],
+            'numero_3.legenda' => ['Números', 'Número 3: legenda (o valor é calculado pelo horário de Dados de contato)', 'linha', 'horas de atendimento por dia'],
+            'numero_3.nome' => ['Números', 'Número 3: nome (para leitores de tela)', 'linha', 'Horas de atendimento'],
+
+            'valores.subtitulo' => ['Missão, visão e valores', 'Chamada pequena', 'linha', 'No que acreditamos'],
+            'valores.titulo' => ['Missão, visão e valores', 'Título', 'linha', 'Missão, visão e valores'],
+            'missao.titulo' => ['Missão, visão e valores', 'Card 1: título', 'linha', 'Missão'],
+            'missao.texto' => ['Missão, visão e valores', 'Card 1: texto', 'paragrafo',
+                'Contribuir para um trânsito mais seguro, avaliando a saúde e a visão dos motoristas com ética, atenção e agilidade.'],
+            'visao.titulo' => ['Missão, visão e valores', 'Card 2: título', 'linha', 'Visão'],
+            'visao.texto' => ['Missão, visão e valores', 'Card 2: texto', 'paragrafo',
+                'Ser a clínica de trânsito de confiança dos motoristas de Colatina, do interior e de toda a região.'],
+            'lista_valores.titulo' => ['Missão, visão e valores', 'Card 3: título', 'linha', 'Valores'],
+            'lista_valores.itens' => ['Missão, visão e valores', 'Card 3: itens', 'lista',
+                "Segurança no trânsito\nRespeito ao motorista\nÉtica e transparência\nOrientação em todo o processo"],
+        ],
+
         'duvidas' => [
             'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Dúvidas frequentes | Clinitran Exames'],
             'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
@@ -164,6 +211,7 @@ final class TextosPadrao
     public const NOMES_PAGINAS = [
         'inicio' => 'Página inicial',
         'servicos' => 'Serviços',
+        'sobre' => 'Sobre nós',
         'duvidas' => 'Dúvidas',
         'contato' => 'Contato',
         'global' => 'Todas as páginas',
