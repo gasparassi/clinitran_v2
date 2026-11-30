@@ -2,26 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Texto;
 use Illuminate\View\View;
 
 /**
  * Página inicial do site.
  *
- * Os conteúdos repetitivos (slides, faixa e atalhos) ficam aqui como arrays.
- * Quando o CMS existir, basta trocar estes arrays por consultas ao banco:
- * a view não precisa mudar.
+ * Os textos vêm do banco (editáveis no painel, em "Textos do site").
+ * Ícones, links e imagens continuam aqui no código.
  */
 class InicioController extends Controller
 {
     public function __invoke(): View
     {
+        $t = Texto::daPagina('inicio');
+
         return view('paginas.inicio', [
             'paginaAtiva' => 'inicio',
+            't' => $t,
 
             'chips' => [
-                ['icone' => 'bi-eye', 'texto' => 'Exame de visão completo'],
-                ['icone' => 'bi-person-vcard', 'texto' => 'Categorias A, B, C, D e E'],
-                ['icone' => 'bi-shield-check', 'texto' => 'Orientação com CNH vencida'],
+                ['icone' => 'bi-eye', 'texto' => $t['hero.chip_1']],
+                ['icone' => 'bi-person-vcard', 'texto' => $t['hero.chip_2']],
+                ['icone' => 'bi-shield-check', 'texto' => $t['hero.chip_3']],
             ],
 
             'slides' => [
@@ -29,55 +32,48 @@ class InicioController extends Controller
                     'imagem' => 'imagens/slide-1.svg',
                     'alt' => 'Ilustração de um volante laranja com um olho no centro, símbolo da Clinitran',
                     'rotulo' => 'o símbolo da Clinitran',
-                    'titulo' => 'A visão em primeiro lugar',
-                    'texto' => 'Enxergar bem é o primeiro passo para dirigir bem.',
+                    'titulo' => $t['slide_1.titulo'],
+                    'texto' => $t['slide_1.texto'],
                 ],
                 [
                     'imagem' => 'imagens/slide-2.svg',
                     'alt' => 'Ilustração de uma tabela de exame de vista ao lado de uma carteira de motorista',
                     'rotulo' => 'exame de vista',
-                    'titulo' => 'Todas as categorias',
-                    'texto' => 'De moto a carreta: A, B, C, D e E em um só lugar.',
+                    'titulo' => $t['slide_2.titulo'],
+                    'texto' => $t['slide_2.texto'],
                 ],
                 [
                     'imagem' => 'imagens/slide-3.svg',
                     'alt' => 'Ilustração de uma estrada com placas de trânsito ao entardecer',
                     'rotulo' => 'segurança no trânsito',
-                    'titulo' => 'Trânsito mais seguro',
-                    'texto' => 'Avaliação com ética, atenção e agilidade.',
+                    'titulo' => $t['slide_3.titulo'],
+                    'texto' => $t['slide_3.texto'],
                 ],
             ],
 
-            'faixa' => [
-                'Renovação da CNH',
-                'Primeira habilitação',
-                'Adição de categoria',
-                'Mudança de categoria',
-                'Exame médico',
-                'Exame psicotécnico',
-            ],
+            'faixa' => Texto::itens($t['faixa.itens']),
 
             'atalhos' => [
                 [
                     'url' => url('paginas/simulador.html'),
                     'icone' => 'bi-signpost-split',
-                    'titulo' => 'Simulador',
-                    'texto' => 'Descubra quais exames você precisa fazer e a validade da sua nova CNH.',
-                    'acao' => 'Fazer a simulação',
+                    'titulo' => $t['atalho_1.titulo'],
+                    'texto' => $t['atalho_1.texto'],
+                    'acao' => $t['atalho_1.acao'],
                 ],
                 [
                     'url' => url('paginas/sobre.html'),
                     'icone' => 'bi-building',
-                    'titulo' => 'Sobre nós',
-                    'texto' => 'Conheça a clínica, a nossa história, missão, visão e valores.',
-                    'acao' => 'Conhecer a clínica',
+                    'titulo' => $t['atalho_2.titulo'],
+                    'texto' => $t['atalho_2.texto'],
+                    'acao' => $t['atalho_2.acao'],
                 ],
                 [
                     'url' => url('paginas/duvidas.html'),
                     'icone' => 'bi-question-circle',
-                    'titulo' => 'Dúvidas frequentes',
-                    'texto' => 'O que levar, CNH vencida, tempo de atendimento e exame toxicológico.',
-                    'acao' => 'Ver as dúvidas',
+                    'titulo' => $t['atalho_3.titulo'],
+                    'texto' => $t['atalho_3.texto'],
+                    'acao' => $t['atalho_3.acao'],
                 ],
             ],
         ]);

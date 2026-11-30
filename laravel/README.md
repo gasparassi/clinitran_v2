@@ -27,6 +27,14 @@ php artisan serve
 | Página inicial em Blade (layout, menu, rodapé e modal como componentes) | `resources/views/` e `app/Http/Controllers/InicioController.php` |
 | Cores da marca no banco, servidas em `/css/tema.css` | `app/Models/Cor.php` e `app/Http/Controllers/TemaCssController.php` |
 | Painel: editar as cores, restaurar a paleta original | `app/Filament/Resources/Cores/` |
+| Textos da página inicial no banco (35 campos, incluindo título e descrição para o Google) | `app/Models/Texto.php` |
+| Painel: editar os textos por seção, restaurar o texto original | `app/Filament/Resources/Textos/` |
+
+### Como adicionar um texto editável
+
+1. Inclua a chave em `app/Conteudo/TextosPadrao.php`, com seção, rótulo, tipo e o texto original.
+2. Use `{{ $t['sua.chave'] }}` na view (ou `Texto::daPagina('pagina')` em outra página).
+3. Rode `php artisan db:seed --class=TextoSeeder`. Ele só cria o que falta e não apaga o que o cliente já editou.
 
 As outras páginas (serviços, simulador, sobre, dúvidas e contato) ainda são as cópias estáticas em
 `public/paginas/`. Elas já carregam as cores do painel.

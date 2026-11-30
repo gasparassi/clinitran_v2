@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PaginaInicialTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_mostra_o_conteudo_principal(): void
     {
         $this->get('/')
