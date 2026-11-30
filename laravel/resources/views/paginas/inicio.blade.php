@@ -33,7 +33,7 @@
             {{ $t['hero.texto'] }}
           </p>
           <div class="d-flex flex-wrap gap-3 mb-4">
-            <a href="{{ url('paginas/contato.html') }}" class="btn btn-marca btn-lg">
+            <a href="{{ route('contato') }}" class="btn btn-marca btn-lg">
               <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $t['hero.botao_agendar'] }}
             </a>
             <a href="{{ url('paginas/simulador.html') }}" class="btn btn-vidro btn-lg">
@@ -165,7 +165,7 @@
           <p class="mb-0">{{ $t['chamada.texto'] }}</p>
         </div>
         <div class="d-flex flex-wrap gap-3">
-          <a href="{{ url('paginas/contato.html') }}" class="btn btn-marca btn-lg">
+          <a href="{{ route('contato') }}" class="btn btn-marca btn-lg">
             <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $t['chamada.botao'] }}
           </a>
           <a class="btn btn-whatsapp btn-lg" href="{{ $contato->whatsappLink() }}" target="_blank" rel="noopener noreferrer">

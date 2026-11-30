@@ -41,6 +41,9 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        View::composer('paginas.*', fn (ViewInstance $view) => $view->with('contato', Contato::atual()));
+        View::composer('paginas.*', fn (ViewInstance $view) => $view->with([
+            'contato' => Contato::atual(),
+            'tg' => Texto::daPagina('global'),
+        ]));
     }
 }

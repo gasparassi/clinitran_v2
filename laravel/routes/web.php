@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\ContatoPaginaController;
 use App\Http\Controllers\DadosContatoJsController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\TemaCssController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', InicioController::class)->name('inicio');
+Route::get('/contato', ContatoPaginaController::class)->name('contato');
 
 // Cores da marca vindas do banco (precisa vir depois de style.css).
 Route::get('/css/tema.css', TemaCssController::class)->name('tema.css');
@@ -16,3 +19,8 @@ Route::get('/js/dados-contato.js', DadosContatoJsController::class)->name('dados
 // As páginas estáticas em public/paginas/ ainda apontam para "../index.html".
 // Enquanto não forem migradas para Blade, esse endereço leva à página inicial.
 Route::permanentRedirect('/index.html', '/');
+
+// Páginas já migradas: o endereço antigo leva ao novo, mantendo os
+// parâmetros (o JS de serviços e do simulador abre o formulário com
+// ?assunto=...&mensagem=... já preenchidos).
+Route::get('/paginas/contato.html', fn (Request $request) => redirect()->route('contato', $request->query(), 301));
