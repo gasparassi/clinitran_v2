@@ -6,6 +6,7 @@ use App\Http\Controllers\DadosServicosJsController;
 use App\Http\Controllers\DuvidasPaginaController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ServicosPaginaController;
+use App\Http\Controllers\SimuladorPaginaController;
 use App\Http\Controllers\SobrePaginaController;
 use App\Http\Controllers\TemaCssController;
 use Illuminate\Http\Request;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', InicioController::class)->name('inicio');
 Route::get('/servicos', ServicosPaginaController::class)->name('servicos');
+Route::get('/simulador', SimuladorPaginaController::class)->name('simulador');
 Route::get('/sobre', SobrePaginaController::class)->name('sobre');
 Route::get('/duvidas', DuvidasPaginaController::class)->name('duvidas');
 Route::get('/contato', ContatoPaginaController::class)->name('contato');
@@ -24,13 +26,10 @@ Route::get('/css/tema.css', TemaCssController::class)->name('tema.css');
 Route::get('/js/dados-contato.js', DadosContatoJsController::class)->name('dados-contato.js');
 Route::get('/js/dados-servicos.js', DadosServicosJsController::class)->name('dados-servicos.js');
 
-// As páginas estáticas em public/paginas/ ainda apontam para "../index.html".
-// Enquanto não forem migradas para Blade, esse endereço leva à página inicial.
+// Endereços do site estático antigo (favoritos, links externos, Google):
+// levam às páginas novas, mantendo os parâmetros (ex.: ?servico=2 ou
+// ?assunto=...&mensagem=..., que abrem o serviço ou preenchem o formulário).
 Route::permanentRedirect('/index.html', '/');
-
-// Páginas já migradas: o endereço antigo leva ao novo, mantendo os
-// parâmetros (o JS de serviços e do simulador abre o formulário com
-// ?assunto=...&mensagem=... já preenchidos).
-foreach (['servicos', 'sobre', 'duvidas', 'contato'] as $pagina) {
+foreach (['servicos', 'simulador', 'sobre', 'duvidas', 'contato'] as $pagina) {
     Route::get("/paginas/{$pagina}.html", fn (Request $request) => redirect()->route($pagina, $request->query(), 301));
 }

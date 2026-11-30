@@ -6,7 +6,9 @@ use App\Models\Duvida;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Perguntas frequentes originais (as mesmas de paginas/duvidas.html).
+ * Perguntas frequentes originais (as mesmas do site estático).
+ * O link do simulador era "simulador.html"; /paginas/simulador.html também
+ * funciona, porque redireciona para /simulador.
  * As respostas são Markdown.
  */
 final class DuvidasPadrao
@@ -26,7 +28,7 @@ final class DuvidasPadrao
         ],
         [
             'pergunta' => 'Qual é a validade da CNH depois da renovação?',
-            'resposta' => 'Depende da idade: em geral, 10 anos para quem tem menos de 50 anos, 5 anos dos 50 aos 69 e 3 anos a partir dos 70. Use o [simulador](/paginas/simulador.html) para calcular a sua.',
+            'resposta' => 'Depende da idade: em geral, 10 anos para quem tem menos de 50 anos, 5 anos dos 50 aos 69 e 3 anos a partir dos 70. Use o [simulador](/simulador) para calcular a sua.',
         ],
         [
             'pergunta' => 'Quanto tempo leva o atendimento?',

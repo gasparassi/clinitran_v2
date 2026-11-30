@@ -29,7 +29,7 @@ class DuvidasTest extends TestCase
             ->assertSee('<h1 id="tituloPagina">Perguntas frequentes</h1>', false)
             ->assertSee('O que devo levar no dia do exame?')
             ->assertSee('Vocês fazem o exame toxicológico?')
-            ->assertSee('<a href="/paginas/simulador.html">simulador</a>', false)
+            ->assertSee('<a href="/simulador">simulador</a>', false)
             ->assertSee('Respondemos pelo WhatsApp de segunda a sexta, das 8h às 17h.')
             ->assertSee('https://wa.me/5527998330777');
 

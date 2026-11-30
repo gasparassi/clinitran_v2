@@ -38,7 +38,7 @@ class InicioController extends Controller
 
             'atalhos' => [
                 [
-                    'url' => url('paginas/simulador.html'),
+                    'url' => route('simulador'),
                     'icone' => 'bi-signpost-split',
                     'titulo' => $t['atalho_1.titulo'],
                     'texto' => $t['atalho_1.texto'],

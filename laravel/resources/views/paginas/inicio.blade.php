@@ -36,7 +36,7 @@
             <a href="{{ route('contato') }}" class="btn btn-marca btn-lg">
               <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $t['hero.botao_agendar'] }}
             </a>
-            <a href="{{ url('paginas/simulador.html') }}" class="btn btn-vidro btn-lg">
+            <a href="{{ route('simulador') }}" class="btn btn-vidro btn-lg">
               <i class="bi bi-signpost-split me-1" aria-hidden="true"></i> {{ $t['hero.botao_simulador'] }}
             </a>
           </div>
