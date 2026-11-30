@@ -9,7 +9,7 @@
         <h2 class="h6">Navegação</h2>
         <ul class="list-unstyled">
           <li><a href="{{ route('inicio') }}">Início</a></li>
-          <li><a href="{{ url('paginas/servicos.html') }}">Serviços</a></li>
+          <li><a href="{{ route('servicos') }}">Serviços</a></li>
           <li><a href="{{ url('paginas/simulador.html') }}">Simulador</a></li>
           <li><a href="{{ url('paginas/sobre.html') }}">Sobre nós</a></li>
           <li><a href="{{ url('paginas/duvidas.html') }}">Dúvidas frequentes</a></li>

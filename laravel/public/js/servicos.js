@@ -70,7 +70,9 @@
     $('#modalServicoItens').replaceChildren(...servico.itens.map((item) => criar('li', '', item)));
 
     // "Quero agendar" leva à página de contato com o formulário preenchido
-    $('#btnAgendarServico').href = linkContato('contato.html', servico.assunto, `Olá! Gostaria de agendar: ${servico.titulo}.`);
+    // (na versão Laravel, o endereço da página de contato vem do HTML)
+    const botaoAgendar = $('#btnAgendarServico');
+    botaoAgendar.href = linkContato(botaoAgendar.dataset.destino || 'contato.html', servico.assunto, `Olá! Gostaria de agendar: ${servico.titulo}.`);
 
     modalServico.show();
   }

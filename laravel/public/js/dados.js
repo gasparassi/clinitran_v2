@@ -23,8 +23,10 @@ const CLINITRAN = Object.freeze({
     orientacao: 'Orientação'
   }),
 
-  // destaque: true = aparece na página inicial
-  servicos: Object.freeze([
+  // destaque: true = aparece na página inicial.
+  // Na versão Laravel, a lista vem do painel (js/dados-servicos.js); a lista
+  // abaixo é a reserva se ele faltar.
+  servicos: window.CLINITRAN_SERVICOS ? Object.freeze(window.CLINITRAN_SERVICOS.map(Object.freeze)) : Object.freeze([
     {
       id: 1,
       titulo: 'Exame médico',

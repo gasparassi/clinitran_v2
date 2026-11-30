@@ -64,6 +64,25 @@ final class TextosPadrao
             'chamada.botao' => ['Chamada para agendar', 'Botão', 'linha', 'Agendar exame'],
         ],
 
+        'servicos' => [
+            'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Serviços | Clinitran Exames'],
+            'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
+                'Clinitran Exames: clínica de trânsito em Colatina (ES). Exame médico, exame psicotécnico, renovação, primeira habilitação, adição e mudança de categoria.'],
+
+            'cabecalho.subtitulo' => ['Cabeçalho', 'Chamada pequena', 'linha', 'O que fazemos'],
+            'cabecalho.titulo' => ['Cabeçalho', 'Título', 'linha', 'Nossos serviços'],
+            'cabecalho.texto' => ['Cabeçalho', 'Texto (use **texto** para negrito)', 'paragrafo',
+                'Exames médicos e psicotécnicos para todas as etapas da sua CNH. Filtre por categoria ou pesquise, e toque em **Saiba mais** para ver os detalhes.'],
+
+            'modal.inclui' => ['Detalhes do serviço', 'Título da lista de itens', 'linha', 'O que inclui:'],
+            'modal.publico' => ['Detalhes do serviço', 'Rótulo do público', 'linha', 'Para quem:'],
+            'modal.botao' => ['Detalhes do serviço', 'Botão de agendar', 'linha', 'Quero agendar'],
+
+            'chamada.titulo' => ['Chamada para o simulador', 'Título', 'linha', 'Não sabe qual exame fazer?'],
+            'chamada.texto' => ['Chamada para o simulador', 'Texto', 'paragrafo', 'Responda três perguntas no simulador e veja o seu roteiro completo.'],
+            'chamada.botao' => ['Chamada para o simulador', 'Botão', 'linha', 'Usar o simulador'],
+        ],
+
         'contato' => [
             'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Contato e agendamento | Clinitran Exames'],
             'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
@@ -128,6 +147,7 @@ final class TextosPadrao
     /** Ordem das páginas no painel. */
     public const NOMES_PAGINAS = [
         'inicio' => 'Página inicial',
+        'servicos' => 'Serviços',
         'contato' => 'Contato',
         'global' => 'Todas as páginas',
     ];
