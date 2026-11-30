@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContatoPaginaController;
 use App\Http\Controllers\DadosContatoJsController;
 use App\Http\Controllers\DadosServicosJsController;
+use App\Http\Controllers\DuvidasPaginaController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ServicosPaginaController;
 use App\Http\Controllers\TemaCssController;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', InicioController::class)->name('inicio');
 Route::get('/servicos', ServicosPaginaController::class)->name('servicos');
+Route::get('/duvidas', DuvidasPaginaController::class)->name('duvidas');
 Route::get('/contato', ContatoPaginaController::class)->name('contato');
 
 // Cores da marca vindas do banco (precisa vir depois de style.css).
@@ -27,6 +29,6 @@ Route::permanentRedirect('/index.html', '/');
 // Páginas já migradas: o endereço antigo leva ao novo, mantendo os
 // parâmetros (o JS de serviços e do simulador abre o formulário com
 // ?assunto=...&mensagem=... já preenchidos).
-foreach (['servicos', 'contato'] as $pagina) {
+foreach (['servicos', 'duvidas', 'contato'] as $pagina) {
     Route::get("/paginas/{$pagina}.html", fn (Request $request) => redirect()->route($pagina, $request->query(), 301));
 }

@@ -131,6 +131,12 @@ class Contato extends Model
         return "Seg. a sex., {$this->abre}h às {$this->fecha}h";
     }
 
+    /** "8h às 17h" (marcador {horario} dos textos do painel). */
+    public function horarioCurto(): string
+    {
+        return "{$this->abre}h às {$this->fecha}h";
+    }
+
     /** "08h às 17h", como na página de contato. */
     public function horarioIntervalo(): string
     {
