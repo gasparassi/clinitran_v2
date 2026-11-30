@@ -191,8 +191,9 @@
 
     // O botão de agendar leva o roteiro para o formulário de contato
     const extra = dados.remunerada ? ', com atividade remunerada' : '';
+    // (na versão Laravel, o endereço da página de contato vem do HTML)
     btnUsarSimulacao.href = linkContato(
-      'contato.html',
+      btnUsarSimulacao.dataset.destino || 'contato.html',
       assuntoPorSituacao[dados.situacao],
       `Olá! Fiz a simulação no site: ${nomesSituacao[dados.situacao]}, categoria ${dados.categoria}${extra}. Gostaria de agendar.`
     );

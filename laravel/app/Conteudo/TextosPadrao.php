@@ -83,6 +83,28 @@ final class TextosPadrao
             'chamada.botao' => ['Chamada para o simulador', 'Botão', 'linha', 'Usar o simulador'],
         ],
 
+        'simulador' => [
+            'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Simulador: qual exame eu preciso? | Clinitran Exames'],
+            'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
+                'Clinitran Exames: clínica de trânsito em Colatina (ES). Descubra quais exames você precisa fazer e a validade estimada da sua nova CNH.'],
+
+            'cabecalho.subtitulo' => ['Cabeçalho', 'Chamada pequena', 'linha', 'Simulador'],
+            'cabecalho.titulo' => ['Cabeçalho', 'Título', 'linha', 'Qual exame eu preciso?'],
+            'cabecalho.texto' => ['Cabeçalho', 'Texto', 'paragrafo',
+                'Responda três perguntas e veja o seu roteiro: exames, documentos e a validade estimada da nova CNH.'],
+
+            'pergunta_1' => ['Perguntas', 'Pergunta 1', 'linha', 'Qual é a sua situação?'],
+            'pergunta_2' => ['Perguntas', 'Pergunta 2', 'linha', 'Qual categoria?'],
+            'pergunta_3' => ['Perguntas', 'Pergunta 3', 'linha', 'Sobre você'],
+            'campo.nascimento' => ['Perguntas', 'Campo de data de nascimento', 'linha', 'Data de nascimento'],
+            'campo.remunerada' => ['Perguntas', 'Opção de atividade remunerada', 'linha', 'Trabalho como motorista (atividade remunerada)'],
+
+            'resultado.titulo' => ['Resultado', 'Título', 'linha', 'Seu roteiro'],
+            'resultado.botao' => ['Resultado', 'Botão de agendar', 'linha', 'Agendar com este roteiro'],
+            'resultado.aviso' => ['Resultado', 'Aviso legal', 'paragrafo',
+                'Simulação informativa. As exigências podem mudar: confirme sempre no atendimento ou no site do Detran-ES.'],
+        ],
+
         'sobre' => [
             'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Sobre nós | Clinitran Exames'],
             'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
@@ -211,6 +233,7 @@ final class TextosPadrao
     public const NOMES_PAGINAS = [
         'inicio' => 'Página inicial',
         'servicos' => 'Serviços',
+        'simulador' => 'Simulador',
         'sobre' => 'Sobre nós',
         'duvidas' => 'Dúvidas',
         'contato' => 'Contato',

@@ -41,7 +41,7 @@
           <h2>{{ $t['chamada.titulo'] }}</h2>
           <p class="mb-0">{{ $t['chamada.texto'] }}</p>
         </div>
-        <a href="{{ url('paginas/simulador.html') }}" class="btn btn-marca btn-lg">
+        <a href="{{ route('simulador') }}" class="btn btn-marca btn-lg">
           <i class="bi bi-signpost-split me-1" aria-hidden="true"></i> {{ $t['chamada.botao'] }}
         </a>
       </div>

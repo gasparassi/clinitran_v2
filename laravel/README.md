@@ -35,6 +35,7 @@ php artisan serve
 | Página de serviços em Blade (`/servicos`); serviços cadastrados no painel e entregues ao JavaScript em `/js/dados-servicos.js` | `app/Models/Servico.php` e `app/Filament/Resources/Servicos/` |
 | Página de dúvidas em Blade (`/duvidas`); perguntas e respostas (Markdown) cadastradas no painel | `app/Models/Duvida.php` e `app/Filament/Resources/Duvidas/` |
 | Página Sobre nós em Blade (`/sobre`); textos, números e imagem da clínica editáveis em Textos do site | `resources/views/paginas/sobre.blade.php` |
+| Página do simulador em Blade (`/simulador`); textos editáveis, regras da CNH no `js/simulador.js` | `resources/views/paginas/simulador.blade.php` |
 | Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
 | Dados de contato (telefones, e-mail, endereço, horário), também para o JavaScript em `/js/dados-contato.js` | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
 
@@ -44,9 +45,6 @@ Telefones são guardados só com dígitos e DDD; a formatação "(27) 3120-3502"
 gerados a partir deles. Na política de privacidade (e em outros textos em Markdown), `{email}`, `{telefone}` e
 `{whatsapp}` e `{horario}` (ex.: "8h às 17h") são trocados pelos dados atuais.
 
-As páginas que ainda são estáticas (`public/paginas/`) já usam os dados do painel no JavaScript (formulário, mapa e
-aviso de aberto/fechado), mas o menu, o rodapé e os contatos escritos no HTML delas só mudam quando forem migradas
-para Blade.
 
 ### Imagens enviadas pelo painel
 
@@ -60,8 +58,8 @@ script.
 2. Use `{{ $t['sua.chave'] }}` na view (ou `Texto::daPagina('pagina')` em outra página).
 3. Rode `php artisan db:seed --class=TextoSeeder`. Ele só cria o que falta e não apaga o que o cliente já editou.
 
-A página do simulador ainda é a cópia estática em
-`public/paginas/`. Ela já carrega as cores do painel.
+Todas as páginas do site são Blade. Os endereços do site estático (`index.html` e `paginas/*.html`) redirecionam
+para as rotas novas (301), mantendo parâmetros como `?servico=2` e `?assunto=...&mensagem=...`.
 
 ## Acesso ao painel
 

@@ -1,12 +1,11 @@
 @props(['ativo' => null])
 
 @php
-  // Enquanto as páginas internas não forem migradas para Blade, os links
-  // apontam para as cópias estáticas em public/paginas/.
+  // Páginas do site (todas em Blade). A chave é o $paginaAtiva de cada controller.
   $links = [
       'inicio'    => ['rotulo' => 'Início',    'url' => route('inicio')],
       'servicos'  => ['rotulo' => 'Serviços',  'url' => route('servicos')],
-      'simulador' => ['rotulo' => 'Simulador', 'url' => url('paginas/simulador.html')],
+      'simulador' => ['rotulo' => 'Simulador', 'url' => route('simulador')],
       'sobre'     => ['rotulo' => 'Sobre nós', 'url' => route('sobre')],
       'duvidas'   => ['rotulo' => 'Dúvidas',   'url' => route('duvidas')],
       'contato'   => ['rotulo' => 'Contato',   'url' => route('contato')],
