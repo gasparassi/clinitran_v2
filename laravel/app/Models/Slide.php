@@ -24,6 +24,9 @@ class Slide extends Model
 
     public const DIRETORIO = 'slides';
 
+    /** O carrossel em CSS cobre até 8 slides (ver style.css, seção 6). */
+    public const MAXIMO = 8;
+
     protected function casts(): array
     {
         return [

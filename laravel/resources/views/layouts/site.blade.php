@@ -51,8 +51,6 @@
     @yield('conteudo')
   </main>
 
-  <x-site.modal-privacidade />
-
   <x-site.rodape />
 
   {{-- Aviso rápido (toast do Bootstrap, texto definido pelo JavaScript) --}}

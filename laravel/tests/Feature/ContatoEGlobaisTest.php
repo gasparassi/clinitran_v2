@@ -123,7 +123,9 @@ class ContatoEGlobaisTest extends TestCase
         $this->seed([ContatoSeeder::class, TextoSeeder::class]);
         Contato::first()->update(['email' => 'lgpd@clinitran.com.br']);
 
-        $this->get('/')
+        // A política é uma página própria (antes era um modal com JavaScript).
+        $this->get('/privacidade')
+            ->assertOk()
             ->assertSee('<h3>Quais dados coletamos</h3>', false)
             ->assertSee('<strong>não grava nem envia</strong>', false)
             ->assertSee('<a href="mailto:lgpd@clinitran.com.br">lgpd@clinitran.com.br</a>', false)
@@ -137,7 +139,7 @@ class ContatoEGlobaisTest extends TestCase
             'valor' => "<script>alert(1)</script>\n\n[clique](javascript:alert(2))",
         ]);
 
-        $this->get('/')
+        $this->get('/privacidade')
             ->assertDontSee('<script>alert(1)</script>', false)
             ->assertDontSee('javascript:alert(2)', false);
     }
@@ -223,6 +225,6 @@ class ContatoEGlobaisTest extends TestCase
             ])
             ->assertHasNoFormErrors();
 
-        $this->get('/')->assertSee('<h3>Nova seção</h3>', false);
+        $this->get('/privacidade')->assertSee('<h3>Nova seção</h3>', false);
     }
 }

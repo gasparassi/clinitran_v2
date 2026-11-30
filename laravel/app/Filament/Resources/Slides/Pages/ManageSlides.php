@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Slides\Pages;
 
 use App\Conteudo\SlidesPadrao;
+use App\Models\Slide;
 use App\Filament\Resources\Slides\SlideResource;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
@@ -19,6 +20,8 @@ class ManageSlides extends ManageRecords
         return [
             CreateAction::make()
                 ->label('Novo slide')
+                ->hidden(fn () => Slide::count() >= Slide::MAXIMO)
+                ->tooltip('O carrossel aceita até '.Slide::MAXIMO.' slides.')
                 ->modalWidth('2xl'),
 
             Action::make('verSite')

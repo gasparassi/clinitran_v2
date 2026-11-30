@@ -50,43 +50,12 @@
           </ul>
         </div>
 
-        {{-- Carrossel de imagens (Bootstrap) dentro de uma moldura de vidro.
+        {{-- Carrossel de imagens (CSS, sem JavaScript) dentro de uma moldura de vidro.
              Slides editáveis no painel; setas e marcadores só com 2 ou mais. --}}
         @if (count($slides) > 0)
         <div class="col-12 col-lg-6 revelar atraso-1">
           <div class="moldura-vidro">
-            <div id="carrosselInicio" class="carousel slide carousel-fade carrossel-clinica" data-bs-ride="carousel" data-bs-interval="5500">
-              @if (count($slides) > 1)
-              <div class="carousel-indicators">
-                @foreach ($slides as $slide)
-                  <button type="button" data-bs-target="#carrosselInicio" data-bs-slide-to="{{ $loop->index }}"
-                          @if ($loop->first) class="active" aria-current="true" @endif
-                          aria-label="Slide {{ $loop->iteration }}: {{ $slide['titulo'] }}"></button>
-                @endforeach
-              </div>
-              @endif
-              <div class="carousel-inner">
-                @foreach ($slides as $slide)
-                  <div @class(['carousel-item', 'active' => $loop->first])>
-                    <img src="{{ $slide['url'] }}" class="d-block w-100" width="1200" height="500" alt="{{ $slide['alt'] }}">
-                    <div class="carousel-caption">
-                      <h2 class="h5">{{ $slide['titulo'] }}</h2>
-                      <p>{{ $slide['texto'] }}</p>
-                    </div>
-                  </div>
-                @endforeach
-              </div>
-              @if (count($slides) > 1)
-              <button class="carousel-control-prev" type="button" data-bs-target="#carrosselInicio" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Anterior</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carrosselInicio" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Próximo</span>
-              </button>
-              @endif
-            </div>
+            <x-site.carrossel :slides="$slides" />
           </div>
         </div>
         @endif

@@ -15,22 +15,16 @@
     <div class="container">
       <div class="row g-4 g-lg-5">
         <div class="col-12 col-lg-8 revelar">
-          {{-- Perguntas cadastradas no painel; a primeira já vem aberta --}}
+          {{-- Perguntas cadastradas no painel; a primeira já vem aberta.
+               <details> com o mesmo "name": abrir uma fecha as outras (sem JavaScript). --}}
           <div class="accordion acordeao-clinica" id="acordeaoDuvidas">
             @foreach ($duvidas as $duvida)
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button @class(['accordion-button', 'collapsed' => ! $loop->first]) type="button" data-bs-toggle="collapse"
-                          data-bs-target="#duvida{{ $loop->iteration }}" aria-expanded="{{ $loop->first ? 'true' : 'false' }}" aria-controls="duvida{{ $loop->iteration }}">
-                    {{ $duvida['pergunta'] }}
-                  </button>
-                </h2>
-                <div id="duvida{{ $loop->iteration }}" @class(['accordion-collapse collapse', 'show' => $loop->first]) data-bs-parent="#acordeaoDuvidas">
-                  <div class="accordion-body texto-formatado">
-                    {{ $duvida['resposta'] }}
-                  </div>
+              <details class="accordion-item" name="duvidas" id="duvida{{ $loop->iteration }}" @if ($loop->first) open @endif>
+                <summary class="accordion-button collapsed">{{ $duvida['pergunta'] }}</summary>
+                <div class="accordion-body texto-formatado">
+                  {{ $duvida['resposta'] }}
                 </div>
-              </div>
+              </details>
             @endforeach
           </div>
         </div>

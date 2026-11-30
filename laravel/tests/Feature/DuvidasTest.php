@@ -40,10 +40,12 @@ class DuvidasTest extends TestCase
     {
         $html = $this->get('/duvidas')->getContent();
 
-        $this->assertSame(1, substr_count($html, 'class="accordion-collapse collapse show"'));
-        $this->assertSame(1, substr_count($html, 'aria-expanded="true"'));
-        $this->assertSame(5, substr_count($html, 'class="accordion-button collapsed"'));
+        // <details name="duvidas">: abrir uma fecha as outras, sem JavaScript.
+        $this->assertSame(6, substr_count($html, '<details class="accordion-item" name="duvidas"'));
+        $this->assertSame(1, preg_match_all('#<details class="accordion-item" name="duvidas" id="duvida\d+"\s+open\s*>#', $html));
+        $this->assertMatchesRegularExpression('#id="duvida1"\s+open#', $html);
         $this->assertStringContainsString('id="duvida6"', $html);
+        $this->assertStringNotContainsString('data-bs-toggle', $html);
     }
 
     public function test_perguntas_seguem_o_painel(): void

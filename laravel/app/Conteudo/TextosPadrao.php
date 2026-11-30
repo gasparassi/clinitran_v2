@@ -197,7 +197,7 @@ final class TextosPadrao
                 'Exames médicos e psicotécnicos para CNH: renovação, primeira habilitação, adição e mudança de categoria. Colatina, interior e região (ES).'],
             'rodape.copyright' => ['Rodapé', 'Direitos autorais (depois do ano)', 'linha', 'Clinitran Exames. Todos os direitos reservados.'],
 
-            'privacidade.titulo' => ['Política de privacidade', 'Título (também é o link no rodapé)', 'linha', 'Política de Privacidade'],
+            'privacidade.titulo' => ['Política de privacidade', 'Título da página (também é o link no rodapé)', 'linha', 'Política de Privacidade'],
             'privacidade.texto' => ['Política de privacidade', 'Texto', 'markdown', <<<'MD'
                 Respeitamos a sua privacidade e seguimos a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
 
@@ -215,7 +215,7 @@ final class TextosPadrao
 
                 ### Armazenamento no navegador
 
-                O site guarda no seu navegador somente a sua preferência de tema (claro ou escuro). Não usamos cookies de rastreamento.
+                O site usa cookies apenas para lembrar as suas escolhas de tema (claro ou escuro) e de animação, e um cookie técnico de sessão, necessário para o funcionamento das páginas. Não usamos cookies de rastreamento.
 
                 ### Conteúdo de terceiros
 
@@ -225,7 +225,6 @@ final class TextosPadrao
 
                 Você pode pedir a qualquer momento a consulta, a correção ou a exclusão dos seus dados pelo e-mail {email}.
                 MD],
-            'privacidade.botao' => ['Política de privacidade', 'Botão para fechar', 'linha', 'Entendi'],
         ],
     ];
 

@@ -4,7 +4,7 @@
    Sumário
     1. Funções auxiliares (usadas também pelos scripts das páginas)
     2. (tema: no servidor)
-    3. Menu (fecha no celular ao escolher um link)
+    3. (menu do celular: CSS)
     4. (animações de entrada: CSS)
     5. (status aberto/fechado: no servidor)
     6. Card de serviço (usado no Início e em Serviços)
@@ -90,18 +90,7 @@
 
   /* ---------- 2. Tema claro/escuro: agora no servidor (cookie) ---------- */
 
-  /* ---------- 3. Menu ---------- */
-  // (barra de progresso, menu ao rolar e botão topo: agora em CSS)
-  const menuLinks = $('#menuLinks');
-
-  // No celular, fecha o menu ao escolher um link
-  $$('a', menuLinks).forEach((link) => {
-    link.addEventListener('click', () => {
-      if (menuLinks.classList.contains('show')) {
-        bootstrap.Collapse.getOrCreateInstance(menuLinks).hide();
-      }
-    });
-  });
+  /* ---------- 3. Menu: agora em CSS (checkbox #menuAlternar) ---------- */
 
   /* ---------- 4. Animações de entrada: agora em CSS ---------- */
 
