@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Conteudo\SimuladorCnh;
 use App\Models\Texto;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Página do simulador "Qual exame eu preciso?".
+ * Página do simulador "Qual exame eu preciso?", calculada no servidor.
  *
- * As regras (exames por situação, validade por idade, documentos) ficam no
- * js/simulador.js e não são editáveis no painel: mudam só com a legislação.
- * Os valores das opções (renovacao, A, B...) também são usados pelo JS.
+ * O formulário é um GET comum (/simulador?situacao=...&categoria=...);
+ * as regras ficam em App\Conteudo\SimuladorCnh (antes no simulador.js)
+ * e não são editáveis no painel: mudam só com a legislação.
  */
 class SimuladorPaginaController extends Controller
 {
@@ -29,14 +31,21 @@ class SimuladorPaginaController extends Controller
         'E' => 'Carretas',
     ];
 
-    public function __invoke(): View
+    public function __invoke(Request $request): View
     {
+        $respostas = SimuladorCnh::respostas($request->query());
+
         return view('paginas.simulador', [
             'paginaAtiva' => 'simulador',
             'classeBody' => 'pagina-interna',
             't' => Texto::daPagina('simulador'),
             'situacoes' => self::SITUACOES,
             'categorias' => self::CATEGORIAS,
+            'permitidas' => SimuladorCnh::CATEGORIAS_PERMITIDAS,
+            'dicas' => SimuladorCnh::DICAS_CATEGORIA,
+            'r' => $respostas,
+            'roteiro' => SimuladorCnh::roteiro($respostas, now()),
+            'hoje' => now()->format('Y-m-d'),
         ]);
     }
 }

@@ -2441,3 +2441,34 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
+/* ---------- Simulador sem JavaScript ---------- */
+/* Dica: o servidor manda as 5; aparece só a da categoria marcada. */
+.dicas-categoria .dica {
+  display: none;
+}
+#formSimulador:has(#catA:checked) .dica[data-categoria="A"],
+#formSimulador:has(#catB:checked) .dica[data-categoria="B"],
+#formSimulador:has(#catC:checked) .dica[data-categoria="C"],
+#formSimulador:has(#catD:checked) .dica[data-categoria="D"],
+#formSimulador:has(#catE:checked) .dica[data-categoria="E"] {
+  display: block;
+}
+
+.dica-aviso {
+  color: var(--cl-dourado);
+}
+
+/* Categorias que não se aplicam à situação marcada ficam esmaecidas
+   (o servidor ajusta a categoria ao enviar, se preciso). */
+#formSimulador:has(#sitPrimeira:checked) label[for="catC"],
+#formSimulador:has(#sitPrimeira:checked) label[for="catD"],
+#formSimulador:has(#sitPrimeira:checked) label[for="catE"],
+#formSimulador:has(#sitAdicao:checked) label[for="catC"],
+#formSimulador:has(#sitAdicao:checked) label[for="catD"],
+#formSimulador:has(#sitAdicao:checked) label[for="catE"],
+#formSimulador:has(#sitMudanca:checked) label[for="catA"],
+#formSimulador:has(#sitMudanca:checked) label[for="catB"] {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
