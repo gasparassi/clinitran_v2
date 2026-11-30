@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Conteudo\Markdown;
+use App\Models\Contato;
 use App\Models\Slide;
 use App\Models\Texto;
 use Illuminate\View\View;
@@ -21,6 +23,8 @@ class InicioController extends Controller
         return view('paginas.inicio', [
             'paginaAtiva' => 'inicio',
             't' => $t,
+            // Aceita **negrito** e o marcador {horario}.
+            'chamadaTexto' => Markdown::emLinha($t['chamada.texto'], Contato::atual()),
 
             'chips' => [
                 ['icone' => 'bi-eye', 'texto' => $t['hero.chip_1']],
@@ -48,7 +52,7 @@ class InicioController extends Controller
                     'acao' => $t['atalho_2.acao'],
                 ],
                 [
-                    'url' => url('paginas/duvidas.html'),
+                    'url' => route('duvidas'),
                     'icone' => 'bi-question-circle',
                     'titulo' => $t['atalho_3.titulo'],
                     'texto' => $t['atalho_3.texto'],

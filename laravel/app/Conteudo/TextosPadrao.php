@@ -60,7 +60,7 @@ final class TextosPadrao
 
             // Chamada final
             'chamada.titulo' => ['Chamada para agendar', 'Título', 'linha', 'Pronto para agendar o seu exame?'],
-            'chamada.texto' => ['Chamada para agendar', 'Texto', 'paragrafo', 'Atendemos de segunda a sexta, das 8h às 17h, na Vila Nova, em Colatina (ES).'],
+            'chamada.texto' => ['Chamada para agendar', 'Texto ({horario} = horário de Dados de contato)', 'paragrafo', 'Atendemos de segunda a sexta, das {horario}, na Vila Nova, em Colatina (ES).'],
             'chamada.botao' => ['Chamada para agendar', 'Botão', 'linha', 'Agendar exame'],
         ],
 
@@ -81,6 +81,22 @@ final class TextosPadrao
             'chamada.titulo' => ['Chamada para o simulador', 'Título', 'linha', 'Não sabe qual exame fazer?'],
             'chamada.texto' => ['Chamada para o simulador', 'Texto', 'paragrafo', 'Responda três perguntas no simulador e veja o seu roteiro completo.'],
             'chamada.botao' => ['Chamada para o simulador', 'Botão', 'linha', 'Usar o simulador'],
+        ],
+
+        'duvidas' => [
+            'seo.titulo' => ['Google e redes sociais', 'Título da aba e do resultado no Google', 'linha', 'Dúvidas frequentes | Clinitran Exames'],
+            'seo.descricao' => ['Google e redes sociais', 'Descrição no Google', 'paragrafo',
+                'Clinitran Exames: clínica de trânsito em Colatina (ES). Respostas sobre documentos, CNH vencida, psicotécnico, validade e exame toxicológico.'],
+
+            'cabecalho.subtitulo' => ['Cabeçalho', 'Chamada pequena', 'linha', 'Dúvidas'],
+            'cabecalho.titulo' => ['Cabeçalho', 'Título', 'linha', 'Perguntas frequentes'],
+            'cabecalho.texto' => ['Cabeçalho', 'Texto', 'paragrafo', 'As respostas para as dúvidas mais comuns sobre os exames e a sua CNH.'],
+
+            'lateral.titulo' => ['Quadro "Ainda com dúvidas?"', 'Título', 'linha', 'Ainda com dúvidas?'],
+            'lateral.texto' => ['Quadro "Ainda com dúvidas?"', 'Texto ({horario} = horário de Dados de contato)', 'paragrafo',
+                'Fale com a nossa equipe. Respondemos pelo WhatsApp de segunda a sexta, das {horario}.'],
+            'lateral.botao_whatsapp' => ['Quadro "Ainda com dúvidas?"', 'Botão do WhatsApp', 'linha', 'Chamar no WhatsApp'],
+            'lateral.botao_mensagem' => ['Quadro "Ainda com dúvidas?"', 'Botão da página de contato', 'linha', 'Enviar mensagem'],
         ],
 
         'contato' => [
@@ -148,6 +164,7 @@ final class TextosPadrao
     public const NOMES_PAGINAS = [
         'inicio' => 'Página inicial',
         'servicos' => 'Serviços',
+        'duvidas' => 'Dúvidas',
         'contato' => 'Contato',
         'global' => 'Todas as páginas',
     ];

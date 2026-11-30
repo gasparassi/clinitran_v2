@@ -33,6 +33,7 @@ php artisan serve
 | Painel: enviar imagens, criar, reordenar (arrastar), ocultar e restaurar slides | `app/Filament/Resources/Slides/` |
 | Página de contato em Blade (`/contato`); o endereço antigo `paginas/contato.html` redireciona mantendo os parâmetros | `resources/views/paginas/contato.blade.php` |
 | Página de serviços em Blade (`/servicos`); serviços cadastrados no painel e entregues ao JavaScript em `/js/dados-servicos.js` | `app/Models/Servico.php` e `app/Filament/Resources/Servicos/` |
+| Página de dúvidas em Blade (`/duvidas`); perguntas e respostas (Markdown) cadastradas no painel | `app/Models/Duvida.php` e `app/Filament/Resources/Duvidas/` |
 | Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
 | Dados de contato (telefones, e-mail, endereço, horário), também para o JavaScript em `/js/dados-contato.js` | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
 
@@ -40,7 +41,7 @@ php artisan serve
 
 Telefones são guardados só com dígitos e DDD; a formatação "(27) 3120-3502" e os links `tel:` e `wa.me` são
 gerados a partir deles. Na política de privacidade (e em outros textos em Markdown), `{email}`, `{telefone}` e
-`{whatsapp}` são trocados pelos dados atuais.
+`{whatsapp}` e `{horario}` (ex.: "8h às 17h") são trocados pelos dados atuais.
 
 As páginas que ainda são estáticas (`public/paginas/`) já usam os dados do painel no JavaScript (formulário, mapa e
 aviso de aberto/fechado), mas o menu, o rodapé e os contatos escritos no HTML delas só mudam quando forem migradas
@@ -58,7 +59,7 @@ script.
 2. Use `{{ $t['sua.chave'] }}` na view (ou `Texto::daPagina('pagina')` em outra página).
 3. Rode `php artisan db:seed --class=TextoSeeder`. Ele só cria o que falta e não apaga o que o cliente já editou.
 
-As outras páginas (simulador, sobre e dúvidas) ainda são as cópias estáticas em
+As outras páginas (simulador e sobre) ainda são as cópias estáticas em
 `public/paginas/`. Elas já carregam as cores do painel.
 
 ## Acesso ao painel

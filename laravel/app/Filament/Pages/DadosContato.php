@@ -33,7 +33,7 @@ class DadosContato extends Page
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhone;
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 5;
 
     /** @var array<string, mixed> */
     public ?array $data = [];

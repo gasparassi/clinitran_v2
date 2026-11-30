@@ -162,7 +162,7 @@
       <div class="chamada-final revelar">
         <div>
           <h2 id="tituloChamada">{{ $t['chamada.titulo'] }}</h2>
-          <p class="mb-0">{{ $t['chamada.texto'] }}</p>
+          <p class="mb-0">{{ $chamadaTexto }}</p>
         </div>
         <div class="d-flex flex-wrap gap-3">
           <a href="{{ route('contato') }}" class="btn btn-marca btn-lg">
