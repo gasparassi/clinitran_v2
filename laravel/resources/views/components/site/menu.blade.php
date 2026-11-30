@@ -7,7 +7,7 @@
       'inicio'    => ['rotulo' => 'Início',    'url' => route('inicio')],
       'servicos'  => ['rotulo' => 'Serviços',  'url' => route('servicos')],
       'simulador' => ['rotulo' => 'Simulador', 'url' => url('paginas/simulador.html')],
-      'sobre'     => ['rotulo' => 'Sobre nós', 'url' => url('paginas/sobre.html')],
+      'sobre'     => ['rotulo' => 'Sobre nós', 'url' => route('sobre')],
       'duvidas'   => ['rotulo' => 'Dúvidas',   'url' => route('duvidas')],
       'contato'   => ['rotulo' => 'Contato',   'url' => route('contato')],
   ];

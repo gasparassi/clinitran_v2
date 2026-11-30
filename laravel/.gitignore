@@ -29,3 +29,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Arquivos temporários do driver NTFS (ntfs-3g)
+.fuse_hidden*
