@@ -9,7 +9,7 @@ use Illuminate\View\View;
 
 /**
  * Página "Sobre nós". Tudo editável no painel, em Textos do site › Sobre nós.
- * Os números são animados pelo js/sobre.js a partir de data-alvo.
+ * Os números têm animação de entrada em CSS (sem JavaScript).
  */
 class SobrePaginaController extends Controller
 {

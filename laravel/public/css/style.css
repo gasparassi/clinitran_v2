@@ -193,6 +193,7 @@ h1, h2, h3 {
   background: var(--gradiente-placa);
   transform: scaleX(0);
   transform-origin: left;
+  display: none;   /* só aparece com suporte a animação ligada à rolagem (seção 15) */
 }
 
 /* ---------- 4. Botões ---------- */
@@ -350,16 +351,6 @@ h1, h2, h3 {
   transition: background var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
 }
 
-.navbar-vidro.rolando {
-  padding: 0.4rem 0;
-}
-
-.navbar-vidro.rolando .navbar-capsula {
-  background: var(--cor-vidro);
-  border-color: var(--cor-borda);
-  box-shadow: var(--sombra);
-}
-
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -430,26 +421,7 @@ h1, h2, h3 {
   box-shadow: none;
 }
 
-/* Depois de rolar, o menu ganha as cores do tema */
-.navbar-vidro.rolando .marca-slogan,
-.navbar-vidro.rolando .nav-link {
-  color: var(--cor-texto);
-}
-
-.navbar-vidro.rolando .nav-link:hover {
-  color: var(--cor-texto);
-  background: var(--cor-superficie-2);
-}
-
-.navbar-vidro.rolando .nav-link.active {
-  color: #FFFFFF;
-}
-
-.navbar-vidro.rolando .btn-icone {
-  background: var(--cor-superficie);
-  border-color: var(--cor-borda);
-  color: var(--cor-texto);
-}
+/* Depois de rolar, o menu ganha as cores do tema: ver seção 15 (CSS puro). */
 
 /* ---------- 6. Início (hero) ---------- */
 .hero {
@@ -1145,7 +1117,7 @@ h1, h2, h3 {
   border-color: transparent;
 }
 
-/* Card de serviço com "holofote" que segue o mouse (posição via JavaScript) */
+/* Card de serviço com "holofote" ao passar o mouse (centralizado no topo) */
 .card-servico {
   --x: 50%;
   --y: 0%;
@@ -1583,7 +1555,13 @@ h1, h2, h3 {
   position: relative;
   margin: 0;
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.2s ease-out;
+  transition: transform 0.4s ease-out;
+}
+
+/* Inclinação 3D ao passar o mouse (antes seguia o ponteiro via JavaScript) */
+.figura-clinica:hover {
+  --rx: 3deg;
+  --ry: -6deg;
 }
 
 .figura-clinica img {
@@ -2044,37 +2022,106 @@ h1, h2, h3 {
   color: #FFFFFF;
   font-size: 1.3rem;
   box-shadow: var(--sombra-forte);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(20px);
   transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
-}
-
-.btn-topo.visivel {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
 }
 
 .btn-topo:hover {
   transform: translateY(-4px);
 }
 
-/* ---------- 15. Animações de entrada ---------- */
-/* Só escondem o conteúdo quando o JavaScript está ativo (classe .js no <html>) */
-.js .revelar {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* ---------- 15. Efeitos ligados à rolagem (CSS puro, sem JavaScript) ---------- */
+/*
+   Usam animation-timeline (Chrome, Edge e Safari recentes). Sem suporte, nada
+   fica escondido: o conteúdo aparece direto, o menu já vem no estilo "rolado",
+   o botão de topo fica sempre visível e a barra de progresso não aparece.
+*/
+
+/* Menu no estilo "rolado" (valores usados nos dois casos abaixo) */
+@keyframes menu-rolado        { to { padding: 0.4rem 0; } }
+@keyframes capsula-rolada     { to { background: var(--cor-vidro); border-color: var(--cor-borda); box-shadow: var(--sombra); } }
+@keyframes texto-menu-rolado  { to { color: var(--cor-texto); } }
+@keyframes icone-menu-rolado  { to { background: var(--cor-superficie); border-color: var(--cor-borda); color: var(--cor-texto); } }
+
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
 }
 
-.js .revelar.visivel {
-  opacity: 1;
-  transform: none;
+@keyframes progresso-leitura {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
 
-.js .revelar.atraso-1 { transition-delay: 0.12s; }
-.js .revelar.atraso-2 { transition-delay: 0.24s; }
+@keyframes mostrar-topo {
+  from { opacity: 0; visibility: hidden; transform: translateY(20px); }
+  to   { opacity: 1; visibility: visible; transform: none; }
+}
+
+@keyframes surgir-numero {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: scroll()) {
+  /* Menu: muda de estilo nos primeiros 60px de rolagem */
+  .navbar-vidro,
+  .navbar-vidro .navbar-capsula,
+  .navbar-vidro .marca-slogan,
+  .navbar-vidro .nav-link:not(.active),
+  .navbar-vidro .btn-icone {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 60px;
+  }
+  .navbar-vidro { animation-name: menu-rolado; }
+  .navbar-vidro .navbar-capsula { animation-name: capsula-rolada; }
+  .navbar-vidro .marca-slogan,
+  .navbar-vidro .nav-link:not(.active) { animation-name: texto-menu-rolado; }
+  .navbar-vidro .btn-icone { animation-name: icone-menu-rolado; }
+
+  /* Barra de progresso da leitura */
+  .barra-progresso {
+    display: block;
+    animation: progresso-leitura linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Botão "voltar ao topo": aparece depois de ~500px */
+  .btn-topo {
+    animation: mostrar-topo linear both;
+    animation-timeline: scroll(root);
+    animation-range: 400px 500px;
+  }
+}
+
+/* Sem suporte: menu já no estilo "rolado" (o fundo do topo pode ser claro ou escuro) */
+@supports not (animation-timeline: scroll()) {
+  .navbar-vidro { padding: 0.4rem 0; }
+  .navbar-vidro .navbar-capsula { background: var(--cor-vidro); border-color: var(--cor-borda); box-shadow: var(--sombra); }
+  .navbar-vidro .marca-slogan,
+  .navbar-vidro .nav-link:not(.active) { color: var(--cor-texto); }
+  .navbar-vidro .btn-icone { background: var(--cor-superficie); border-color: var(--cor-borda); color: var(--cor-texto); }
+}
+
+/* Entrada dos blocos ao aparecerem na tela */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revelar {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .revelar.atraso-1 { animation-range: entry 10% entry 55%; }
+    .revelar.atraso-2 { animation-range: entry 20% entry 65%; }
+
+    .numero {
+      animation: surgir-numero linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 70%;
+    }
+  }
+}
 
 /* ---------- 16. Responsividade e movimento reduzido ---------- */
 @media (max-width: 991.98px) {
@@ -2255,10 +2302,6 @@ h1, h2, h3 {
     animation: none;
   }
 
-  .js .revelar {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ---------- Textos formatados pelo painel (Markdown) ---------- */

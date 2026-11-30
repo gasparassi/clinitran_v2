@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const { $, $$, criar, icone, normalizar, linkContato, criarCardServico, ativarHolofote } = window.Clinitran;
+  const { $, $$, criar, icone, normalizar, linkContato, criarCardServico } = window.Clinitran;
   const { servicos } = CLINITRAN;
 
   /* ---------- 1. Cards, filtro e busca ---------- */
@@ -54,7 +54,6 @@
   });
 
   campoBusca.addEventListener('input', exibirServicos);
-  ativarHolofote(listaServicos);
 
   /* ---------- 2. Modal de detalhes ---------- */
   const modalServico = new bootstrap.Modal($('#modalServico'));

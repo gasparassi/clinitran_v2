@@ -38,22 +38,22 @@ class PaginaSobreTest extends TestCase
             ->assertSee('<span><strong>Vila Nova</strong> Colatina (ES)</span>', false)
             ->assertSee('<li>Ética e transparência</li>', false)
             ->assertSee('id="figuraClinica"', false)
-            ->assertSee('js/sobre.js');
+            ->assertDontSee('js/sobre.js');   // efeitos agora em CSS
 
         $this->assertMatchesRegularExpression('#<body\s+class="pagina-interna"\s*>#', $response->getContent());
     }
 
-    public function test_numeros_animados_e_horas_calculadas_do_horario(): void
+    public function test_numeros_e_horas_calculadas_do_horario(): void
     {
         $this->get('/sobre')
-            ->assertSee('data-alvo="5"', false)
-            ->assertSee('data-alvo="2"', false)
-            ->assertSee('data-alvo="9"', false);
+            ->assertSee('<span class="numero">5</span>', false)
+            ->assertSee('<span class="numero">2</span>', false)
+            ->assertSee('<span class="numero">9</span>', false);
 
         $this->seed(ContatoSeeder::class);
         Contato::first()->update(['abre' => 7, 'fecha' => 19]);
 
-        $this->get('/sobre')->assertSee('data-alvo="12"', false)->assertDontSee('data-alvo="9"', false);
+        $this->get('/sobre')->assertSee('<span class="numero">12</span>', false)->assertDontSee('<span class="numero">9</span>', false);
     }
 
     public function test_textos_vem_do_banco(): void
@@ -67,7 +67,7 @@ class PaginaSobreTest extends TestCase
             ->assertSee('<h3 class="card-title">Nossa missão</h3>', false)
             ->assertSee('<li>Pontualidade</li>', false)
             ->assertDontSee('Ética e transparência')
-            ->assertSee('data-alvo="7"', false);
+            ->assertSee('<span class="numero">7</span>', false);
     }
 
     public function test_historia_escapa_html(): void

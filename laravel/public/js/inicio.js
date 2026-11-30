@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const { $, criarCardServico, ativarHolofote, observarRevelar } = window.Clinitran;
+  const { $, criarCardServico } = window.Clinitran;
 
   /* ---------- 2. Destaques ---------- */
   // Os cards levam à página de serviços, que abre o detalhe escolhido
@@ -18,10 +18,8 @@
   listaDestaques.replaceChildren(
     ...destaques.map((servico) => {
       const coluna = criarCardServico(servico, `${paginaServicos}?servico=${servico.id}`);
-      coluna.classList.add('revelar');
+      coluna.classList.add('revelar');   // animação de entrada em CSS
       return coluna;
     })
   );
-  ativarHolofote(listaDestaques);
-  observarRevelar(listaDestaques);
 })();
