@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -129,6 +130,44 @@ class Contato extends Model
     public function horarioTexto(): string
     {
         return "Seg. a sex., {$this->abre}h às {$this->fecha}h";
+    }
+
+    /**
+     * "Aberto agora" ou "Fechado agora · abrimos ...", calculado no servidor
+     * (antes era o main.js). Atendimento de segunda a sexta.
+     *
+     * @return array{aberto: bool, texto: string}
+     */
+    public function statusAtendimento(CarbonInterface $agora): array
+    {
+        $hora = $agora->hour + $agora->minute / 60;
+        $aberto = $agora->isWeekday() && $hora >= $this->abre && $hora < $this->fecha;
+
+        if ($aberto) {
+            return ['aberto' => true, 'texto' => "Aberto agora · atendemos até as {$this->fecha}h"];
+        }
+
+        return ['aberto' => false, 'texto' => 'Fechado agora · '.$this->proximaAbertura($agora)];
+    }
+
+    private function proximaAbertura(CarbonInterface $agora): string
+    {
+        $hora = $agora->hour + $agora->minute / 60;
+
+        if ($agora->isWeekday() && $hora < $this->abre) {
+            return "abrimos hoje às {$this->abre}h";
+        }
+
+        $dias = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+
+        for ($i = 1; $i <= 7; $i++) {
+            $dia = $agora->copy()->addDays($i);
+            if ($dia->isWeekday()) {
+                return $i === 1 ? "abrimos amanhã às {$this->abre}h" : "abrimos {$dias[$dia->dayOfWeek]} às {$this->abre}h";
+            }
+        }
+
+        return '';
     }
 
     /** "8h às 17h" (marcador {horario} dos textos do painel). */

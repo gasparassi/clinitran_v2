@@ -21,9 +21,9 @@
         {{-- Informações de contato (editáveis no painel, em "Dados de contato") --}}
         <div class="col-12 col-lg-5 revelar">
           <aside class="info-contato h-100" aria-label="Informações de contato">
-            <p class="status-pill status-claro" data-status>
+            <p @class(['status-pill status-claro', $status['aberto'] ? 'aberto' : 'fechado'])>
               <span class="ponto" aria-hidden="true"></span>
-              <span class="status-texto">Verificando horário...</span>
+              <span class="status-texto">{{ $status['texto'] }}</span>
             </p>
             <ul class="list-unstyled lista-contato">
               <li>
@@ -41,10 +41,10 @@
             </ul>
 
             <h2 class="h6 mt-4">{{ $t['horarios.titulo'] }}</h2>
-            {{-- data-dias: o JavaScript destaca a linha do dia de hoje --}}
+            {{-- A linha do dia de hoje recebe a classe "hoje" --}}
             <ul class="list-unstyled horarios" id="listaHorarios">
-              <li data-dias="1,2,3,4,5"><span>{{ $t['horarios.dias_uteis'] }}</span> <span>{{ $contato->horarioIntervalo() }}</span></li>
-              <li data-dias="0,6"><span>{{ $t['horarios.fechado'] }}</span> <span>Fechado</span></li>
+              <li @class(['hoje' => now()->isWeekday()])><span>{{ $t['horarios.dias_uteis'] }}</span> <span>{{ $contato->horarioIntervalo() }}</span></li>
+              <li @class(['hoje' => now()->isWeekend()])><span>{{ $t['horarios.fechado'] }}</span> <span>Fechado</span></li>
             </ul>
 
             {{-- O mapa do Google só é carregado quando o visitante clica (privacidade) --}}

@@ -3,10 +3,10 @@
 
    Sumário
     1. Funções auxiliares (usadas também pelos scripts das páginas)
-    2. Tema claro/escuro
+    2. (tema: no servidor)
     3. Menu, barra de progresso e botão topo
     4. Animações de entrada
-    5. Status "aberto/fechado" e horário do dia
+    5. (status aberto/fechado: no servidor)
     6. Card de serviço (usado no Início e em Serviços)
     7. Inicialização
 
@@ -88,27 +88,7 @@
     bootstrap.Toast.getOrCreateInstance($('#toastAviso')).show();
   }
 
-  /* ---------- 2. Tema claro/escuro ---------- */
-  const raiz = document.documentElement;
-  const btnTema = $('#btnTema');
-
-  function atualizarBotaoTema() {
-    const escuro = raiz.getAttribute('data-bs-theme') === 'dark';
-    btnTema.replaceChildren(icone(escuro ? 'bi-sun' : 'bi-moon-stars'));
-    btnTema.setAttribute('aria-label', escuro ? 'Ativar tema claro' : 'Ativar tema escuro');
-  }
-
-  btnTema.addEventListener('click', () => {
-    const novoTema = raiz.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-    raiz.setAttribute('data-bs-theme', novoTema);
-    try {
-      localStorage.setItem('clinitran-tema', novoTema);
-    } catch (erro) {
-      // Sem localStorage, o tema vale só para esta visita.
-    }
-    atualizarBotaoTema();
-    avisar(novoTema === 'dark' ? 'Tema escuro ativado' : 'Tema claro ativado');
-  });
+  /* ---------- 2. Tema claro/escuro: agora no servidor (cookie) ---------- */
 
   /* ---------- 3. Menu, progresso e botão topo ---------- */
   const menu = $('#menu');
@@ -151,41 +131,7 @@
     $$('.revelar:not(.visivel)', base).forEach((elemento) => observadorRevelar.observe(elemento));
   }
 
-  /* ---------- 5. Status "aberto/fechado" ---------- */
-  const nomesDias = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
-  const { abre, fecha } = CLINITRAN.contato;
-
-  // Descreve quando a clínica abre de novo
-  function proximaAbertura(agora) {
-    const hora = agora.getHours() + agora.getMinutes() / 60;
-    if (diaUtil(agora.getDay()) && hora < abre) return `abrimos hoje às ${abre}h`;
-
-    for (let i = 1; i <= 7; i++) {
-      const dia = (agora.getDay() + i) % 7;
-      if (diaUtil(dia)) return i === 1 ? `abrimos amanhã às ${abre}h` : `abrimos ${nomesDias[dia]} às ${abre}h`;
-    }
-    return '';
-  }
-
-  function atualizarStatus() {
-    const agora = new Date();
-    const hora = agora.getHours() + agora.getMinutes() / 60;
-    const aberto = diaUtil(agora.getDay()) && hora >= abre && hora < fecha;
-    const texto = aberto ? `Aberto agora · atendemos até as ${fecha}h` : `Fechado agora · ${proximaAbertura(agora)}`;
-
-    // Todos os indicadores da página (atributo data-status)
-    $$('[data-status]').forEach((status) => {
-      status.classList.toggle('aberto', aberto);
-      status.classList.toggle('fechado', !aberto);
-      $('.status-texto', status).textContent = texto;
-    });
-
-    // Destaca a linha de horário do dia atual (página de contato)
-    $$('#listaHorarios li').forEach((linha) => {
-      const dias = linha.dataset.dias.split(',').map(Number);
-      linha.classList.toggle('hoje', dias.includes(agora.getDay()));
-    });
-  }
+  /* ---------- 5. Status "aberto/fechado": agora no servidor ---------- */
 
   /* ---------- 6. Card de serviço ---------- */
   // Com "destino", o botão vira um link para outra página;
@@ -232,10 +178,6 @@
   }
 
   /* ---------- 7. Inicialização ---------- */
-  $('#anoAtual').textContent = new Date().getFullYear();
-  atualizarBotaoTema();
-  atualizarStatus();
-  setInterval(atualizarStatus, 60000);
   observarRevelar();
   aoRolar();
 

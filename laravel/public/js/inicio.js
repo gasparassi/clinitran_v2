@@ -1,55 +1,12 @@
 /* ==========================================================
    Clinitran Exames - inicio.js (página inicial)
-   1. Vídeo de fundo: pausar/reproduzir e economia de bateria
-   2. Destaques: cards dos principais serviços
+   Destaques: cards dos principais serviços
+   (o botão de pausar o vídeo agora é um link; ver PreferenciasController)
    ========================================================== */
 (function () {
   'use strict';
 
-  const { $, criarCardServico, ativarHolofote, observarRevelar, movimentoReduzido } = window.Clinitran;
-
-  /* ---------- 1. Vídeo de fundo ---------- */
-  const video = $('#heroVideo');
-  const btnVideo = $('#btnVideo');
-  let pausadoPeloUsuario = false;
-
-  function atualizarBotaoVideo() {
-    const pausado = video.paused;
-    btnVideo.setAttribute('aria-pressed', String(pausado));
-    $('i', btnVideo).className = pausado ? 'bi bi-play-fill' : 'bi bi-pause-fill';
-    $('.btn-video-texto', btnVideo).textContent = pausado ? 'Reproduzir animação' : 'Pausar animação';
-  }
-
-  btnVideo.addEventListener('click', () => {
-    if (video.paused) {
-      pausadoPeloUsuario = false;
-      video.play().catch(() => {});
-    } else {
-      pausadoPeloUsuario = true;
-      video.pause();
-    }
-  });
-
-  video.addEventListener('play', atualizarBotaoVideo);
-  video.addEventListener('pause', atualizarBotaoVideo);
-
-  // Quem prefere menos movimento começa com o vídeo parado
-  if (movimentoReduzido) {
-    pausadoPeloUsuario = true;
-    video.removeAttribute('autoplay');
-    video.pause();
-  }
-
-  // Economiza bateria: pausa o vídeo quando o início sai da tela
-  new IntersectionObserver(([entrada]) => {
-    if (entrada.isIntersecting && !pausadoPeloUsuario) {
-      video.play().catch(() => {});
-    } else if (!entrada.isIntersecting) {
-      video.pause();
-    }
-  }).observe($('#inicio'));
-
-  atualizarBotaoVideo();
+  const { $, criarCardServico, ativarHolofote, observarRevelar } = window.Clinitran;
 
   /* ---------- 2. Destaques ---------- */
   // Os cards levam à página de serviços, que abre o detalhe escolhido

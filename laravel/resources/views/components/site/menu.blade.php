@@ -28,9 +28,11 @@
           <a class="btn btn-marca d-none d-xl-inline-flex" href="{{ $links['contato']['url'] }}">
             <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> {{ $tg['menu.botao'] }}
           </a>
-          <button type="button" class="btn-icone" id="btnTema" aria-label="Ativar tema escuro" title="Alternar tema claro/escuro">
-            <i class="bi bi-moon-stars" aria-hidden="true"></i>
-          </button>
+          {{-- Link comum: grava o tema em cookie e volta para esta página --}}
+          <a class="btn-icone" id="btnTema" href="{{ route('preferencias.tema', ['voltar' => request()->getRequestUri()]) }}"
+             aria-label="{{ $tema === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro' }}" title="Alternar tema claro/escuro">
+            <i class="bi {{ $tema === 'dark' ? 'bi-sun' : 'bi-moon-stars' }}" aria-hidden="true"></i>
+          </a>
           <button class="navbar-toggler btn-icone" type="button" data-bs-toggle="collapse" data-bs-target="#menuLinks"
                   aria-controls="menuLinks" aria-expanded="false" aria-label="Abrir menu">
             <i class="bi bi-list" aria-hidden="true"></i>

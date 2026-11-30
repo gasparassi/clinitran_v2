@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Conteudo\Markdown;
 use App\Models\Contato;
 use App\Models\Texto;
+use App\Support\Preferencias;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\View as ViewInstance;
@@ -41,9 +42,20 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        View::composer('paginas.*', fn (ViewInstance $view) => $view->with([
-            'contato' => Contato::atual(),
-            'tg' => Texto::daPagina('global'),
+        View::composer('paginas.*', function (ViewInstance $view) {
+            $contato = Contato::atual();
+
+            $view->with([
+                'contato' => $contato,
+                'tg' => Texto::daPagina('global'),
+                'status' => $contato->statusAtendimento(now()),
+            ]);
+        });
+
+        // Tema e animação escolhidos pelo visitante (cookies).
+        View::composer(['layouts.site', 'components.site.menu', 'paginas.inicio'], fn (ViewInstance $view) => $view->with([
+            'tema' => Preferencias::tema(request()),
+            'animacaoPausada' => Preferencias::animacaoPausada(request()),
         ]));
     }
 }

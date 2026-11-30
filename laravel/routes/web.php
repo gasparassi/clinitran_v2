@@ -5,6 +5,7 @@ use App\Http\Controllers\DadosContatoJsController;
 use App\Http\Controllers\DadosServicosJsController;
 use App\Http\Controllers\DuvidasPaginaController;
 use App\Http\Controllers\InicioController;
+use App\Http\Controllers\PreferenciasController;
 use App\Http\Controllers\ServicosPaginaController;
 use App\Http\Controllers\SimuladorPaginaController;
 use App\Http\Controllers\SobrePaginaController;
@@ -18,6 +19,10 @@ Route::get('/simulador', SimuladorPaginaController::class)->name('simulador');
 Route::get('/sobre', SobrePaginaController::class)->name('sobre');
 Route::get('/duvidas', DuvidasPaginaController::class)->name('duvidas');
 Route::get('/contato', ContatoPaginaController::class)->name('contato');
+
+// Botões de tema e de animação (links comuns, sem JavaScript)
+Route::get('/preferencias/tema', [PreferenciasController::class, 'alternarTema'])->name('preferencias.tema');
+Route::get('/preferencias/animacao', [PreferenciasController::class, 'alternarAnimacao'])->name('preferencias.animacao');
 
 // Cores da marca vindas do banco (precisa vir depois de style.css).
 Route::get('/css/tema.css', TemaCssController::class)->name('tema.css');
