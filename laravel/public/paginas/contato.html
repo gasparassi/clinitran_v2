@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    Segurança: o GitHub Pages não permite configurar cabeçalhos HTTP, por isso a
+    Content Security Policy fica aqui. Tudo (Bootstrap, ícones, fontes, vídeo) é
+    servido pelo próprio site: nenhum script ou estilo de terceiros é carregado.
+    O único conteúdo externo é o mapa do Google, que só abre quando o visitante pede.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Contato e agendamento | Clinitran Exames</title>
+  <meta name="description" content="Clinitran Exames: clínica de trânsito em Colatina (ES). Endereço, telefone, WhatsApp, horários e formulário para agendar o seu exame.">
+  <meta name="author" content="Elias Eder Gasparassi">
+  <meta name="theme-color" content="#2B2F36">
+
+  <!-- Compartilhamento em redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Contato e agendamento | Clinitran Exames">
+  <meta property="og:description" content="Clinitran Exames: clínica de trânsito em Colatina (ES). Endereço, telefone, WhatsApp, horários e formulário para agendar o seu exame.">
+
+  <link rel="icon" type="image/svg+xml" href="../imagens/logo-icone.svg">
+
+  <!-- Bibliotecas locais: Bootstrap 5 e Bootstrap Icons -->
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/bootstrap-icons.min.css">
+  <!-- CSS próprio (depois do Bootstrap, para personalizá-lo) -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Aplica o tema claro/escuro antes de desenhar a página (evita "piscar") -->
+  <script src="../js/tema.js"></script>
+</head>
+<body class="pagina-interna">
+
+  <!-- Atalho de acessibilidade para quem navega pelo teclado -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Barra de progresso da leitura (largura controlada pelo JavaScript) -->
+  <div class="barra-progresso" id="barraProgresso" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header>
+    <nav id="menu" class="navbar navbar-expand-lg fixed-top navbar-vidro" aria-label="Menu principal">
+      <div class="container">
+        <div class="navbar-capsula">
+          <a class="navbar-brand" href="../index.html">
+            <img src="../imagens/logo-icone.svg" alt="" width="42" height="42">
+            <span class="marca">
+              <span class="marca-nome">CliniTran</span>
+              <span class="marca-slogan">Exames para CNH</span>
+            </span>
+          </a>
+
+          <div class="d-flex align-items-center gap-2 order-lg-last">
+            <a class="btn btn-marca d-none d-xl-inline-flex" href="contato.html">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar
+            </a>
+            <button type="button" class="btn-icone" id="btnTema" aria-label="Ativar tema escuro" title="Alternar tema claro/escuro">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler btn-icone" type="button" data-bs-toggle="collapse" data-bs-target="#menuLinks"
+                    aria-controls="menuLinks" aria-expanded="false" aria-label="Abrir menu">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse" id="menuLinks">
+            <ul class="navbar-nav mx-lg-auto">
+              <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+              <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+              <li class="nav-item"><a class="nav-link" href="simulador.html">Simulador</a></li>
+              <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre nós</a></li>
+              <li class="nav-item"><a class="nav-link" href="duvidas.html">Dúvidas</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="contato.html">Contato</a></li>
+            </ul>
+            <a class="btn btn-marca d-lg-none w-100 mt-2" href="contato.html">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Agendar exame
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+    <section class="cabecalho-pagina" aria-labelledby="tituloPagina">
+      <div class="container revelar">
+        <nav aria-label="Trilha de navegação">
+          <ol class="breadcrumb breadcrumb-clinica">
+            <li class="breadcrumb-item"><a href="../index.html">Início</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contato</li>
+          </ol>
+        </nav>
+        <span class="subtitulo">Fale conosco</span>
+        <h1 id="tituloPagina">Contato e agendamento</h1>
+        <p>Preencha o formulário e envie pelo WhatsApp ou e-mail, com a mensagem já pronta.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao" aria-label="Informações de contato e formulário">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Informações de contato -->
+          <div class="col-12 col-lg-5 revelar">
+            <aside class="info-contato h-100" aria-label="Informações de contato">
+              <p class="status-pill status-claro" data-status>
+                <span class="ponto" aria-hidden="true"></span>
+                <span class="status-texto">Verificando horário...</span>
+              </p>
+              <ul class="list-unstyled lista-contato">
+                <li>
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  <div>
+                    <address class="mb-1" id="enderecoClinica">R. Ettore Dalmaschio, 85 - Vila Nova, Colatina - ES, 29702-140</address>
+                    <button type="button" class="btn-link-acao" id="btnCopiarEndereco">
+                      <i class="bi bi-copy" aria-hidden="true"></i> Copiar endereço
+                    </button>
+                  </div>
+                </li>
+                <li><i class="bi bi-telephone" aria-hidden="true"></i> <a href="tel:+552731203502">(27) 3120-3502</a></li>
+                <li><i class="bi bi-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer">(27) 99833-0777</a></li>
+                <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:contato@clinitran.com.br">contato@clinitran.com.br</a></li>
+              </ul>
+
+              <h2 class="h6 mt-4">Horário de atendimento</h2>
+              <ul class="list-unstyled horarios" id="listaHorarios">
+                <li data-dias="1,2,3,4,5"><span>Segunda a sexta</span> <span>08h às 17h</span></li>
+                <li data-dias="0,6"><span>Sábado, domingo e feriados</span> <span>Fechado</span></li>
+              </ul>
+
+              <!-- O mapa do Google só é carregado quando o visitante clica (privacidade) -->
+              <div class="mapa-area" id="mapaArea">
+                <i class="bi bi-map" aria-hidden="true"></i>
+                <p>O mapa é fornecido pelo Google e só é carregado com a sua permissão.</p>
+                <button type="button" class="btn btn-contorno btn-sm" id="btnMapa">Mostrar mapa</button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Formulário (validado com JavaScript) -->
+          <div class="col-12 col-lg-7 revelar atraso-1">
+            <form id="formContato" class="form-clinica" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="nome" class="form-label">Nome completo *</label>
+                  <input type="text" class="form-control" id="nome" name="nome" placeholder="Seu nome" maxlength="80" autocomplete="name" aria-describedby="erro-nome" required>
+                  <div class="invalid-feedback" id="erro-nome"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="email" class="form-label">E-mail *</label>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="voce@email.com" maxlength="100" autocomplete="email" aria-describedby="erro-email" required>
+                  <div class="invalid-feedback" id="erro-email"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="telefone" class="form-label">Telefone *</label>
+                  <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(27) 99999-9999" maxlength="15" autocomplete="tel" inputmode="numeric" aria-describedby="erro-telefone" required>
+                  <div class="invalid-feedback" id="erro-telefone"></div>
+                </div>
+                <div class="col-12">
+                  <label for="assunto" class="form-label">Assunto *</label>
+                  <select class="form-select" id="assunto" name="assunto" aria-describedby="erro-assunto" required>
+                    <option value="">Selecione...</option>
+                    <option value="Renovação">Renovação da CNH</option>
+                    <option value="Primeira habilitação">Primeira habilitação</option>
+                    <option value="Adição ou mudança de categoria">Adição ou mudança de categoria</option>
+                    <option value="Dúvidas">Dúvidas sobre o processo</option>
+                    <option value="Outro">Outro assunto</option>
+                  </select>
+                  <div class="invalid-feedback" id="erro-assunto"></div>
+                </div>
+                <!-- Exibido apenas quando o assunto é um exame (evento change) -->
+                <div class="col-12 d-none" id="grupoData">
+                  <label for="dataPreferida" class="form-label">Data de preferência para o exame *</label>
+                  <input type="date" class="form-control" id="dataPreferida" name="dataPreferida" aria-describedby="erro-dataPreferida">
+                  <div class="invalid-feedback" id="erro-dataPreferida"></div>
+                </div>
+                <div class="col-12">
+                  <label for="mensagem" class="form-label">Mensagem *</label>
+                  <textarea class="form-control" id="mensagem" name="mensagem" rows="4" maxlength="500" placeholder="Como podemos ajudar?" aria-describedby="erro-mensagem contadorMensagem" required></textarea>
+                  <div class="d-flex justify-content-between gap-2">
+                    <div class="invalid-feedback d-block" id="erro-mensagem"></div>
+                    <small class="contador" id="contadorMensagem">0/500</small>
+                  </div>
+                </div>
+                <fieldset class="col-12">
+                  <legend class="form-label">Como prefere enviar? *</legend>
+                  <div class="opcoes">
+                    <input type="radio" class="btn-check" name="canal" id="canalWhatsapp" value="whatsapp" checked>
+                    <label class="btn btn-opcao btn-opcao-claro" for="canalWhatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</label>
+                    <input type="radio" class="btn-check" name="canal" id="canalEmail" value="email">
+                    <label class="btn btn-opcao btn-opcao-claro" for="canalEmail"><i class="bi bi-envelope" aria-hidden="true"></i> E-mail</label>
+                  </div>
+                </fieldset>
+                <!-- Armadilha para robôs (honeypot): invisível para pessoas, deve ficar vazio -->
+                <div class="campo-oculto" aria-hidden="true">
+                  <label for="empresaSite">Não preencha este campo</label>
+                  <input type="text" id="empresaSite" name="empresaSite" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="aceite" name="aceite" aria-describedby="erro-aceite">
+                    <label class="form-check-label" for="aceite">
+                      Li e concordo com a
+                      <button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">Política de Privacidade</button>. *
+                    </label>
+                    <div class="invalid-feedback" id="erro-aceite"></div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div id="alertaFormulario" class="alert d-none" role="status" tabindex="-1"></div>
+                  <button type="submit" class="btn btn-marca btn-lg w-100" id="btnEnviar">
+                    <i class="bi bi-send me-1" aria-hidden="true"></i> <span>Preparar mensagem</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Política de Privacidade -->
+  <div class="modal fade modal-clinica" id="modalPrivacidade" tabindex="-1" aria-labelledby="modalPrivacidadeTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-icone" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+          <h2 class="modal-title" id="modalPrivacidadeTitulo">Política de Privacidade</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p>Respeitamos a sua privacidade e seguimos a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+          <h3 class="h6">Quais dados coletamos</h3>
+          <p>Somente os dados que você digita no formulário: nome, e-mail, telefone, assunto, data de preferência e mensagem.</p>
+          <h3 class="h6">Como os dados são enviados</h3>
+          <p>
+            Este site <strong>não grava nem envia</strong> os seus dados para servidores. Ao confirmar, a mensagem é aberta
+            no seu WhatsApp ou no seu aplicativo de e-mail, e <strong>você decide</strong> se quer enviá-la à clínica.
+          </p>
+          <h3 class="h6">Para que usamos</h3>
+          <p>Apenas para responder ao seu contato e agendar o seu exame. Não vendemos nem compartilhamos os seus dados.</p>
+          <h3 class="h6">Armazenamento no navegador</h3>
+          <p>O site guarda no seu navegador somente a sua preferência de tema (claro ou escuro). Não usamos cookies de rastreamento.</p>
+          <h3 class="h6">Conteúdo de terceiros</h3>
+          <p>O mapa é fornecido pelo Google Maps e só é carregado quando você clica em <em>Mostrar mapa</em>, na página de contato.</p>
+          <h3 class="h6 mb-2">Seus direitos</h3>
+          <p class="mb-0">Você pode pedir a qualquer momento a consulta, a correção ou a exclusão dos seus dados pelo e-mail <a href="mailto:contato@clinitran.com.br">contato@clinitran.com.br</a>.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-marca" data-bs-dismiss="modal">Entendi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <img src="../imagens/logo.png" class="logo-rodape" width="280" height="70" alt="Logomarca Clinitran Exames">
+          <p class="mt-3">Exames médicos e psicotécnicos para CNH: renovação, primeira habilitação, adição e mudança de categoria. Colatina, interior e região (ES).</p>
+        </div>
+        <nav class="col-6 col-md-3" aria-label="Links do rodapé">
+          <h2 class="h6">Navegação</h2>
+          <ul class="list-unstyled">
+            <li><a href="../index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="simulador.html">Simulador</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="duvidas.html">Dúvidas frequentes</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><button type="button" class="btn-link-acao" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">Política de Privacidade</button></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-md-4">
+          <h2 class="h6">Atendimento</h2>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-clock me-1" aria-hidden="true"></i> Seg. a sex., 8h às 17h</li>
+            <li><i class="bi bi-telephone me-1" aria-hidden="true"></i> <a href="tel:+552731203502">(27) 3120-3502</a></li>
+            <li><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Vila Nova, Colatina (ES)</li>
+          </ul>
+          <div class="redes">
+            <a href="https://wa.me/5527998330777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Clinitran"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+            <a href="mailto:contato@clinitran.com.br" aria-label="E-mail da Clinitran"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+            <a href="tel:+552731203502" aria-label="Telefone da Clinitran"><i class="bi bi-telephone" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="rodape-final">
+        <p class="mb-0">&copy; <span id="anoAtual">2026</span> Clinitran Exames. Todos os direitos reservados.</p>
+        <p class="mb-0">Desenvolvido por Elias Eder Gasparassi · Pós-graduação em Desenvolvimento Web · IFSULDEMINAS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aviso rápido (toast do Bootstrap, texto definido pelo JavaScript) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="toastAviso" class="toast toast-clinica" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2500">
+      <div class="toast-body" id="toastTexto">Pronto!</div>
+    </div>
+  </div>
+
+  <!-- Botão voltar ao topo (exibido pelo JavaScript) -->
+  <button type="button" id="btnTopo" class="btn-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- Scripts locais: Bootstrap, dados do site, funções comuns e o script desta página -->
+  <script src="../js/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/dados.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contato.js" defer></script>
+</body>
+</html>
