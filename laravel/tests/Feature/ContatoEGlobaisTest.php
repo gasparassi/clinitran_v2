@@ -73,38 +73,6 @@ class ContatoEGlobaisTest extends TestCase
             ->assertDontSee('3120-3502');
     }
 
-    public function test_javascript_recebe_os_dados_do_painel(): void
-    {
-        $this->seed(ContatoSeeder::class);
-        Contato::first()->update($this->dadosValidos());
-
-        $this->get('/js/dados-contato.js')
-            ->assertOk()
-            ->assertHeader('Content-Type', 'text/javascript; charset=UTF-8')
-            ->assertSee('window.CLINITRAN_CONTATO = Object.freeze(', false)
-            ->assertSee('"whatsapp":"5511912345678"', false)
-            ->assertSee('"abre":7', false)
-            ->assertSee('"fecha":18', false);
-    }
-
-    public function test_javascript_nao_deixa_valor_escapar_da_string(): void
-    {
-        $this->seed(ContatoSeeder::class);
-        Contato::first()->update(['endereco' => '"});alert(1);</script>']);
-
-        $js = $this->get('/js/dados-contato.js')->getContent();
-
-        $this->assertStringNotContainsString('"});alert', $js);
-        $this->assertStringNotContainsString('</script>', $js);
-    }
-
-    public function test_layout_carrega_dados_de_contato_antes_do_dados_js(): void
-    {
-        $html = $this->get('/')->getContent();
-
-        $this->assertLessThan(strpos($html, 'js/dados.js'), strpos($html, 'js/dados-contato.js'));
-    }
-
     public function test_textos_globais_vem_do_banco(): void
     {
         $this->seed(TextoSeeder::class);
@@ -127,7 +95,7 @@ class ContatoEGlobaisTest extends TestCase
         $this->get('/privacidade')
             ->assertOk()
             ->assertSee('<h3>Quais dados coletamos</h3>', false)
-            ->assertSee('<strong>não grava nem envia</strong>', false)
+            ->assertSee('<strong>não grava</strong> os seus dados', false)
             ->assertSee('<a href="mailto:lgpd@clinitran.com.br">lgpd@clinitran.com.br</a>', false)
             ->assertDontSee('{email}');
     }
@@ -180,7 +148,7 @@ class ContatoEGlobaisTest extends TestCase
         $this->assertSame(1, Contato::count());
 
         $this->get('/')->assertSee('(11) 3333-4444');
-        $this->get('/js/dados-contato.js')->assertSee('"whatsapp":"5511912345678"', false);
+        $this->get('/contato')->assertSee('https://wa.me/5511912345678');
     }
 
     public function test_painel_recusa_dados_invalidos(): void

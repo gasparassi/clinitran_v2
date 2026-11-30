@@ -21,6 +21,7 @@ class SiteCompletoTest extends TestCase
         'sobre' => '/sobre',
         'duvidas' => '/duvidas',
         'contato' => '/contato',
+        'privacidade' => '/privacidade',
     ];
 
     protected function setUp(): void
@@ -31,9 +32,20 @@ class SiteCompletoTest extends TestCase
         $this->seed(DatabaseSeeder::class);   // banco como numa instalação nova
     }
 
+    public function test_nenhuma_pagina_usa_javascript(): void
+    {
+        foreach ([...self::PAGINAS, '/servicos/1', '/simulador?situacao=primeira'] as $endereco) {
+            $html = $this->get($endereco)->assertOk()->getContent();
+
+            $this->assertStringNotContainsString('<script', $html, "{$endereco} tem <script>");
+            $this->assertDoesNotMatchRegularExpression('#\son[a-z]+=#i', $html, "{$endereco} tem atributo on...=");
+            $this->assertStringContainsString("script-src 'none'", $html, $endereco);
+        }
+    }
+
     public function test_todas_as_paginas_respondem_e_marcam_o_menu(): void
     {
-        foreach (self::PAGINAS as $nome => $endereco) {
+        foreach (array_diff_key(self::PAGINAS, ['privacidade' => 1]) as $nome => $endereco) {
             $html = $this->get($endereco)->assertOk()->getContent();
 
             $this->assertSame(1, substr_count($html, 'aria-current="page"') - ($nome === 'inicio' ? 0 : 1),
@@ -66,7 +78,7 @@ class SiteCompletoTest extends TestCase
     {
         $this->get('/index.html')->assertRedirect('/');
 
-        foreach (array_slice(self::PAGINAS, 1, preserve_keys: true) as $nome => $endereco) {
+        foreach (array_slice(array_diff_key(self::PAGINAS, ['privacidade' => 1]), 1, preserve_keys: true) as $nome => $endereco) {
             $this->get("/paginas/{$nome}.html")->assertStatus(301)->assertRedirect(route($nome));
         }
     }

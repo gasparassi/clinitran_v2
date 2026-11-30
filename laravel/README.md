@@ -32,12 +32,12 @@ php artisan serve
 | Carrossel no banco: imagem, descrição, título e texto de cada slide | `app/Models/Slide.php` |
 | Painel: enviar imagens, criar, reordenar (arrastar), ocultar e restaurar slides | `app/Filament/Resources/Slides/` |
 | Página de contato em Blade (`/contato`); o endereço antigo `paginas/contato.html` redireciona mantendo os parâmetros | `resources/views/paginas/contato.blade.php` |
-| Página de serviços em Blade (`/servicos`); serviços cadastrados no painel e entregues ao JavaScript em `/js/dados-servicos.js` | `app/Models/Servico.php` e `app/Filament/Resources/Servicos/` |
+| Página de serviços em Blade (`/servicos` e `/servicos/{id}`); serviços cadastrados no painel | `app/Models/Servico.php` e `app/Filament/Resources/Servicos/` |
 | Página de dúvidas em Blade (`/duvidas`); perguntas e respostas (Markdown) cadastradas no painel | `app/Models/Duvida.php` e `app/Filament/Resources/Duvidas/` |
 | Página Sobre nós em Blade (`/sobre`); textos, números e imagem da clínica editáveis em Textos do site | `resources/views/paginas/sobre.blade.php` |
-| Página do simulador em Blade (`/simulador`); textos editáveis, regras da CNH no `js/simulador.js` | `resources/views/paginas/simulador.blade.php` |
+| Página do simulador em Blade (`/simulador`); textos editáveis, regras da CNH em `App\Conteudo\SimuladorCnh` | `resources/views/paginas/simulador.blade.php` |
 | Textos globais: menu, rodapé e política de privacidade (Markdown) | `app/Conteudo/TextosPadrao.php` (página `global`) |
-| Dados de contato (telefones, e-mail, endereço, horário), também para o JavaScript em `/js/dados-contato.js` | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
+| Dados de contato (telefones, e-mail, endereço, horário) | `app/Models/Contato.php` e `app/Filament/Pages/DadosContato.php` |
 
 ### Dados de contato
 
@@ -60,6 +60,24 @@ script.
 
 Todas as páginas do site são Blade. Os endereços do site estático (`index.html` e `paginas/*.html`) redirecionam
 para as rotas novas (301), mantendo parâmetros como `?servico=2` e `?assunto=...&mensagem=...`.
+
+## Sem JavaScript
+
+O site público não carrega nenhum JavaScript (a CSP da página usa `script-src 'none'`). Tudo é montado no servidor,
+com Blade, ou feito em CSS:
+
+| Recurso | Como funciona |
+|---|---|
+| Tema claro/escuro e pausar animação | Links que gravam a escolha em cookie (`PreferenciasController`) |
+| Status "aberto/fechado" | Calculado em PHP (`Contato::statusAtendimento`) |
+| Menu do celular, carrossel, perguntas frequentes | HTML e CSS (`:has()`, rádios/checkbox escondidos, `<details name>`) |
+| Animação de entrada, barra de progresso, menu ao rolar, botão topo | CSS com `animation-timeline` (sem suporte, o conteúdo aparece normalmente) |
+| Filtro e busca de serviços, simulador | Formulários GET, calculados no servidor (`Servico::filtrar`, `SimuladorCnh`) |
+| Formulário de contato | POST validado em PHP (`FormularioContato`); nada é gravado, nem na sessão |
+| Mapa | Link que recarrega a página com `?mapa=1` |
+| Política de privacidade e detalhes de cada serviço | Páginas próprias (`/privacidade`, `/servicos/{id}`) |
+
+O painel (`/admin`) é o Filament, que usa JavaScript próprio (Livewire).
 
 ## Acesso ao painel
 

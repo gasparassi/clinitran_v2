@@ -2472,3 +2472,11 @@ h1, h2, h3 {
   text-decoration: line-through;
 }
 
+/* ---------- Formulário de contato sem JavaScript ---------- */
+/* A data de preferência só aparece quando o assunto é um exame. */
+#formContato:has(#assunto option[value=""]:checked) .grupo-data,
+#formContato:has(#assunto option[value="Dúvidas"]:checked) .grupo-data,
+#formContato:has(#assunto option[value="Outro"]:checked) .grupo-data {
+  display: none;
+}
+

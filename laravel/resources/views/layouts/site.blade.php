@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   {{--
-    Mesma Content Security Policy do site estático: tudo é servido pelo próprio
-    site e nenhum script ou estilo inline é permitido. Por isso as cores
-    dinâmicas vêm de um arquivo CSS gerado pelo Laravel (/css/tema.css).
+    Content Security Policy: o site não usa JavaScript, então nenhum script é
+    permitido (script-src 'none'). Estilos só do próprio site, sem inline; por
+    isso as cores dinâmicas vêm de um arquivo CSS gerado pelo Laravel
+    (/css/tema.css). Formulários só podem ser enviados para o próprio site.
   --}}
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+        content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>@yield('titulo')</title>
@@ -53,21 +54,9 @@
 
   <x-site.rodape />
 
-  {{-- Aviso rápido (toast do Bootstrap, texto definido pelo JavaScript) --}}
-  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
-    <div id="toastAviso" class="toast toast-clinica" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2500">
-      <div class="toast-body" id="toastTexto">Pronto!</div>
-    </div>
-  </div>
-
   {{-- Voltar ao topo: link comum; aparece ao rolar (CSS, seção 15) --}}
   <a href="#" id="btnTopo" class="btn-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
 
-  {{-- Scripts locais: Bootstrap, dados do site, funções comuns e o script de cada página --}}
-  <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>
-  <script src="{{ route('dados-contato.js') }}" defer></script>
-  <script src="{{ asset('js/dados.js') }}" defer></script>
-  <script src="{{ asset('js/main.js') }}" defer></script>
-  @stack('scripts')
+  {{-- O site não carrega JavaScript: tudo é montado no servidor (Blade) e em CSS. --}}
 </body>
 </html>
